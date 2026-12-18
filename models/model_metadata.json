@@ -1,0 +1,70 @@
+{
+    "project": "FairLend V2",
+    "model": "XGBoost",
+    "strategy": "Original - Unweighted",
+    "threshold": 0.17461,
+    "threshold_selection": "F1 optimization using training out-of-fold predictions",
+    "features": [
+        "Age",
+        "Income",
+        "LoanAmount",
+        "CreditScore",
+        "MonthsEmployed",
+        "NumCreditLines",
+        "InterestRate",
+        "LoanTerm",
+        "DTIRatio",
+        "Education",
+        "EmploymentType",
+        "MaritalStatus",
+        "HasMortgage",
+        "HasDependents",
+        "LoanPurpose",
+        "HasCoSigner"
+    ],
+    "numeric_features": [
+        "Age",
+        "Income",
+        "LoanAmount",
+        "CreditScore",
+        "MonthsEmployed",
+        "NumCreditLines",
+        "InterestRate",
+        "LoanTerm",
+        "DTIRatio"
+    ],
+    "categorical_features": [
+        "Education",
+        "EmploymentType",
+        "MaritalStatus",
+        "HasMortgage",
+        "HasDependents",
+        "LoanPurpose",
+        "HasCoSigner"
+    ],
+    "target": "Default",
+    "positive_class": 1,
+    "random_state": 42,
+    "training_rows": 204277,
+    "test_rows": 51070,
+    "hyperparameters": {
+        "n_estimators": 387,
+        "learning_rate": 0.04246329243932717,
+        "max_depth": 3,
+        "min_child_weight": 2,
+        "subsample": 0.7652278648029363,
+        "colsample_bytree": 0.8131752993762865,
+        "reg_lambda": 1.534715032999194
+    },
+    "test_metrics": {
+        "Accuracy": 0.7994125709810065,
+        "Balanced_Accuracy": 0.6751250485541002,
+        "Precision": 0.2926641669070282,
+        "Recall": 0.5132355420671051,
+        "F1": 0.372765123683566,
+        "ROC_AUC": 0.7595788880588782,
+        "PR_AUC": 0.3322538011713701,
+        "Brier_Score": 0.09059495778312716,
+        "Log_Loss": 0.31056419952764514
+    }
+}

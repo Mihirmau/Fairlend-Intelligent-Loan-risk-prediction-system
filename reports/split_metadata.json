@@ -1,0 +1,62 @@
+{
+    "dataset": "FairLend V2 Loan Default",
+    "target": "Default",
+    "identifier": "LoanID",
+    "random_state": 42,
+    "test_size": 0.2,
+    "total_rows": 255347,
+    "train_rows": 204277,
+    "test_rows": 51070,
+    "numerical_features": [
+        "Age",
+        "Income",
+        "LoanAmount",
+        "CreditScore",
+        "MonthsEmployed",
+        "NumCreditLines",
+        "InterestRate",
+        "LoanTerm",
+        "DTIRatio"
+    ],
+    "categorical_features": [
+        "Education",
+        "EmploymentType",
+        "MaritalStatus",
+        "HasMortgage",
+        "HasDependents",
+        "LoanPurpose",
+        "HasCoSigner"
+    ],
+    "total_predictive_features": 16,
+    "full_distribution": {
+        "0": {
+            "count": 225694,
+            "percentage": 88.3872
+        },
+        "1": {
+            "count": 29653,
+            "percentage": 11.6128
+        }
+    },
+    "train_distribution": {
+        "0": {
+            "count": 180555,
+            "percentage": 88.3873
+        },
+        "1": {
+            "count": 23722,
+            "percentage": 11.6127
+        }
+    },
+    "test_distribution": {
+        "0": {
+            "count": 45139,
+            "percentage": 88.3865
+        },
+        "1": {
+            "count": 5931,
+            "percentage": 11.6135
+        }
+    },
+    "id_overlap": false
+}

@@ -1,0 +1,19 @@
+{
+    "Model": "LightGBM",
+    "Strategy": "Original",
+    "Best_PR_AUC": 0.3220276037391183,
+    "CV_STD": 0.003602357399806955,
+    "Best_Trial": 5,
+    "Completed_Trials": 15,
+    "Best_Params": {
+        "n_estimators": 192,
+        "learning_rate": 0.0542425537773747,
+        "num_leaves": 16,
+        "max_depth": 10,
+        "min_child_samples": 40,
+        "subsample": 0.8987566853061946,
+        "colsample_bytree": 0.7935133228268233,
+        "reg_lambda": 0.3632486956676606,
+        "subsample_freq": 1
+    }
+}

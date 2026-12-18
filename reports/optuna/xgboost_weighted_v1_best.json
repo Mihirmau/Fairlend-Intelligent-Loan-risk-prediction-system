@@ -1,0 +1,17 @@
+{
+    "Model": "XGBoost",
+    "Strategy": "Weighted",
+    "Best_PR_AUC": 0.322040892591111,
+    "CV_STD": 0.0029512811313034625,
+    "Best_Trial": 6,
+    "Completed_Trials": 15,
+    "Best_Params": {
+        "n_estimators": 439,
+        "learning_rate": 0.04968964306597387,
+        "max_depth": 3,
+        "min_child_weight": 9,
+        "subsample": 0.9225262383881829,
+        "colsample_bytree": 0.7365796826304397,
+        "reg_lambda": 3.6949385070353653
+    }
+}

@@ -1,0 +1,45 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Local experiment databases
+*.db
+*.db-journal
+
+# Training and test datasets
+data/raw/
+data/processed/
+
+# Local inference samples
+inference_sample.csv
+
+# Experiment-generated borrower predictions
+reports/final/test_predictions.csv
+reports/ensemble/ensemble_oof_predictions.csv
+reports/tuned_validation/*_oof.csv
+reports/oof_*.csv
+reports/inference_sample_predictions.csv
+
+# Local package snapshots
+requirements-lock.txt
+
+# Secrets
+.env
+.env.*
+!.env.example

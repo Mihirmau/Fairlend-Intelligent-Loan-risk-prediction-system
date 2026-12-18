@@ -1,0 +1,126 @@
+{
+    "project": "FairLend V2",
+    "model": "XGBoost",
+    "threshold": 0.17461,
+    "total_features": 16,
+    "features": {
+        "Age": {
+            "type": "numeric",
+            "required": true,
+            "training_min": 18.0,
+            "training_max": 69.0
+        },
+        "Income": {
+            "type": "numeric",
+            "required": true,
+            "training_min": 15000.0,
+            "training_max": 149999.0
+        },
+        "LoanAmount": {
+            "type": "numeric",
+            "required": true,
+            "training_min": 5000.0,
+            "training_max": 249999.0
+        },
+        "CreditScore": {
+            "type": "numeric",
+            "required": true,
+            "training_min": 300.0,
+            "training_max": 849.0
+        },
+        "MonthsEmployed": {
+            "type": "numeric",
+            "required": true,
+            "training_min": 0.0,
+            "training_max": 119.0
+        },
+        "NumCreditLines": {
+            "type": "numeric",
+            "required": true,
+            "training_min": 1.0,
+            "training_max": 4.0
+        },
+        "InterestRate": {
+            "type": "numeric",
+            "required": true,
+            "training_min": 2.0,
+            "training_max": 25.0
+        },
+        "LoanTerm": {
+            "type": "numeric",
+            "required": true,
+            "training_min": 12.0,
+            "training_max": 60.0
+        },
+        "DTIRatio": {
+            "type": "numeric",
+            "required": true,
+            "training_min": 0.1,
+            "training_max": 0.9
+        },
+        "Education": {
+            "type": "categorical",
+            "required": true,
+            "training_categories": [
+                "Bachelor's",
+                "High School",
+                "Master's",
+                "PhD"
+            ]
+        },
+        "EmploymentType": {
+            "type": "categorical",
+            "required": true,
+            "training_categories": [
+                "Full-time",
+                "Part-time",
+                "Self-employed",
+                "Unemployed"
+            ]
+        },
+        "MaritalStatus": {
+            "type": "categorical",
+            "required": true,
+            "training_categories": [
+                "Divorced",
+                "Married",
+                "Single"
+            ]
+        },
+        "HasMortgage": {
+            "type": "categorical",
+            "required": true,
+            "training_categories": [
+                "No",
+                "Yes"
+            ]
+        },
+        "HasDependents": {
+            "type": "categorical",
+            "required": true,
+            "training_categories": [
+                "No",
+                "Yes"
+            ]
+        },
+        "LoanPurpose": {
+            "type": "categorical",
+            "required": true,
+            "training_categories": [
+                "Auto",
+                "Business",
+                "Education",
+                "Home",
+                "Other"
+            ]
+        },
+        "HasCoSigner": {
+            "type": "categorical",
+            "required": true,
+            "training_categories": [
+                "No",
+                "Yes"
+            ]
+        }
+    }
+}

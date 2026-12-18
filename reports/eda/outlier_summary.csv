@@ -1,0 +1,10 @@
+feature,lower_bound,upper_bound,outlier_count,outlier_percent
+Age,-6.5,93.5,0,0.0
+Income,-52264.75,217309.25,0,0.0
+LoanAmount,-118087.5,373228.5,0,0.0
+CreditScore,24.5,1124.5,0,0.0
+MonthsEmployed,-60.0,180.0,0,0.0
+NumCreditLines,0.5,4.5,0,0.0
+InterestRate,-9.45,36.47,0,0.0
+LoanTerm,-12.0,84.0,0,0.0
+DTIRatio,-0.3,1.2999999999999998,0,0.0
