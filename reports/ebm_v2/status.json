@@ -1,32 +1,8 @@
 {
-  "status": "blocked_missing_dataset",
-  "created_at": "2026-12-18T18:10:30.015158+00:00",
-  "message": "FairLend V2 training data is unavailable. Real EBM retraining was not run. The old FairLend dataset was not used.",
-  "missing_files": {
-    "raw_dataset": "C:/Users/Dell/OneDrive/Desktop/Fairlend-V2/data/raw/Loan_default.csv",
-    "processed_clean": "C:/Users/Dell/OneDrive/Desktop/Fairlend-V2/data/processed/clean.csv",
-    "processed_train": "C:/Users/Dell/OneDrive/Desktop/Fairlend-V2/data/processed/train.csv",
-    "processed_test": "C:/Users/Dell/OneDrive/Desktop/Fairlend-V2/data/processed/test.csv"
-  },
-  "required_columns": [
-    "Age",
-    "Income",
-    "LoanAmount",
-    "CreditScore",
-    "MonthsEmployed",
-    "NumCreditLines",
-    "InterestRate",
-    "LoanTerm",
-    "DTIRatio",
-    "Education",
-    "EmploymentType",
-    "MaritalStatus",
-    "HasMortgage",
-    "HasDependents",
-    "LoanPurpose",
-    "HasCoSigner",
-    "Default"
-  ],
-  "expected_schema": "docs/input_schema.json",
-  "next_step": "Restore data/processed/train.csv and data/processed/test.csv (or data/raw/Loan_default.csv and run src/preprocessing.py), then run: python src/train_ebm.py"
+  "status": "trained_and_evaluated",
+  "created_at": "2026-12-18T18:56:31.791535+00:00",
+  "model_name": "FairLend V2 EBM",
+  "selected_strategy": "unweighted",
+  "model_path": "models/ebm_v2.joblib",
+  "model_sha256": "81d7bf02652b7fff2d82b5dafa14b6f96c5a753332d3fb6dc937a7b2c892974f"
 }

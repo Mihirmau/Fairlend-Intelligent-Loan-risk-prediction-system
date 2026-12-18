@@ -2,39 +2,87 @@
   "branch": "feature/xai",
   "base_branch": "feature/ml-model-training",
   "repository": "https://github.com/Mihirmau/Fairlend-Intelligent-Loan-risk-prediction-system",
+  "v2_dataset": {
+    "status": "validated_and_preprocessed",
+    "raw_rows": 255347,
+    "columns": 18,
+    "train_rows": 204277,
+    "test_rows": 51070,
+    "positive_rate": 0.116128,
+    "source": "archive/Loan_default.csv (local, not committed)",
+    "processed_paths": [
+      "data/processed/clean.csv",
+      "data/processed/train.csv",
+      "data/processed/test.csv"
+    ]
+  },
   "v2_xgboost": {
     "model_path": "models/fairlend_xgboost.joblib",
     "metadata_path": "models/model_metadata.json",
     "threshold": 0.17461,
     "status": "available_and_integrated",
     "source": "Existing V2 tracked artifact from feature/ml-model-training",
-    "test_metrics_source": "models/model_metadata.json (not recomputed here)"
+    "test_metrics_source": "recomputed on processed test.csv; matches models/model_metadata.json"
   },
   "v2_ebm": {
-    "status": "blocked_missing_dataset",
+    "status": "trained_and_evaluated",
     "model_path": "models/ebm_v2.joblib",
     "metadata_path": "models/ebm_v2_metadata.json",
     "report_dir": "reports/ebm_v2",
-    "trained": false,
-    "real_metrics_available": false,
-    "missing_files": [
-      "data/raw/Loan_default.csv",
-      "data/processed/clean.csv",
-      "data/processed/train.csv",
-      "data/processed/test.csv"
-    ],
-    "note": "V2 dataset files are git-ignored and absent from the clone. Old FairLend dataset was not used."
+    "trained": true,
+    "real_metrics_available": true,
+    "selected_strategy": "unweighted",
+    "weighted_candidate_tested": true,
+    "optuna_trials_per_strategy": 4,
+    "calibration": "isotonic",
+    "threshold": 0.16936671575846837,
+    "model_sha256": "81d7bf02652b7fff2d82b5dafa14b6f96c5a753332d3fb6dc937a7b2c892974f",
+    "test_metrics": {
+      "accuracy": 0.8009203054630899,
+      "balanced_accuracy": 0.6777353916092053,
+      "precision": 0.29579637485537985,
+      "recall": 0.5172820772213792,
+      "f1": 0.37637244678893456,
+      "roc_auc": 0.7603155567252877,
+      "pr_auc": 0.32434795893799667,
+      "brier_score": 0.09048877159181282,
+      "log_loss": 0.3150009211374256
+    }
   },
   "dice": {
     "engine": "src/dice_engine.py",
     "policy": "configs/counterfactual_policy.json",
     "xgboost_integration": "implemented_and_tested",
-    "ebm_integration": "implemented_pending_trained_v2_ebm",
-    "sensitive_attributes": ["Age", "MaritalStatus"]
+    "ebm_integration": "implemented_and_tested",
+    "sensitive_attributes": ["Age", "MaritalStatus"],
+    "samples": {
+      "xgboost": "reports/counterfactual/sample_xgboost_counterfactuals.json",
+      "ebm": "reports/counterfactual/sample_ebm_counterfactuals.json"
+    }
+  },
+  "explanations": {
+    "global": "reports/ebm_v2/global_explanation.json",
+    "feature_effect_curves": "reports/ebm_v2/feature_effect_curves.json",
+    "interactions": "reports/ebm_v2/interactions.json",
+    "local_example": "reports/ebm_v2/sample_local_explanation.json"
+  },
+  "model_comparison": {
+    "json": "reports/ebm_v2/model_comparison.json",
+    "csv": "reports/ebm_v2/model_comparison.csv"
   },
   "ebm_training_script": "src/train_ebm.py",
   "ebm_pipeline": "src/ebm_pipeline.py",
   "ebm_policy": "configs/ebm_policy.json",
   "output_schema": "docs/xai_output_schema.json",
-  "documentation": "docs/XAI_INTEGRATION.md"
+  "documentation": "docs/XAI_INTEGRATION.md",
+  "tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "count": 9,
+    "status": "passed"
+  },
+  "integration_readiness": {
+    "backend": "ready",
+    "frontend": "ready (JSON outputs and schema)",
+    "gemini": "ready (local and global explanation JSON; no Gemini code added)"
+  }
 }

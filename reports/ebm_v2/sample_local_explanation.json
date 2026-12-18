@@ -1,0 +1,271 @@
+{
+  "base_logit": -2.375157688025089,
+  "decision_logit": -3.294141482040672,
+  "raw_default_probability": 0.03577271864306225,
+  "default_probability": 0.040246673158065564,
+  "decision_threshold": 0.16936671575846837,
+  "predicted_class": 0,
+  "logit_additivity_error": 8.881784197001252e-16,
+  "term_count": 18,
+  "interaction_term_count": 2,
+  "terms": [
+    {
+      "term": "Income",
+      "features": [
+        "Income"
+      ],
+      "feature_values": [
+        20956
+      ],
+      "contribution_logit": 0.9109074218245823,
+      "direction": "increases_risk",
+      "term_type": "continuous",
+      "rank": 1
+    },
+    {
+      "term": "Age",
+      "features": [
+        "Age"
+      ],
+      "feature_values": [
+        54
+      ],
+      "contribution_logit": -0.43577839015166075,
+      "direction": "decreases_risk",
+      "term_type": "continuous",
+      "rank": 2
+    },
+    {
+      "term": "MonthsEmployed",
+      "features": [
+        "MonthsEmployed"
+      ],
+      "feature_values": [
+        102
+      ],
+      "contribution_logit": -0.3938255187446327,
+      "direction": "decreases_risk",
+      "term_type": "continuous",
+      "rank": 3
+    },
+    {
+      "term": "InterestRate",
+      "features": [
+        "InterestRate"
+      ],
+      "feature_values": [
+        8.99
+      ],
+      "contribution_logit": -0.31378096299728253,
+      "direction": "decreases_risk",
+      "term_type": "continuous",
+      "rank": 4
+    },
+    {
+      "term": "Income & LoanAmount",
+      "features": [
+        "Income",
+        "LoanAmount"
+      ],
+      "feature_values": [
+        20956,
+        87156
+      ],
+      "contribution_logit": -0.250125844169015,
+      "direction": "decreases_risk",
+      "term_type": "interaction",
+      "rank": 5
+    },
+    {
+      "term": "EmploymentType",
+      "features": [
+        "EmploymentType"
+      ],
+      "feature_values": [
+        "Full-time"
+      ],
+      "contribution_logit": -0.24107583801191979,
+      "direction": "decreases_risk",
+      "term_type": "nominal",
+      "rank": 6
+    },
+    {
+      "term": "CreditScore",
+      "features": [
+        "CreditScore"
+      ],
+      "feature_values": [
+        789
+      ],
+      "contribution_logit": -0.14250468909061278,
+      "direction": "decreases_risk",
+      "term_type": "continuous",
+      "rank": 7
+    },
+    {
+      "term": "NumCreditLines",
+      "features": [
+        "NumCreditLines"
+      ],
+      "feature_values": [
+        4
+      ],
+      "contribution_logit": 0.12622974752995814,
+      "direction": "increases_risk",
+      "term_type": "continuous",
+      "rank": 8
+    },
+    {
+      "term": "HasDependents",
+      "features": [
+        "HasDependents"
+      ],
+      "feature_values": [
+        "Yes"
+      ],
+      "contribution_logit": -0.12239161205380197,
+      "direction": "decreases_risk",
+      "term_type": "nominal",
+      "rank": 9
+    },
+    {
+      "term": "HasCoSigner",
+      "features": [
+        "HasCoSigner"
+      ],
+      "feature_values": [
+        "No"
+      ],
+      "contribution_logit": 0.11858599527455829,
+      "direction": "increases_risk",
+      "term_type": "nominal",
+      "rank": 10
+    },
+    {
+      "term": "LoanAmount",
+      "features": [
+        "LoanAmount"
+      ],
+      "feature_values": [
+        87156
+      ],
+      "contribution_logit": -0.11783943015149538,
+      "direction": "decreases_risk",
+      "term_type": "continuous",
+      "rank": 11
+    },
+    {
+      "term": "Education",
+      "features": [
+        "Education"
+      ],
+      "feature_values": [
+        "Master's"
+      ],
+      "contribution_logit": -0.07424885406302578,
+      "direction": "decreases_risk",
+      "term_type": "nominal",
+      "rank": 12
+    },
+    {
+      "term": "HasMortgage",
+      "features": [
+        "HasMortgage"
+      ],
+      "feature_values": [
+        "Yes"
+      ],
+      "contribution_logit": -0.07044467178897246,
+      "direction": "decreases_risk",
+      "term_type": "nominal",
+      "rank": 13
+    },
+    {
+      "term": "DTIRatio",
+      "features": [
+        "DTIRatio"
+      ],
+      "feature_values": [
+        0.65
+      ],
+      "contribution_logit": 0.05125271699790384,
+      "direction": "increases_risk",
+      "term_type": "continuous",
+      "rank": 14
+    },
+    {
+      "term": "LoanPurpose",
+      "features": [
+        "LoanPurpose"
+      ],
+      "feature_values": [
+        "Education"
+      ],
+      "contribution_logit": 0.02890436251071497,
+      "direction": "increases_risk",
+      "term_type": "nominal",
+      "rank": 15
+    },
+    {
+      "term": "MaritalStatus",
+      "features": [
+        "MaritalStatus"
+      ],
+      "feature_values": [
+        "Single"
+      ],
+      "contribution_logit": 0.015519098684674153,
+      "direction": "increases_risk",
+      "term_type": "nominal",
+      "rank": 16
+    },
+    {
+      "term": "Age & MonthsEmployed",
+      "features": [
+        "Age",
+        "MonthsEmployed"
+      ],
+      "feature_values": [
+        54,
+        102
+      ],
+      "contribution_logit": -0.00440339263631704,
+      "direction": "decreases_risk",
+      "term_type": "interaction",
+      "rank": 17
+    },
+    {
+      "term": "LoanTerm",
+      "features": [
+        "LoanTerm"
+      ],
+      "feature_values": [
+        24
+      ],
+      "contribution_logit": -0.003963932979239107,
+      "direction": "decreases_risk",
+      "term_type": "continuous",
+      "rank": 18
+    }
+  ],
+  "prepared_features": {
+    "Age": 54,
+    "Income": 20956,
+    "LoanAmount": 87156,
+    "CreditScore": 789,
+    "MonthsEmployed": 102,
+    "NumCreditLines": 4,
+    "InterestRate": 8.99,
+    "LoanTerm": 24,
+    "DTIRatio": 0.65,
+    "Education": "Master's",
+    "EmploymentType": "Full-time",
+    "MaritalStatus": "Single",
+    "HasMortgage": "Yes",
+    "HasDependents": "Yes",
+    "LoanPurpose": "Education",
+    "HasCoSigner": "No"
+  },
+  "explanation_method": "native_ebm_terms",
+  "calibration_note": "Native EBM term contributions add up on the raw logit scale. The calibrated probability applies the stored probability calibrator after the native EBM score."
+}

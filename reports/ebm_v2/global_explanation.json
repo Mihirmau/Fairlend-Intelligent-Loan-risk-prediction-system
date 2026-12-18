@@ -1,0 +1,296 @@
+{
+  "model_name": "FairLend V2 EBM",
+  "explanation_method": "native_ebm",
+  "background_samples": 142993,
+  "input_feature_count": 16,
+  "model_feature_count": 16,
+  "term_count": 18,
+  "interaction_count": 2,
+  "sensitive_attributes_audit_only": [
+    "Age",
+    "MaritalStatus"
+  ],
+  "prepared_features": [
+    "Age",
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "NumCreditLines",
+    "InterestRate",
+    "LoanTerm",
+    "DTIRatio",
+    "Education",
+    "EmploymentType",
+    "MaritalStatus",
+    "HasMortgage",
+    "HasDependents",
+    "LoanPurpose",
+    "HasCoSigner"
+  ],
+  "term_importance": [
+    {
+      "term": "Age",
+      "features": [
+        "Age"
+      ],
+      "term_type": "continuous",
+      "importance": 0.5072899385200098,
+      "rank": 1
+    },
+    {
+      "term": "InterestRate",
+      "features": [
+        "InterestRate"
+      ],
+      "term_type": "continuous",
+      "importance": 0.3764684909029086,
+      "rank": 2
+    },
+    {
+      "term": "MonthsEmployed",
+      "features": [
+        "MonthsEmployed"
+      ],
+      "term_type": "continuous",
+      "importance": 0.28364802921783766,
+      "rank": 3
+    },
+    {
+      "term": "Income",
+      "features": [
+        "Income"
+      ],
+      "term_type": "continuous",
+      "importance": 0.2686046016236804,
+      "rank": 4
+    },
+    {
+      "term": "LoanAmount",
+      "features": [
+        "LoanAmount"
+      ],
+      "term_type": "continuous",
+      "importance": 0.24505593402805606,
+      "rank": 5
+    },
+    {
+      "term": "HasDependents",
+      "features": [
+        "HasDependents"
+      ],
+      "term_type": "nominal",
+      "importance": 0.12238733241731439,
+      "rank": 6
+    },
+    {
+      "term": "EmploymentType",
+      "features": [
+        "EmploymentType"
+      ],
+      "term_type": "nominal",
+      "importance": 0.11979863977573026,
+      "rank": 7
+    },
+    {
+      "term": "HasCoSigner",
+      "features": [
+        "HasCoSigner"
+      ],
+      "term_type": "nominal",
+      "importance": 0.11868634218264625,
+      "rank": 8
+    },
+    {
+      "term": "Income & LoanAmount",
+      "features": [
+        "Income",
+        "LoanAmount"
+      ],
+      "term_type": "interaction",
+      "importance": 0.10214691697612363,
+      "rank": 9
+    },
+    {
+      "term": "CreditScore",
+      "features": [
+        "CreditScore"
+      ],
+      "term_type": "continuous",
+      "importance": 0.09417019188912282,
+      "rank": 10
+    },
+    {
+      "term": "Education",
+      "features": [
+        "Education"
+      ],
+      "term_type": "nominal",
+      "importance": 0.0929956336848095,
+      "rank": 11
+    },
+    {
+      "term": "NumCreditLines",
+      "features": [
+        "NumCreditLines"
+      ],
+      "term_type": "continuous",
+      "importance": 0.09152981800407572,
+      "rank": 12
+    },
+    {
+      "term": "MaritalStatus",
+      "features": [
+        "MaritalStatus"
+      ],
+      "term_type": "nominal",
+      "importance": 0.0760421719880608,
+      "rank": 13
+    },
+    {
+      "term": "HasMortgage",
+      "features": [
+        "HasMortgage"
+      ],
+      "term_type": "nominal",
+      "importance": 0.07066586903382534,
+      "rank": 14
+    },
+    {
+      "term": "LoanPurpose",
+      "features": [
+        "LoanPurpose"
+      ],
+      "term_type": "nominal",
+      "importance": 0.065210302956377,
+      "rank": 15
+    },
+    {
+      "term": "DTIRatio",
+      "features": [
+        "DTIRatio"
+      ],
+      "term_type": "continuous",
+      "importance": 0.05479278115481256,
+      "rank": 16
+    },
+    {
+      "term": "Age & MonthsEmployed",
+      "features": [
+        "Age",
+        "MonthsEmployed"
+      ],
+      "term_type": "interaction",
+      "importance": 0.01657942706173901,
+      "rank": 17
+    },
+    {
+      "term": "LoanTerm",
+      "features": [
+        "LoanTerm"
+      ],
+      "term_type": "continuous",
+      "importance": 0.006392047778993317,
+      "rank": 18
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "Age",
+      "main_effect_importance": 0.5072899385200098,
+      "total_effect_importance": 0.5238693655817488,
+      "rank": 1
+    },
+    {
+      "feature": "InterestRate",
+      "main_effect_importance": 0.3764684909029086,
+      "total_effect_importance": 0.3764684909029086,
+      "rank": 2
+    },
+    {
+      "feature": "Income",
+      "main_effect_importance": 0.2686046016236804,
+      "total_effect_importance": 0.37075151859980404,
+      "rank": 3
+    },
+    {
+      "feature": "LoanAmount",
+      "main_effect_importance": 0.24505593402805606,
+      "total_effect_importance": 0.3472028510041797,
+      "rank": 4
+    },
+    {
+      "feature": "MonthsEmployed",
+      "main_effect_importance": 0.28364802921783766,
+      "total_effect_importance": 0.3002274562795767,
+      "rank": 5
+    },
+    {
+      "feature": "HasDependents",
+      "main_effect_importance": 0.12238733241731439,
+      "total_effect_importance": 0.12238733241731439,
+      "rank": 6
+    },
+    {
+      "feature": "EmploymentType",
+      "main_effect_importance": 0.11979863977573026,
+      "total_effect_importance": 0.11979863977573026,
+      "rank": 7
+    },
+    {
+      "feature": "HasCoSigner",
+      "main_effect_importance": 0.11868634218264625,
+      "total_effect_importance": 0.11868634218264625,
+      "rank": 8
+    },
+    {
+      "feature": "CreditScore",
+      "main_effect_importance": 0.09417019188912282,
+      "total_effect_importance": 0.09417019188912282,
+      "rank": 9
+    },
+    {
+      "feature": "Education",
+      "main_effect_importance": 0.0929956336848095,
+      "total_effect_importance": 0.0929956336848095,
+      "rank": 10
+    },
+    {
+      "feature": "NumCreditLines",
+      "main_effect_importance": 0.09152981800407572,
+      "total_effect_importance": 0.09152981800407572,
+      "rank": 11
+    },
+    {
+      "feature": "MaritalStatus",
+      "main_effect_importance": 0.0760421719880608,
+      "total_effect_importance": 0.0760421719880608,
+      "rank": 12
+    },
+    {
+      "feature": "HasMortgage",
+      "main_effect_importance": 0.07066586903382534,
+      "total_effect_importance": 0.07066586903382534,
+      "rank": 13
+    },
+    {
+      "feature": "LoanPurpose",
+      "main_effect_importance": 0.065210302956377,
+      "total_effect_importance": 0.065210302956377,
+      "rank": 14
+    },
+    {
+      "feature": "DTIRatio",
+      "main_effect_importance": 0.05479278115481256,
+      "total_effect_importance": 0.05479278115481256,
+      "rank": 15
+    },
+    {
+      "feature": "LoanTerm",
+      "main_effect_importance": 0.006392047778993317,
+      "total_effect_importance": 0.006392047778993317,
+      "rank": 16
+    }
+  ],
+  "missing_values_note": "EBM keeps a separate score for missing values; the missing bin score is reported separately from the displayed curve."
+}

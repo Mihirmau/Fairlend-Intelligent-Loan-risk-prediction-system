@@ -224,6 +224,58 @@ class TestV2PolicyAndXGBoostIntegration(unittest.TestCase):
             _validate_policy(broken)
 
 
+class TestV2TrainedEbmArtifact(unittest.TestCase):
+    @unittest.skipUnless(
+        (ROOT / "models" / "ebm_v2.joblib").exists()
+        and (ROOT / "models" / "ebm_v2_metadata.json").exists(),
+        "trained V2 EBM artifact is not present",
+    )
+    def test_trained_ebm_loads_scores_and_generates_counterfactuals(self):
+        model, metadata = load_model("ebm")
+        self.assertEqual(model.input_features, metadata["features"])
+        self.assertAlmostEqual(model.threshold, metadata["decision_threshold"], places=12)
+
+        frame = pd.DataFrame([LOW_RISK_APPLICANT, HIGH_RISK_APPLICANT])
+        probabilities = model.predict_proba(frame)
+        self.assertEqual(probabilities.shape, (2, 2))
+        self.assertTrue(np.all(probabilities >= 0.0) and np.all(probabilities <= 1.0))
+        predicted = model.predict(frame)
+        self.assertEqual(
+            list(predicted), [int(p >= model.threshold) for p in probabilities[:, 1]]
+        )
+
+        result = generate_counterfactuals(
+            HIGH_RISK_APPLICANT,
+            num_counterfactuals=3,
+            model=model,
+            metadata=metadata,
+            policy=load_policy(),
+        )
+        self.assertEqual(result["status"], "counterfactuals_generated")
+        self.assertAlmostEqual(
+            result["decision_threshold"], metadata["decision_threshold"], places=12
+        )
+        self.assertGreaterEqual(len(result["scenarios"]), 3)
+        self.assertLessEqual(len(result["scenarios"]), 5)
+        actionable = set(load_policy()["actionable_features"])
+        for scenario in result["scenarios"]:
+            modified = scenario["modified_attributes"]
+            self.assertTrue(set(modified).issubset(actionable))
+            self.assertNotIn("Age", modified)
+            self.assertNotIn("MaritalStatus", modified)
+            self.assertLess(
+                scenario["revised_risk"]["default_probability"],
+                result["decision_threshold"],
+            )
+            candidate = {**HIGH_RISK_APPLICANT, **modified}
+            expected = float(model.predict_proba(pd.DataFrame([candidate]))[0, 1])
+            self.assertAlmostEqual(
+                scenario["revised_risk"]["default_probability"], expected, places=12
+            )
+        self.assertTrue((ROOT / "models" / "ebm_v2.joblib").exists())
+        self.assertTrue((ROOT / "reports" / "ebm_v2" / "model_comparison.json").exists())
+
+
 class TestV2EbmSyntheticPipeline(unittest.TestCase):
     def _synthetic_data(self, rows, seed):
         rng = np.random.default_rng(seed)
