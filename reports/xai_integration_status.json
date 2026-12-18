@@ -1,0 +1,40 @@
+{
+  "branch": "feature/xai",
+  "base_branch": "feature/ml-model-training",
+  "repository": "https://github.com/Mihirmau/Fairlend-Intelligent-Loan-risk-prediction-system",
+  "v2_xgboost": {
+    "model_path": "models/fairlend_xgboost.joblib",
+    "metadata_path": "models/model_metadata.json",
+    "threshold": 0.17461,
+    "status": "available_and_integrated",
+    "source": "Existing V2 tracked artifact from feature/ml-model-training",
+    "test_metrics_source": "models/model_metadata.json (not recomputed here)"
+  },
+  "v2_ebm": {
+    "status": "blocked_missing_dataset",
+    "model_path": "models/ebm_v2.joblib",
+    "metadata_path": "models/ebm_v2_metadata.json",
+    "report_dir": "reports/ebm_v2",
+    "trained": false,
+    "real_metrics_available": false,
+    "missing_files": [
+      "data/raw/Loan_default.csv",
+      "data/processed/clean.csv",
+      "data/processed/train.csv",
+      "data/processed/test.csv"
+    ],
+    "note": "V2 dataset files are git-ignored and absent from the clone. Old FairLend dataset was not used."
+  },
+  "dice": {
+    "engine": "src/dice_engine.py",
+    "policy": "configs/counterfactual_policy.json",
+    "xgboost_integration": "implemented_and_tested",
+    "ebm_integration": "implemented_pending_trained_v2_ebm",
+    "sensitive_attributes": ["Age", "MaritalStatus"]
+  },
+  "ebm_training_script": "src/train_ebm.py",
+  "ebm_pipeline": "src/ebm_pipeline.py",
+  "ebm_policy": "configs/ebm_policy.json",
+  "output_schema": "docs/xai_output_schema.json",
+  "documentation": "docs/XAI_INTEGRATION.md"
+}

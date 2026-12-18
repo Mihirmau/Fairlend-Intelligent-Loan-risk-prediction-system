@@ -1,0 +1,14 @@
+# Extra dependencies for FairLend V2 XAI integration (DiCE + EBM).
+# Install after the core V2 requirements:
+#   pip install -r requirements.txt
+#   pip install -r requirements-xai.txt
+dice-ml==0.12
+interpret==0.7.8
+joblib==1.6.0
+numpy>=2.0
+pandas>=2.3
+scikit-learn>=1.7
+xgboost>=3.2
+optuna>=4.0
+lightgbm>=4.0
+matplotlib>=3.10
