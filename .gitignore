@@ -49,3 +49,9 @@ mlruns/
 
 # Large EqualizedOdds ensemble binaries are local and regenerable
 models/mitigated/*equalized_odds*.joblib
+
+node_modules/
+frontend/dist/
+runtime/
+*.tsbuildinfo
+.qa/

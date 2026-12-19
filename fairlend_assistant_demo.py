@@ -67,6 +67,14 @@ def gemini_summary(output):
         "eligibility decisions, financial advice, and causal claims.\n"
         + json.dumps(output)
     )
+    return generate_text(prompt)
+
+
+def generate_text(prompt):
+    api_key = os.environ["GEMINI_API_KEY"].strip()
+    model = os.environ["GEMINI_MODEL"].strip()
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", model):
+        raise ValueError("Invalid model")
     request = Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8"),
