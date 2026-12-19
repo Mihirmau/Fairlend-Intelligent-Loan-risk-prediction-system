@@ -1,0 +1,660 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-12-19T04:52:24.697223+00:00",
+  "disparity_detected": true,
+  "flag_count": 28,
+  "warning_count": 0,
+  "recourse_flag_count": 4,
+  "thresholds": {
+    "demographic_parity_difference_max": 0.1,
+    "disparate_impact_ratio_min": 0.8,
+    "disparate_impact_ratio_max": 1.25,
+    "equal_opportunity_difference_max": 0.1,
+    "equalized_odds_difference_max": 0.1,
+    "calibration_bias_gap_max": 0.05,
+    "max_group_calibration_error_max": 0.05
+  },
+  "models": {
+    "xgboost": {
+      "display_name": "V2 XGBoost",
+      "fairness": {
+        "Age": {
+          "metrics": {
+            "demographic_parity_difference": 0.47327727150426546,
+            "disparate_impact_ratio": 0.511766937178875,
+            "equal_opportunity_difference": 0.4181628729005341,
+            "equalized_odds_difference": 0.5937714852319801,
+            "calibration_bias_gap": 0.008192396649263495,
+            "max_group_calibration_error": 0.004690186139045677
+          },
+          "flags": [
+            {
+              "attribute": "Age",
+              "metric": "demographic_parity_difference",
+              "value": 0.47327727150426546,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "demographic_parity_difference_max",
+              "severity": "review",
+              "message": "Age: demographic_parity_difference = 0.4733 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Age",
+              "metric": "disparate_impact_ratio",
+              "value": 0.511766937178875,
+              "threshold": 0.8,
+              "direction": "outside_range",
+              "threshold_key": "disparate_impact_ratio_min",
+              "severity": "review",
+              "message": "Age: disparate_impact_ratio = 0.5118 breaches policy threshold 0.8."
+            },
+            {
+              "attribute": "Age",
+              "metric": "equal_opportunity_difference",
+              "value": 0.4181628729005341,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equal_opportunity_difference_max",
+              "severity": "review",
+              "message": "Age: equal_opportunity_difference = 0.4182 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Age",
+              "metric": "equalized_odds_difference",
+              "value": 0.5937714852319801,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equalized_odds_difference_max",
+              "severity": "review",
+              "message": "Age: equalized_odds_difference = 0.5938 breaches policy threshold 0.1."
+            }
+          ],
+          "warnings": [],
+          "sample_sizes": {
+            "18-25": 7801,
+            "26-35": 9896,
+            "36-45": 9981,
+            "46-55": 9779,
+            "56-69": 13613
+          }
+        },
+        "Income": {
+          "metrics": {
+            "demographic_parity_difference": 0.2912225991230595,
+            "disparate_impact_ratio": 0.66484282891574,
+            "equal_opportunity_difference": 0.2381029498547902,
+            "equalized_odds_difference": 0.41811154617887125,
+            "calibration_bias_gap": 0.006432529330674466,
+            "max_group_calibration_error": 0.004983969499251728
+          },
+          "flags": [
+            {
+              "attribute": "Income",
+              "metric": "demographic_parity_difference",
+              "value": 0.2912225991230595,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "demographic_parity_difference_max",
+              "severity": "review",
+              "message": "Income: demographic_parity_difference = 0.2912 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Income",
+              "metric": "disparate_impact_ratio",
+              "value": 0.66484282891574,
+              "threshold": 0.8,
+              "direction": "outside_range",
+              "threshold_key": "disparate_impact_ratio_min",
+              "severity": "review",
+              "message": "Income: disparate_impact_ratio = 0.6648 breaches policy threshold 0.8."
+            },
+            {
+              "attribute": "Income",
+              "metric": "equal_opportunity_difference",
+              "value": 0.2381029498547902,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equal_opportunity_difference_max",
+              "severity": "review",
+              "message": "Income: equal_opportunity_difference = 0.2381 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Income",
+              "metric": "equalized_odds_difference",
+              "value": 0.41811154617887125,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equalized_odds_difference_max",
+              "severity": "review",
+              "message": "Income: equalized_odds_difference = 0.4181 breaches policy threshold 0.1."
+            }
+          ],
+          "warnings": [],
+          "sample_sizes": {
+            "120k_and_above": 11275,
+            "40k_to_79k": 15239,
+            "80k_to_119k": 15089,
+            "under_40k": 9467
+          }
+        }
+      }
+    },
+    "ebm": {
+      "display_name": "V2 EBM",
+      "fairness": {
+        "Age": {
+          "metrics": {
+            "demographic_parity_difference": 0.4601745375745657,
+            "disparate_impact_ratio": 0.523695561131192,
+            "equal_opportunity_difference": 0.40316591621887055,
+            "equalized_odds_difference": 0.5827580905394153,
+            "calibration_bias_gap": 0.0027497305774927677,
+            "max_group_calibration_error": 0.002881680887934071
+          },
+          "flags": [
+            {
+              "attribute": "Age",
+              "metric": "demographic_parity_difference",
+              "value": 0.4601745375745657,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "demographic_parity_difference_max",
+              "severity": "review",
+              "message": "Age: demographic_parity_difference = 0.4602 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Age",
+              "metric": "disparate_impact_ratio",
+              "value": 0.523695561131192,
+              "threshold": 0.8,
+              "direction": "outside_range",
+              "threshold_key": "disparate_impact_ratio_min",
+              "severity": "review",
+              "message": "Age: disparate_impact_ratio = 0.5237 breaches policy threshold 0.8."
+            },
+            {
+              "attribute": "Age",
+              "metric": "equal_opportunity_difference",
+              "value": 0.40316591621887055,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equal_opportunity_difference_max",
+              "severity": "review",
+              "message": "Age: equal_opportunity_difference = 0.4032 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Age",
+              "metric": "equalized_odds_difference",
+              "value": 0.5827580905394153,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equalized_odds_difference_max",
+              "severity": "review",
+              "message": "Age: equalized_odds_difference = 0.5828 breaches policy threshold 0.1."
+            }
+          ],
+          "warnings": [],
+          "sample_sizes": {
+            "18-25": 7801,
+            "26-35": 9896,
+            "36-45": 9981,
+            "46-55": 9779,
+            "56-69": 13613
+          }
+        },
+        "Income": {
+          "metrics": {
+            "demographic_parity_difference": 0.2927134990745345,
+            "disparate_impact_ratio": 0.6632544992729758,
+            "equal_opportunity_difference": 0.23742113384564567,
+            "equalized_odds_difference": 0.41908324080026493,
+            "calibration_bias_gap": 0.009716448944298892,
+            "max_group_calibration_error": 0.007786707990399544
+          },
+          "flags": [
+            {
+              "attribute": "Income",
+              "metric": "demographic_parity_difference",
+              "value": 0.2927134990745345,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "demographic_parity_difference_max",
+              "severity": "review",
+              "message": "Income: demographic_parity_difference = 0.2927 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Income",
+              "metric": "disparate_impact_ratio",
+              "value": 0.6632544992729758,
+              "threshold": 0.8,
+              "direction": "outside_range",
+              "threshold_key": "disparate_impact_ratio_min",
+              "severity": "review",
+              "message": "Income: disparate_impact_ratio = 0.6633 breaches policy threshold 0.8."
+            },
+            {
+              "attribute": "Income",
+              "metric": "equal_opportunity_difference",
+              "value": 0.23742113384564567,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equal_opportunity_difference_max",
+              "severity": "review",
+              "message": "Income: equal_opportunity_difference = 0.2374 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Income",
+              "metric": "equalized_odds_difference",
+              "value": 0.41908324080026493,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equalized_odds_difference_max",
+              "severity": "review",
+              "message": "Income: equalized_odds_difference = 0.4191 breaches policy threshold 0.1."
+            }
+          ],
+          "warnings": [],
+          "sample_sizes": {
+            "120k_and_above": 11275,
+            "40k_to_79k": 15239,
+            "80k_to_119k": 15089,
+            "under_40k": 9467
+          }
+        }
+      }
+    },
+    "age_excluded_xgboost": {
+      "display_name": "Age-excluded XGBoost",
+      "fairness": {
+        "Age": {
+          "metrics": {
+            "demographic_parity_difference": 0.008300369237855265,
+            "disparate_impact_ratio": 0.9896393795676761,
+            "equal_opportunity_difference": 0.037954387539206325,
+            "equalized_odds_difference": 0.04845078116967516,
+            "calibration_bias_gap": 0.15354454338041415,
+            "max_group_calibration_error": 0.09123193968644723
+          },
+          "flags": [
+            {
+              "attribute": "Age",
+              "metric": "calibration_bias_gap",
+              "value": 0.15354454338041415,
+              "threshold": 0.05,
+              "direction": "above_max",
+              "threshold_key": "calibration_bias_gap_max",
+              "severity": "review",
+              "message": "Age: calibration_bias_gap = 0.1535 breaches policy threshold 0.05."
+            },
+            {
+              "attribute": "Age",
+              "metric": "max_group_calibration_error",
+              "value": 0.09123193968644723,
+              "threshold": 0.05,
+              "direction": "above_max",
+              "threshold_key": "max_group_calibration_error_max",
+              "severity": "review",
+              "message": "Age: max_group_calibration_error = 0.0912 breaches policy threshold 0.05."
+            }
+          ],
+          "warnings": [],
+          "sample_sizes": {
+            "18-25": 7801,
+            "26-35": 9896,
+            "36-45": 9981,
+            "46-55": 9779,
+            "56-69": 13613
+          }
+        },
+        "Income": {
+          "metrics": {
+            "demographic_parity_difference": 0.36823237306765455,
+            "disparate_impact_ratio": 0.5844024017679874,
+            "equal_opportunity_difference": 0.3195664009811049,
+            "equalized_odds_difference": 0.500356885434321,
+            "calibration_bias_gap": 0.00948953996233974,
+            "max_group_calibration_error": 0.006728937461261866
+          },
+          "flags": [
+            {
+              "attribute": "Income",
+              "metric": "demographic_parity_difference",
+              "value": 0.36823237306765455,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "demographic_parity_difference_max",
+              "severity": "review",
+              "message": "Income: demographic_parity_difference = 0.3682 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Income",
+              "metric": "disparate_impact_ratio",
+              "value": 0.5844024017679874,
+              "threshold": 0.8,
+              "direction": "outside_range",
+              "threshold_key": "disparate_impact_ratio_min",
+              "severity": "review",
+              "message": "Income: disparate_impact_ratio = 0.5844 breaches policy threshold 0.8."
+            },
+            {
+              "attribute": "Income",
+              "metric": "equal_opportunity_difference",
+              "value": 0.3195664009811049,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equal_opportunity_difference_max",
+              "severity": "review",
+              "message": "Income: equal_opportunity_difference = 0.3196 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Income",
+              "metric": "equalized_odds_difference",
+              "value": 0.500356885434321,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equalized_odds_difference_max",
+              "severity": "review",
+              "message": "Income: equalized_odds_difference = 0.5004 breaches policy threshold 0.1."
+            }
+          ],
+          "warnings": [],
+          "sample_sizes": {
+            "120k_and_above": 11275,
+            "40k_to_79k": 15239,
+            "80k_to_119k": 15089,
+            "under_40k": 9467
+          }
+        }
+      }
+    },
+    "age_excluded_ebm": {
+      "display_name": "Age-excluded EBM",
+      "fairness": {
+        "Age": {
+          "metrics": {
+            "demographic_parity_difference": 0.008528192438778115,
+            "disparate_impact_ratio": 0.9894546022645938,
+            "equal_opportunity_difference": 0.036753121883896345,
+            "equalized_odds_difference": 0.05829999031375965,
+            "calibration_bias_gap": 0.154369051596297,
+            "max_group_calibration_error": 0.0908153537374199
+          },
+          "flags": [
+            {
+              "attribute": "Age",
+              "metric": "calibration_bias_gap",
+              "value": 0.154369051596297,
+              "threshold": 0.05,
+              "direction": "above_max",
+              "threshold_key": "calibration_bias_gap_max",
+              "severity": "review",
+              "message": "Age: calibration_bias_gap = 0.1544 breaches policy threshold 0.05."
+            },
+            {
+              "attribute": "Age",
+              "metric": "max_group_calibration_error",
+              "value": 0.0908153537374199,
+              "threshold": 0.05,
+              "direction": "above_max",
+              "threshold_key": "max_group_calibration_error_max",
+              "severity": "review",
+              "message": "Age: max_group_calibration_error = 0.0908 breaches policy threshold 0.05."
+            }
+          ],
+          "warnings": [],
+          "sample_sizes": {
+            "18-25": 7801,
+            "26-35": 9896,
+            "36-45": 9981,
+            "46-55": 9779,
+            "56-69": 13613
+          }
+        },
+        "Income": {
+          "metrics": {
+            "demographic_parity_difference": 0.3613149188791407,
+            "disparate_impact_ratio": 0.5976071009124545,
+            "equal_opportunity_difference": 0.30988767125823646,
+            "equalized_odds_difference": 0.5014486921529175,
+            "calibration_bias_gap": 0.009722863702774254,
+            "max_group_calibration_error": 0.007158575735450173
+          },
+          "flags": [
+            {
+              "attribute": "Income",
+              "metric": "demographic_parity_difference",
+              "value": 0.3613149188791407,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "demographic_parity_difference_max",
+              "severity": "review",
+              "message": "Income: demographic_parity_difference = 0.3613 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Income",
+              "metric": "disparate_impact_ratio",
+              "value": 0.5976071009124545,
+              "threshold": 0.8,
+              "direction": "outside_range",
+              "threshold_key": "disparate_impact_ratio_min",
+              "severity": "review",
+              "message": "Income: disparate_impact_ratio = 0.5976 breaches policy threshold 0.8."
+            },
+            {
+              "attribute": "Income",
+              "metric": "equal_opportunity_difference",
+              "value": 0.30988767125823646,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equal_opportunity_difference_max",
+              "severity": "review",
+              "message": "Income: equal_opportunity_difference = 0.3099 breaches policy threshold 0.1."
+            },
+            {
+              "attribute": "Income",
+              "metric": "equalized_odds_difference",
+              "value": 0.5014486921529175,
+              "threshold": 0.1,
+              "direction": "above_max",
+              "threshold_key": "equalized_odds_difference_max",
+              "severity": "review",
+              "message": "Income: equalized_odds_difference = 0.5014 breaches policy threshold 0.1."
+            }
+          ],
+          "warnings": [],
+          "sample_sizes": {
+            "120k_and_above": 11275,
+            "40k_to_79k": 15239,
+            "80k_to_119k": 15089,
+            "under_40k": 9467
+          }
+        }
+      }
+    }
+  },
+  "recourse": {
+    "xgboost": {
+      "overall": {
+        "sampled_applicants": 40,
+        "available_count": 2,
+        "availability_rate": 0.05,
+        "average_recourse_cost": 0.153216,
+        "counterfactual_validity": 1.0,
+        "returned_scenarios": 120,
+        "valid_scenarios": 120,
+        "mean_changed_features": 1.0,
+        "mean_sparsity_score": 0.833333,
+        "mean_robustness": 0.75,
+        "mean_estimated_months": 7.4335,
+        "status_counts": {
+          "search_unsuccessful": 29,
+          "proven_absence_within_policy_bounds": 9,
+          "available": 2
+        }
+      },
+      "availability_gap": 0.125,
+      "average_cost_gap": 0.021568000000000004,
+      "flags": [
+        {
+          "metric": "availability_gap",
+          "value": 0.125,
+          "threshold": 0.1,
+          "severity": "review",
+          "message": "xgboost: recourse availability gap = 0.1250 breaches policy threshold 0.1."
+        },
+        {
+          "metric": "mean_robustness",
+          "value": 0.75,
+          "threshold": 0.8,
+          "severity": "review",
+          "message": "xgboost: mean counterfactual robustness = 0.7500 is below policy threshold 0.8."
+        }
+      ]
+    },
+    "ebm": {
+      "overall": {
+        "sampled_applicants": 40,
+        "available_count": 8,
+        "availability_rate": 0.2,
+        "average_recourse_cost": 0.15741,
+        "counterfactual_validity": 1.0,
+        "returned_scenarios": 113,
+        "valid_scenarios": 113,
+        "mean_changed_features": 1.625,
+        "mean_sparsity_score": 0.729167,
+        "mean_robustness": 0.895833,
+        "mean_estimated_months": 6.0347,
+        "status_counts": {
+          "search_unsuccessful": 26,
+          "proven_absence_within_policy_bounds": 6,
+          "available": 8
+        }
+      },
+      "availability_gap": 0.375,
+      "average_cost_gap": 0.15512200000000004,
+      "flags": [
+        {
+          "metric": "availability_gap",
+          "value": 0.375,
+          "threshold": 0.1,
+          "severity": "review",
+          "message": "ebm: recourse availability gap = 0.3750 breaches policy threshold 0.1."
+        },
+        {
+          "metric": "average_cost_gap",
+          "value": 0.15512200000000004,
+          "threshold": 0.1,
+          "severity": "review",
+          "message": "ebm: average recourse cost gap = 0.1551 breaches policy threshold 0.1."
+        }
+      ]
+    }
+  },
+  "age_sensitivity": {
+    "excluded_feature": "Age",
+    "performance": {
+      "xgboost": {
+        "roc_auc": 0.7595788880588781,
+        "pr_auc": 0.3322538011713701,
+        "f1": 0.372765123683566,
+        "balanced_accuracy": 0.6751250485541002
+      },
+      "age_excluded_xgboost": {
+        "roc_auc": 0.7110981015948679,
+        "pr_auc": 0.274644765402857,
+        "f1": 0.32179824830036136,
+        "balanced_accuracy": 0.6354070933273277
+      },
+      "ebm": {
+        "roc_auc": 0.7603155567252877,
+        "pr_auc": 0.32434795893799667,
+        "f1": 0.37637244678893456,
+        "balanced_accuracy": 0.6777353916092053
+      },
+      "age_excluded_ebm": {
+        "roc_auc": 0.7121319713506463,
+        "pr_auc": 0.2671553588919019,
+        "f1": 0.3226494386251019,
+        "balanced_accuracy": 0.6344147371847815
+      }
+    },
+    "age_disparity": {
+      "xgboost": {
+        "demographic_parity_difference": 0.47327727150426546,
+        "disparate_impact_ratio": 0.511766937178875,
+        "equal_opportunity_difference": 0.4181628729005341,
+        "equalized_odds_difference": 0.5937714852319801,
+        "calibration_bias_gap": 0.008192396649263495,
+        "max_group_calibration_error": 0.004690186139045677
+      },
+      "age_excluded_xgboost": {
+        "demographic_parity_difference": 0.008300369237855265,
+        "disparate_impact_ratio": 0.9896393795676761,
+        "equal_opportunity_difference": 0.037954387539206325,
+        "equalized_odds_difference": 0.04845078116967516,
+        "calibration_bias_gap": 0.15354454338041415,
+        "max_group_calibration_error": 0.09123193968644723
+      },
+      "ebm": {
+        "demographic_parity_difference": 0.4601745375745657,
+        "disparate_impact_ratio": 0.523695561131192,
+        "equal_opportunity_difference": 0.40316591621887055,
+        "equalized_odds_difference": 0.5827580905394153,
+        "calibration_bias_gap": 0.0027497305774927677,
+        "max_group_calibration_error": 0.002881680887934071
+      },
+      "age_excluded_ebm": {
+        "demographic_parity_difference": 0.008528192438778115,
+        "disparate_impact_ratio": 0.9894546022645938,
+        "equal_opportunity_difference": 0.036753121883896345,
+        "equalized_odds_difference": 0.05829999031375965,
+        "calibration_bias_gap": 0.154369051596297,
+        "max_group_calibration_error": 0.0908153537374199
+      }
+    }
+  },
+  "recommendations": [
+    {
+      "id": "mitigation_threshold_review",
+      "title": "Run a group-aware threshold review experiment",
+      "reason": "Fairness policy thresholds were breached on at least one attribute.",
+      "type": "experiment_only",
+      "automatic_promotion": false
+    },
+    {
+      "id": "mitigation_reweighting",
+      "title": "Test sample reweighting or group-aware training on the training split only",
+      "reason": "Disparities in selection or error rates were detected.",
+      "type": "experiment_only",
+      "automatic_promotion": false
+    },
+    {
+      "id": "mitigation_postprocessing",
+      "title": "Evaluate equalized-odds post-processing with held-out validation",
+      "reason": "Equal opportunity or equalized odds disparity was detected.",
+      "type": "experiment_only",
+      "automatic_promotion": false
+    },
+    {
+      "id": "mitigation_age_feature",
+      "title": "Review the Age-excluded candidate results before any feature removal decision",
+      "reason": "Age fairness disparities were assessed against the Age-excluded candidates.",
+      "type": "experiment_only",
+      "automatic_promotion": false
+    },
+    {
+      "id": "mitigation_recourse",
+      "title": "Review actionable-feature policy and recourse support by group",
+      "reason": "Recourse availability, cost, or robustness thresholds were breached.",
+      "type": "experiment_only",
+      "automatic_promotion": false
+    }
+  ],
+  "charts": [
+    "reports/fairness/charts/age_sensitivity_comparison.png",
+    "reports/fairness/charts/fairness_disparity_summary.png",
+    "reports/fairness/charts/fairness_selection_rate_age.png",
+    "reports/fairness/charts/fairness_selection_rate_income.png",
+    "reports/fairness/charts/recourse_by_age_group.png"
+  ]
+}

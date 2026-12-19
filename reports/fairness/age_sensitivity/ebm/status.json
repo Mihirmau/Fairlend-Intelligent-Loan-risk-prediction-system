@@ -1,0 +1,8 @@
+{
+  "status": "trained_and_evaluated",
+  "created_at": "2026-12-18T19:47:06.901389+00:00",
+  "model_name": "FairLend V2 EBM (Age excluded experimental candidate)",
+  "selected_strategy": "unweighted",
+  "model_path": "models/age_excluded_ebm.joblib",
+  "model_sha256": "a6444413968538ac851dede8d235f301f2cec5126e0d6ab8c2e2063df09b8206"
+}

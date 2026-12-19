@@ -3,6 +3,7 @@
 #   pip install -r requirements.txt
 #   pip install -r requirements-xai.txt
 dice-ml==0.12
+fairlearn==0.15.0
 interpret==0.7.8
 joblib==1.6.0
 numpy>=2.0

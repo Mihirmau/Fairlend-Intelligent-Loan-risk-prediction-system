@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FairLend V2 Fairness and Recourse Assessment Output",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "created_at",
+    "dataset",
+    "policy",
+    "models",
+    "flags",
+    "warnings",
+    "disparity_detected",
+    "recourse_fairness",
+    "age_sensitivity",
+    "recommendations",
+    "limitations",
+    "charts",
+    "integration"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "created_at": {"type": "string"},
+    "title": {"type": "string"},
+    "dataset": {
+      "type": "object",
+      "required": ["name", "test_rows", "favourable_outcome"],
+      "properties": {
+        "name": {"type": "string"},
+        "test_rows": {"type": "integer"},
+        "positive_class": {"type": "string"},
+        "favourable_outcome": {"type": "string"},
+        "raw_test_rows_exported": {"type": "boolean"}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": ["source", "thresholds", "sensitive_attributes"],
+      "properties": {
+        "source": {"type": "string"},
+        "version": {"type": "string"},
+        "thresholds": {"type": "object"},
+        "sensitive_attributes": {"type": "object"},
+        "min_group_size": {"type": "integer"},
+        "confidence_level": {"type": "number"},
+        "bootstrap_samples": {"type": "integer"}
+      }
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["display_name", "decision_threshold", "predictive_metrics", "fairness", "disparity_detected"],
+        "properties": {
+          "display_name": {"type": "string"},
+          "experimental": {"type": "boolean"},
+          "decision_threshold": {"type": "number"},
+          "input_features": {"type": "array", "items": {"type": "string"}},
+          "predictive_metrics": {"type": "object"},
+          "fairness": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["attribute", "favourable_outcome", "decision_threshold", "groups", "warnings", "metrics", "confidence_intervals", "flags"],
+              "properties": {
+                "attribute": {"type": "string"},
+                "favourable_outcome": {"type": "string"},
+                "decision_threshold": {"type": "number"},
+                "groups": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "required": ["label", "sample_size", "observed_default_rate", "mean_predicted_default_probability"],
+                    "properties": {
+                      "label": {"type": "string"},
+                      "sample_size": {"type": "integer"},
+                      "observed_default_rate": {"type": ["number", "null"]},
+                      "observed_favourable_rate": {"type": ["number", "null"]},
+                      "mean_predicted_default_probability": {"type": ["number", "null"]},
+                      "predicted_favourable_rate": {"type": ["number", "null"]},
+                      "selection_rate_favourable": {"type": ["number", "null"]},
+                      "true_positive_rate_favourable": {"type": ["number", "null"]},
+                      "false_positive_rate_favourable": {"type": ["number", "null"]},
+                      "accuracy": {"type": ["number", "null"]},
+                      "calibration_error": {"type": ["number", "null"]},
+                      "calibration_bias_predicted_minus_observed": {"type": ["number", "null"]},
+                      "insufficient_data": {"type": "boolean"}
+                    }
+                  }
+                },
+                "warnings": {"type": "array", "items": {"type": "object"}},
+                "metrics": {
+                  "type": "object",
+                  "required": [
+                    "demographic_parity_difference",
+                    "disparate_impact_ratio",
+                    "equal_opportunity_difference",
+                    "equalized_odds_difference",
+                    "calibration_bias_gap",
+                    "max_group_calibration_error"
+                  ]
+                },
+                "confidence_intervals": {"type": "object"},
+                "flags": {"type": "array", "items": {"type": "object"}}
+              }
+            }
+          },
+          "fairness_flags": {"type": "array", "items": {"type": "object"}},
+          "fairness_warnings": {"type": "array", "items": {"type": "object"}},
+          "disparity_detected": {"type": "boolean"}
+        }
+      }
+    },
+    "flags": {"type": "array", "items": {"type": "object"}},
+    "warnings": {"type": "array", "items": {"type": "object"}},
+    "disparity_detected": {"type": "boolean"},
+    "recourse_fairness": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["model", "strategy", "overall", "groups", "availability_gap", "average_cost_gap", "warnings", "flags"],
+        "properties": {
+          "model": {"type": "string"},
+          "decision_threshold": {"type": "number"},
+          "strategy": {"type": "object"},
+          "overall": {
+            "type": "object",
+            "required": [
+              "sampled_applicants",
+              "availability_rate",
+              "average_recourse_cost",
+              "counterfactual_validity",
+              "mean_sparsity_score",
+              "mean_robustness",
+              "status_counts"
+            ]
+          },
+          "groups": {"type": "object"},
+          "availability_gap": {"type": ["number", "null"]},
+          "average_cost_gap": {"type": ["number", "null"]},
+          "warnings": {"type": "array", "items": {"type": "object"}},
+          "flags": {"type": "array", "items": {"type": "object"}},
+          "search_status_definitions": {"type": "object"},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "recourse_flags": {"type": "array", "items": {"type": "object"}},
+    "age_sensitivity": {
+      "type": "object",
+      "required": ["evaluation_dataset", "test_rows", "excluded_feature", "models", "age_excluded_minus_original"],
+      "properties": {
+        "evaluation_dataset": {"type": "string"},
+        "test_rows": {"type": "integer"},
+        "excluded_feature": {"type": "string"},
+        "protocol": {"type": "object"},
+        "models": {"type": "object"},
+        "age_excluded_minus_original": {"type": "object"}
+      }
+    },
+    "recommendations": {"type": "array", "items": {"type": "object"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "charts": {"type": "array", "items": {"type": "string"}},
+    "integration": {"type": "object"}
+  }
+}

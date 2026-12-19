@@ -1,0 +1,499 @@
+{
+  "created_at": "2026-12-19T04:51:46.235259+00:00",
+  "evaluation_dataset": "V2 processed test.csv (held out), identical rows for all models",
+  "test_rows": 51070,
+  "excluded_feature": "Age",
+  "protocol": {
+    "tuning_data": "training data only (fit split inside V2 train.csv)",
+    "threshold_data": "validation split inside V2 train.csv",
+    "test_evaluation": "scored once after choices were fixed",
+    "original_models_modified": false
+  },
+  "models": {
+    "xgboost": {
+      "display_name": "V2 XGBoost",
+      "age_in_input_features": true,
+      "decision_threshold": 0.17461,
+      "metrics": {
+        "accuracy": 0.7994125709810065,
+        "balanced_accuracy": 0.6751250485541002,
+        "precision": 0.2926641669070282,
+        "recall": 0.5132355420671051,
+        "f1": 0.372765123683566,
+        "roc_auc": 0.7595788880588781,
+        "pr_auc": 0.3322538011713701,
+        "brier_score": 0.09059495775611648,
+        "log_loss": 0.31056419930262164,
+        "threshold": 0.17461,
+        "confusion_matrix": {
+          "tn": 37782,
+          "fp": 7357,
+          "fn": 2887,
+          "tp": 3044
+        }
+      },
+      "age_fairness": {
+        "metrics": {
+          "demographic_parity_difference": 0.47327727150426546,
+          "disparate_impact_ratio": 0.511766937178875,
+          "equal_opportunity_difference": 0.4181628729005341,
+          "equalized_odds_difference": 0.5937714852319801,
+          "calibration_bias_gap": 0.008192396649263495,
+          "max_group_calibration_error": 0.004690186139045677
+        },
+        "groups": {
+          "18-25": {
+            "sample_size": 7801,
+            "selection_rate_favourable": 0.4960902448404051,
+            "true_positive_rate_favourable": 0.5575679172056921,
+            "false_positive_rate_favourable": 0.26097711811997526,
+            "calibration_error": 0.0007941221062381931
+          },
+          "26-35": {
+            "sample_size": 9896,
+            "selection_rate_favourable": 0.6524858528698464,
+            "true_positive_rate_favourable": 0.7056617469150738,
+            "false_positive_rate_favourable": 0.38282208588957056,
+            "calibration_error": 0.003502210510217818
+          },
+          "36-45": {
+            "sample_size": 9981,
+            "selection_rate_favourable": 0.8253681995792005,
+            "true_positive_rate_favourable": 0.859848055335072,
+            "false_positive_rate_favourable": 0.5636833046471601,
+            "calibration_error": 0.00046050602812967856
+          },
+          "46-55": {
+            "sample_size": 9779,
+            "selection_rate_favourable": 0.9109315880969424,
+            "true_positive_rate_favourable": 0.9287863590772317,
+            "false_positive_rate_favourable": 0.7121588089330024,
+            "calibration_error": 0.004690186139045677
+          },
+          "56-69": {
+            "sample_size": 13613,
+            "selection_rate_favourable": 0.9693675163446706,
+            "true_positive_rate_favourable": 0.9757307901062262,
+            "false_positive_rate_favourable": 0.8547486033519553,
+            "calibration_error": 0.003080401168629218
+          }
+        },
+        "flags": [
+          {
+            "attribute": "Age",
+            "metric": "demographic_parity_difference",
+            "value": 0.47327727150426546,
+            "threshold": 0.1,
+            "direction": "above_max",
+            "threshold_key": "demographic_parity_difference_max",
+            "severity": "review",
+            "message": "Age: demographic_parity_difference = 0.4733 breaches policy threshold 0.1."
+          },
+          {
+            "attribute": "Age",
+            "metric": "disparate_impact_ratio",
+            "value": 0.511766937178875,
+            "threshold": 0.8,
+            "direction": "outside_range",
+            "threshold_key": "disparate_impact_ratio_min",
+            "severity": "review",
+            "message": "Age: disparate_impact_ratio = 0.5118 breaches policy threshold 0.8."
+          },
+          {
+            "attribute": "Age",
+            "metric": "equal_opportunity_difference",
+            "value": 0.4181628729005341,
+            "threshold": 0.1,
+            "direction": "above_max",
+            "threshold_key": "equal_opportunity_difference_max",
+            "severity": "review",
+            "message": "Age: equal_opportunity_difference = 0.4182 breaches policy threshold 0.1."
+          },
+          {
+            "attribute": "Age",
+            "metric": "equalized_odds_difference",
+            "value": 0.5937714852319801,
+            "threshold": 0.1,
+            "direction": "above_max",
+            "threshold_key": "equalized_odds_difference_max",
+            "severity": "review",
+            "message": "Age: equalized_odds_difference = 0.5938 breaches policy threshold 0.1."
+          }
+        ]
+      },
+      "income_fairness": {
+        "metrics": {
+          "demographic_parity_difference": 0.2912225991230595,
+          "disparate_impact_ratio": 0.66484282891574,
+          "equal_opportunity_difference": 0.2381029498547902,
+          "equalized_odds_difference": 0.41811154617887125,
+          "calibration_bias_gap": 0.006432529330674466,
+          "max_group_calibration_error": 0.004983969499251728
+        }
+      }
+    },
+    "age_excluded_xgboost": {
+      "display_name": "Age-excluded XGBoost",
+      "age_in_input_features": false,
+      "decision_threshold": 0.16216230392456055,
+      "metrics": {
+        "accuracy": 0.7831799490894851,
+        "balanced_accuracy": 0.6354070933273277,
+        "precision": 0.2526933435936899,
+        "recall": 0.4429269937615916,
+        "f1": 0.32179824830036136,
+        "roc_auc": 0.7110981015948679,
+        "pr_auc": 0.274644765402857,
+        "brier_score": 0.09494134398033224,
+        "log_loss": 0.3275977395835517,
+        "threshold": 0.16216230392456055,
+        "confusion_matrix": {
+          "tn": 37370,
+          "fp": 7769,
+          "fn": 3304,
+          "tp": 2627
+        }
+      },
+      "age_fairness": {
+        "metrics": {
+          "demographic_parity_difference": 0.008300369237855265,
+          "disparate_impact_ratio": 0.9896393795676761,
+          "equal_opportunity_difference": 0.037954387539206325,
+          "equalized_odds_difference": 0.04845078116967516,
+          "calibration_bias_gap": 0.15354454338041415,
+          "max_group_calibration_error": 0.09123193968644723
+        },
+        "groups": {
+          "18-25": {
+            "sample_size": 7801,
+            "selection_rate_favourable": 0.7966927317010639,
+            "true_positive_rate_favourable": 0.8534928848641656,
+            "false_positive_rate_favourable": 0.5794681508967223,
+            "calibration_error": 0.09123193968644723
+          },
+          "26-35": {
+            "sample_size": 9896,
+            "selection_rate_favourable": 0.7928455941794664,
+            "true_positive_rate_favourable": 0.8376481974352771,
+            "false_positive_rate_favourable": 0.5656441717791411,
+            "calibration_error": 0.04779047263617174
+          },
+          "36-45": {
+            "sample_size": 9981,
+            "selection_rate_favourable": 0.7960124236048493,
+            "true_positive_rate_favourable": 0.8295725138904638,
+            "false_positive_rate_favourable": 0.5413080895008606,
+            "calibration_error": 0.000433617048939669
+          },
+          "46-55": {
+            "sample_size": 9779,
+            "selection_rate_favourable": 0.7937416913794867,
+            "true_positive_rate_favourable": 0.8173409116237602,
+            "false_positive_rate_favourable": 0.5310173697270472,
+            "calibration_error": 0.035392220340907624
+          },
+          "56-69": {
+            "sample_size": 13613,
+            "selection_rate_favourable": 0.8011459634173217,
+            "true_positive_rate_favourable": 0.8155384973249593,
+            "false_positive_rate_favourable": 0.5418994413407822,
+            "calibration_error": 0.06231260369396693
+          }
+        },
+        "flags": [
+          {
+            "attribute": "Age",
+            "metric": "calibration_bias_gap",
+            "value": 0.15354454338041415,
+            "threshold": 0.05,
+            "direction": "above_max",
+            "threshold_key": "calibration_bias_gap_max",
+            "severity": "review",
+            "message": "Age: calibration_bias_gap = 0.1535 breaches policy threshold 0.05."
+          },
+          {
+            "attribute": "Age",
+            "metric": "max_group_calibration_error",
+            "value": 0.09123193968644723,
+            "threshold": 0.05,
+            "direction": "above_max",
+            "threshold_key": "max_group_calibration_error_max",
+            "severity": "review",
+            "message": "Age: max_group_calibration_error = 0.0912 breaches policy threshold 0.05."
+          }
+        ]
+      },
+      "income_fairness": {
+        "metrics": {
+          "demographic_parity_difference": 0.36823237306765455,
+          "disparate_impact_ratio": 0.5844024017679874,
+          "equal_opportunity_difference": 0.3195664009811049,
+          "equalized_odds_difference": 0.500356885434321,
+          "calibration_bias_gap": 0.00948953996233974,
+          "max_group_calibration_error": 0.006728937461261866
+        }
+      }
+    },
+    "ebm": {
+      "display_name": "V2 EBM",
+      "age_in_input_features": true,
+      "decision_threshold": 0.16936671575846837,
+      "metrics": {
+        "accuracy": 0.8009203054630899,
+        "balanced_accuracy": 0.6777353916092053,
+        "precision": 0.29579637485537985,
+        "recall": 0.5172820772213792,
+        "f1": 0.37637244678893456,
+        "roc_auc": 0.7603155567252877,
+        "pr_auc": 0.32434795893799667,
+        "brier_score": 0.09048877159181282,
+        "log_loss": 0.3150009211374256,
+        "threshold": 0.16936671575846837,
+        "confusion_matrix": {
+          "tn": 37835,
+          "fp": 7304,
+          "fn": 2863,
+          "tp": 3068
+        }
+      },
+      "age_fairness": {
+        "metrics": {
+          "demographic_parity_difference": 0.4601745375745657,
+          "disparate_impact_ratio": 0.523695561131192,
+          "equal_opportunity_difference": 0.40316591621887055,
+          "equalized_odds_difference": 0.5827580905394153,
+          "calibration_bias_gap": 0.0027497305774927677,
+          "max_group_calibration_error": 0.002881680887934071
+        },
+        "groups": {
+          "18-25": {
+            "sample_size": 7801,
+            "selection_rate_favourable": 0.5059607742597103,
+            "true_positive_rate_favourable": 0.5696959896507116,
+            "false_positive_rate_favourable": 0.2622139764996908,
+            "calibration_error": 0.0002694373751584711
+          },
+          "26-35": {
+            "sample_size": 9896,
+            "selection_rate_favourable": 0.6560226354082458,
+            "true_positive_rate_favourable": 0.7101379143479313,
+            "false_positive_rate_favourable": 0.3815950920245399,
+            "calibration_error": 0.00013195031044130334
+          },
+          "36-45": {
+            "sample_size": 9981,
+            "selection_rate_favourable": 0.8166516381124136,
+            "true_positive_rate_favourable": 0.8519106474656991,
+            "false_positive_rate_favourable": 0.5490533562822719,
+            "calibration_error": 0.002881680887934071
+          },
+          "46-55": {
+            "sample_size": 9779,
+            "selection_rate_favourable": 0.9158400654463646,
+            "true_positive_rate_favourable": 0.9341357405549984,
+            "false_positive_rate_favourable": 0.7121588089330024,
+            "calibration_error": 0.0009423847730476581
+          },
+          "56-69": {
+            "sample_size": 13613,
+            "selection_rate_favourable": 0.966135311834276,
+            "true_positive_rate_favourable": 0.9728619058695821,
+            "false_positive_rate_favourable": 0.8449720670391061,
+            "calibration_error": 0.002249196341863352
+          }
+        },
+        "flags": [
+          {
+            "attribute": "Age",
+            "metric": "demographic_parity_difference",
+            "value": 0.4601745375745657,
+            "threshold": 0.1,
+            "direction": "above_max",
+            "threshold_key": "demographic_parity_difference_max",
+            "severity": "review",
+            "message": "Age: demographic_parity_difference = 0.4602 breaches policy threshold 0.1."
+          },
+          {
+            "attribute": "Age",
+            "metric": "disparate_impact_ratio",
+            "value": 0.523695561131192,
+            "threshold": 0.8,
+            "direction": "outside_range",
+            "threshold_key": "disparate_impact_ratio_min",
+            "severity": "review",
+            "message": "Age: disparate_impact_ratio = 0.5237 breaches policy threshold 0.8."
+          },
+          {
+            "attribute": "Age",
+            "metric": "equal_opportunity_difference",
+            "value": 0.40316591621887055,
+            "threshold": 0.1,
+            "direction": "above_max",
+            "threshold_key": "equal_opportunity_difference_max",
+            "severity": "review",
+            "message": "Age: equal_opportunity_difference = 0.4032 breaches policy threshold 0.1."
+          },
+          {
+            "attribute": "Age",
+            "metric": "equalized_odds_difference",
+            "value": 0.5827580905394153,
+            "threshold": 0.1,
+            "direction": "above_max",
+            "threshold_key": "equalized_odds_difference_max",
+            "severity": "review",
+            "message": "Age: equalized_odds_difference = 0.5828 breaches policy threshold 0.1."
+          }
+        ]
+      },
+      "income_fairness": {
+        "metrics": {
+          "demographic_parity_difference": 0.2927134990745345,
+          "disparate_impact_ratio": 0.6632544992729758,
+          "equal_opportunity_difference": 0.23742113384564567,
+          "equalized_odds_difference": 0.41908324080026493,
+          "calibration_bias_gap": 0.009716448944298892,
+          "max_group_calibration_error": 0.007786707990399544
+        }
+      }
+    },
+    "age_excluded_ebm": {
+      "display_name": "Age-excluded EBM",
+      "age_in_input_features": false,
+      "decision_threshold": 0.18181818181818182,
+      "metrics": {
+        "accuracy": 0.788545134129626,
+        "balanced_accuracy": 0.6344147371847815,
+        "precision": 0.2568917299240911,
+        "recall": 0.4336536840330467,
+        "f1": 0.3226494386251019,
+        "roc_auc": 0.7121319713506463,
+        "pr_auc": 0.2671553588919019,
+        "brier_score": 0.0947875167511675,
+        "log_loss": 0.3280894766936568,
+        "threshold": 0.18181818181818182,
+        "confusion_matrix": {
+          "tn": 37699,
+          "fp": 7440,
+          "fn": 3359,
+          "tp": 2572
+        }
+      },
+      "age_fairness": {
+        "metrics": {
+          "demographic_parity_difference": 0.008528192438778115,
+          "disparate_impact_ratio": 0.9894546022645938,
+          "equal_opportunity_difference": 0.036753121883896345,
+          "equalized_odds_difference": 0.05829999031375965,
+          "calibration_bias_gap": 0.154369051596297,
+          "max_group_calibration_error": 0.0908153537374199
+        },
+        "groups": {
+          "18-25": {
+            "sample_size": 7801,
+            "selection_rate_favourable": 0.8054095628765543,
+            "true_positive_rate_favourable": 0.8601228978007762,
+            "false_positive_rate_favourable": 0.5961657390228818,
+            "calibration_error": 0.0908153537374199
+          },
+          "26-35": {
+            "sample_size": 9896,
+            "selection_rate_favourable": 0.8011317704122878,
+            "true_positive_rate_favourable": 0.8447858698282119,
+            "false_positive_rate_favourable": 0.5797546012269938,
+            "calibration_error": 0.04679439478341532
+          },
+          "36-45": {
+            "sample_size": 9981,
+            "selection_rate_favourable": 0.8028253681995792,
+            "true_positive_rate_favourable": 0.8377367048418188,
+            "false_positive_rate_favourable": 0.5378657487091222,
+            "calibration_error": 0.001650295079567668
+          },
+          "46-55": {
+            "sample_size": 9779,
+            "selection_rate_favourable": 0.8001840679006034,
+            "true_positive_rate_favourable": 0.8235818566811546,
+            "false_positive_rate_favourable": 0.5397022332506204,
+            "calibration_error": 0.036463995271121444
+          },
+          "56-69": {
+            "sample_size": 13613,
+            "selection_rate_favourable": 0.8087122603393815,
+            "true_positive_rate_favourable": 0.8233697759168799,
+            "false_positive_rate_favourable": 0.5446927374301676,
+            "calibration_error": 0.0635536978588771
+          }
+        },
+        "flags": [
+          {
+            "attribute": "Age",
+            "metric": "calibration_bias_gap",
+            "value": 0.154369051596297,
+            "threshold": 0.05,
+            "direction": "above_max",
+            "threshold_key": "calibration_bias_gap_max",
+            "severity": "review",
+            "message": "Age: calibration_bias_gap = 0.1544 breaches policy threshold 0.05."
+          },
+          {
+            "attribute": "Age",
+            "metric": "max_group_calibration_error",
+            "value": 0.0908153537374199,
+            "threshold": 0.05,
+            "direction": "above_max",
+            "threshold_key": "max_group_calibration_error_max",
+            "severity": "review",
+            "message": "Age: max_group_calibration_error = 0.0908 breaches policy threshold 0.05."
+          }
+        ]
+      },
+      "income_fairness": {
+        "metrics": {
+          "demographic_parity_difference": 0.3613149188791407,
+          "disparate_impact_ratio": 0.5976071009124545,
+          "equal_opportunity_difference": 0.30988767125823646,
+          "equalized_odds_difference": 0.5014486921529175,
+          "calibration_bias_gap": 0.009722863702774254,
+          "max_group_calibration_error": 0.007158575735450173
+        }
+      }
+    }
+  },
+  "age_excluded_minus_original": {
+    "xgboost": {
+      "accuracy": -0.016232621891521415,
+      "balanced_accuracy": -0.03971795522677246,
+      "precision": -0.03997082331333829,
+      "recall": -0.07030854830551347,
+      "f1": -0.05096687538320466,
+      "roc_auc": -0.04848078646401022,
+      "pr_auc": -0.05760903576851312,
+      "brier_score": 0.004346386224215765,
+      "log_loss": 0.01703354028093007,
+      "age_demographic_parity_difference": -0.4649769022664102,
+      "age_disparate_impact_ratio": 0.4778724423888011,
+      "age_equal_opportunity_difference": -0.3802084853613278,
+      "age_equalized_odds_difference": -0.5453207040623049,
+      "age_calibration_bias_gap": 0.14535214673115066,
+      "age_max_group_calibration_error": 0.08654175354740155
+    },
+    "ebm": {
+      "accuracy": -0.012375171333463886,
+      "balanced_accuracy": -0.04332065442442379,
+      "precision": -0.03890464493128876,
+      "recall": -0.08362839318833248,
+      "f1": -0.05372300816383263,
+      "roc_auc": -0.0481835853746414,
+      "pr_auc": -0.05719260004609478,
+      "brier_score": 0.004298745159354689,
+      "log_loss": 0.013088555556231174,
+      "age_demographic_parity_difference": -0.4516463451357876,
+      "age_disparate_impact_ratio": 0.46575904113340183,
+      "age_equal_opportunity_difference": -0.3664127943349742,
+      "age_equalized_odds_difference": -0.5244581002256556,
+      "age_calibration_bias_gap": 0.1516193210188042,
+      "age_max_group_calibration_error": 0.08793367284948583
+    }
+  },
+  "interpretation": "Positive performance deltas mean the Age-excluded candidate scored higher. Negative age-fairness deltas mean lower disparity than the original model."
+}

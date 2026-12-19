@@ -162,3 +162,27 @@ pip install -r requirements-xai.txt
 
 `requirements-xai.txt` pins `dice-ml==0.12`, `interpret==0.7.8`, `optuna>=4.0`, `joblib`,
 `numpy`, `pandas`, `scikit-learn`, `xgboost`, `lightgbm` and `matplotlib`.
+
+## Fairness and algorithmic recourse (Responsible AI)
+
+- Policy: `configs/fairness_policy.json` (thresholds, Age and Income groups, recourse
+  constraints, limitations).
+- Engines: `src/fairness_engine.py` (Fairlearn `MetricFrame`, bootstrap CIs, flags),
+  `src/recourse_fairness.py` (DiCE-based recourse fairness), `src/age_sensitivity.py`
+  (Age-excluded candidates, tuning on training data only).
+- Runner: `python src/run_fairness_assessment.py`.
+- Outputs: `reports/fairness/fairness_assessment.json`, `fairness_summary.json`,
+  `recourse_fairness.json`, `age_sensitivity.json`, `reports/fairness/charts/*.png`.
+- Experimental Age-excluded artifacts: `models/age_excluded_xgboost.joblib`,
+  `models/age_excluded_ebm.joblib` and their metadata. Originals are unchanged.
+- Measured results, definitions, thresholds and limitations: `docs/FAIRNESS_ASSESSMENT.md`.
+- Output schema: `docs/fairness_output_schema.json`.
+- No Gemini code and no unrelated frontend code were added.
+
+Summary of measured V2 results (held-out test, 51,070 rows): both original models
+breach Age and Income parity, impact, opportunity and equalized-odds thresholds, with
+small calibration error. Recourse availability gaps were flagged for XGBoost (0.125)
+and EBM (0.375); XGBoost robustness (0.75) and EBM cost gap (0.155) were also flagged.
+Removing Age lowers Age disparities but costs about 0.05 ROC-AUC and raises Age
+calibration bias gap to about 0.15. Recommendations are experiments only; no model
+was promoted.

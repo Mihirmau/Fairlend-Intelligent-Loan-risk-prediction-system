@@ -54,7 +54,10 @@
     "policy": "configs/counterfactual_policy.json",
     "xgboost_integration": "implemented_and_tested",
     "ebm_integration": "implemented_and_tested",
-    "sensitive_attributes": ["Age", "MaritalStatus"],
+    "sensitive_attributes": [
+      "Age",
+      "MaritalStatus"
+    ],
     "samples": {
       "xgboost": "reports/counterfactual/sample_xgboost_counterfactuals.json",
       "ebm": "reports/counterfactual/sample_ebm_counterfactuals.json"
@@ -74,15 +77,103 @@
   "ebm_pipeline": "src/ebm_pipeline.py",
   "ebm_policy": "configs/ebm_policy.json",
   "output_schema": "docs/xai_output_schema.json",
-  "documentation": "docs/XAI_INTEGRATION.md",
+  "documentation": [
+    "docs/XAI_INTEGRATION.md",
+    "docs/FAIRNESS_ASSESSMENT.md"
+  ],
   "tests": {
     "command": "python -m unittest discover -s tests -v",
-    "count": 9,
+    "count": 23,
     "status": "passed"
   },
   "integration_readiness": {
     "backend": "ready",
     "frontend": "ready (JSON outputs and schema)",
-    "gemini": "ready (local and global explanation JSON; no Gemini code added)"
+    "gemini": "ready (local and global explanation JSON; no Gemini code added)",
+    "fairness": "ready (JSON outputs, schema and charts; recommendations are experiments only)"
+  },
+  "fairness": {
+    "policy": "configs/fairness_policy.json",
+    "engine": "src/fairness_engine.py",
+    "recourse_engine": "src/recourse_fairness.py",
+    "age_sensitivity": "src/age_sensitivity.py",
+    "runner": "src/run_fairness_assessment.py",
+    "assessment": "reports/fairness/fairness_assessment.json",
+    "summary": "reports/fairness/fairness_summary.json",
+    "recourse": "reports/fairness/recourse_fairness.json",
+    "age_sensitivity_report": "reports/fairness/age_sensitivity.json",
+    "charts_dir": "reports/fairness/charts",
+    "documentation": "docs/FAIRNESS_ASSESSMENT.md",
+    "output_schema": "docs/fairness_output_schema.json",
+    "age_excluded_models": {
+      "xgboost": "models/age_excluded_xgboost.joblib",
+      "ebm": "models/age_excluded_ebm.joblib",
+      "experimental": true,
+      "promoted": false
+    },
+    "measured": {
+      "evaluation_dataset": "V2 processed test.csv (51,070 rows)",
+      "xgboost_age": {
+        "dp_diff": 0.4733,
+        "di_ratio": 0.5118,
+        "eo_diff": 0.4182,
+        "eq_odds_diff": 0.5938,
+        "calib_bias_gap": 0.0082,
+        "max_calib_error": 0.0047,
+        "flags": 4
+      },
+      "xgboost_income": {
+        "dp_diff": 0.2912,
+        "di_ratio": 0.6648,
+        "eo_diff": 0.2381,
+        "eq_odds_diff": 0.4181,
+        "calib_bias_gap": 0.0064,
+        "max_calib_error": 0.005,
+        "flags": 4
+      },
+      "ebm_age": {
+        "dp_diff": 0.4602,
+        "di_ratio": 0.5237,
+        "eo_diff": 0.4032,
+        "eq_odds_diff": 0.5828,
+        "calib_bias_gap": 0.0027,
+        "max_calib_error": 0.0029,
+        "flags": 4
+      },
+      "ebm_income": {
+        "dp_diff": 0.2927,
+        "di_ratio": 0.6633,
+        "eo_diff": 0.2374,
+        "eq_odds_diff": 0.4191,
+        "calib_bias_gap": 0.0097,
+        "max_calib_error": 0.0078,
+        "flags": 4
+      },
+      "recourse": {
+        "xgboost": {
+          "availability_rate": 0.05,
+          "availability_gap": 0.125,
+          "cost_gap": 0.0216,
+          "validity": 1.0,
+          "sparsity": 0.8333,
+          "robustness": 0.75,
+          "flags": 2
+        },
+        "ebm": {
+          "availability_rate": 0.2,
+          "availability_gap": 0.375,
+          "cost_gap": 0.1551,
+          "validity": 1.0,
+          "sparsity": 0.7292,
+          "robustness": 0.8958,
+          "flags": 2
+        }
+      },
+      "fairness_flags": 28,
+      "fairness_warnings": 0,
+      "disparity_detected": true,
+      "recommendations": "experiment only, automatic_promotion false"
+    },
+    "status": "evaluated_on_v2_test_split"
   }
 }
