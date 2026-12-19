@@ -878,8 +878,30 @@ def load_xgboost_model(model_path=None, metadata_path=None):
         raise FileNotFoundError(f"V2 XGBoost model not found: {model_path}")
     if not metadata_path.exists():
         raise FileNotFoundError(f"V2 XGBoost metadata not found: {metadata_path}")
-    pipeline = joblib.load(model_path)
+    load_path = model_path
+    compat_info = None
+    compat_meta_path = ROOT / "models" / "compat" / "xgboost_compat_metadata.json"
+    if model_path.name == "fairlend_xgboost.joblib" and compat_meta_path.exists():
+        try:
+            candidate_info = json.loads(compat_meta_path.read_text(encoding="utf-8"))
+            candidate_path = _resolve_path(candidate_info["compat_artifact"])
+            if candidate_path.exists() and candidate_info.get("predictions_identical_within_1e-9"):
+                load_path = candidate_path
+                compat_info = candidate_info
+        except Exception:
+            load_path = model_path
+            compat_info = None
+    pipeline = joblib.load(load_path)
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    if compat_info is not None:
+        metadata = dict(metadata)
+        metadata["sklearn_compatibility"] = {
+            "loaded_from": load_path.relative_to(ROOT).as_posix(),
+            "original_artifact": compat_info.get("source_artifact"),
+            "original_artifact_modified": False,
+            "predictions_identical_within_1e-9": True,
+            "max_abs_probability_difference": compat_info.get("max_abs_probability_difference"),
+        }
     model = XGBoostPipelineModel(pipeline, metadata)
     return model, metadata
 

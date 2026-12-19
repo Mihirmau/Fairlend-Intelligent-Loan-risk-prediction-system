@@ -91,16 +91,23 @@ Recourse metrics:
 
 Search status distinguishes failure from absence:
 
-- `available`: at least one feasible realistic scenario was found.
-- `search_unsuccessful`: DiCE returned no feasible scenario, but the maximum favourable
-  realistic change lowers risk. Search may have failed; absence is not proven.
-- `proven_absence_within_policy_bounds`: even the maximum favourable change allowed by
-  realistic constraints keeps predicted risk at or above the threshold.
-- `search_error`: the engine raised an error.
+- `available`: at least one feasible realistic scenario was found (DiCE or the batched
+  local constrained search).
+- `search_unsuccessful`: no feasible scenario was found, but the maximum favourable
+  realistic change lowers risk. The search may have failed; absence is not proven.
+- `inconclusive_search`: no feasible scenario was found and the maximum favourable
+  realistic change did not lower risk. This is a bounds probe only. A non-monotonic
+  model can still have other feasible combinations, so absence is not proven and no
+  `proven_absence` status is assigned.
+- `search_error`: the engine raised an error and no feasible scenario was found.
 
-Limitation: `proven_absence_within_policy_bounds` is a bounds probe, not an exhaustive
-search. Non-monotone models can still have other feasible combinations. Recourse cost is
-a transparent proxy, not a monetary estimate. Sample sizes are small and descriptive.
+Limitation: a maximum-change bounds probe cannot establish impossibility for
+non-monotonic models. Recourse cost is a transparent proxy, not a monetary estimate.
+A batched local constrained search supplements DiCE within the realistic financial and
+time limits. The latest recourse evaluation samples up to 100 predicted-default
+applicants per Age group (see `docs/BIAS_MITIGATION.md` and
+`reports/mitigation/recourse_improvement.json`). The tables in section 5.2 show the
+earlier 8-per-group run.
 
 ## 3. Age sensitivity analysis
 
@@ -185,9 +192,11 @@ models (<= 0.010). No insufficient-data warnings were raised (all groups > 30 ro
 | Mean robustness (>= 0.80) | 0.75 (flag) | 0.90 |
 | Mean estimated months | 7.4 | 6.0 |
 
-The `proven_absence_within_policy_bounds` cases are bounds probes, not exhaustive
-searches; `search_unsuccessful` means DiCE returned no feasible scenario even though
-the bounds probe lowers risk. Group rates are descriptive (8 applicants per group).
+These section 5.2 numbers are the earlier 8-per-group run. The old
+`proven_absence_within_policy_bounds` label was a bounds probe only and is no longer
+used. Updated results with 100 applicants per Age group, a batched local constrained
+search and the `inconclusive_search` status are in
+`reports/mitigation/recourse_improvement.json` and `docs/BIAS_MITIGATION.md`.
 
 ### 5.3 Age sensitivity (same held-out 51,070 rows; originals untouched)
 

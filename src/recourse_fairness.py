@@ -189,51 +189,124 @@ def _predict_probability(model, applicant):
     return float(model.predict_proba(frame)[0, 1])
 
 
+def _predict_probabilities_batch(model, rows):
+    """Batch-predict probabilities for candidate applicant dicts."""
+    if not rows:
+        return []
+    frame = pd.DataFrame(
+        [{feature: row.get(feature) for feature in model.input_features} for row in rows]
+    )
+    for feature in getattr(model, "numeric_features", []):
+        if feature in frame.columns:
+            frame[feature] = pd.to_numeric(frame[feature], errors="coerce")
+    try:
+        probabilities = np.asarray(model.predict_proba(frame), dtype=float)[:, 1]
+    except Exception:
+        return [None] * len(rows)
+    return [float(p) if math.isfinite(float(p)) else None for p in probabilities]
+
+
+def _max_change_for_feature(applicant, feature, recourse_policy, counterfactual_policy):
+    spec = recourse_policy["constraints"].get(feature)
+    if spec is None or feature not in applicant:
+        return None
+    old = float(applicant[feature])
+    kind = spec["type"]
+    if kind == "increase_ratio_cap":
+        delta = old * float(spec["max_increase_ratio"])
+        if spec.get("max_increase_abs") is not None:
+            delta = min(delta, float(spec["max_increase_abs"]))
+        new = old + delta
+    elif kind == "increase_abs_cap":
+        new = old + float(spec["max_increase"])
+    elif kind == "decrease_ratio_cap":
+        new = old - old * float(spec["max_decrease_ratio"])
+    elif kind == "decrease_abs_cap":
+        new = old - float(spec["max_decrease"])
+    else:
+        return None
+    new = _clamp_feature(new, feature, counterfactual_policy)
+    precision, dtype = _feature_precision(counterfactual_policy, feature)
+    return _round_feature(new, precision, dtype)
+
+
 def build_max_favourable_candidate(applicant, recourse_policy, counterfactual_policy):
     """Most favourable change allowed by realistic constraints for each actionable feature."""
-    constraints = recourse_policy["constraints"]
     candidate = dict(applicant)
     for feature in ACTIONABLE_ORDER:
-        spec = constraints.get(feature)
-        if spec is None or feature not in applicant:
-            continue
-        old = float(applicant[feature])
-        kind = spec["type"]
-        if kind == "increase_ratio_cap":
-            delta = old * float(spec["max_increase_ratio"])
-            if spec.get("max_increase_abs") is not None:
-                delta = min(delta, float(spec["max_increase_abs"]))
-            new = old + delta
-        elif kind == "increase_abs_cap":
-            new = old + float(spec["max_increase"])
-        elif kind == "decrease_ratio_cap":
-            new = old - old * float(spec["max_decrease_ratio"])
-        elif kind == "decrease_abs_cap":
-            new = old - float(spec["max_decrease"])
-        else:
-            continue
-        new = _clamp_feature(new, feature, counterfactual_policy)
-        precision, dtype = _feature_precision(counterfactual_policy, feature)
-        candidate[feature] = _round_feature(new, precision, dtype)
+        new = _max_change_for_feature(applicant, feature, recourse_policy, counterfactual_policy)
+        if new is not None:
+            candidate[feature] = new
     return candidate
 
 
-def _scenario_valid(model, applicant, modified_attributes, threshold, counterfactual_policy, recourse_policy):
-    """Re-validate a scenario: only actionable changed, sensitive unchanged, below threshold."""
+LOCAL_SEARCH_FRACTIONS = (0.25, 0.5, 0.75, 1.0)
+
+
+def generate_local_constrained_candidates(applicant, recourse_policy, counterfactual_policy):
+    """Deterministic within-constraint candidate changes for efficient feasible search.
+
+    The search uses realistic constraint caps only. It never changes sensitive or
+    restricted features. It supplements DiCE when the random search returns no
+    realistic scenario.
+    """
+    maxima = {}
+    features = []
+    for feature in ACTIONABLE_ORDER:
+        if feature not in applicant:
+            continue
+        new = _max_change_for_feature(applicant, feature, recourse_policy, counterfactual_policy)
+        if new is None:
+            continue
+        old = float(applicant[feature])
+        if float(new) == old:
+            continue
+        features.append(feature)
+        maxima[feature] = (old, float(new))
+
+    def make(changes):
+        modified = {}
+        for feature, fraction in changes.items():
+            old, new = maxima[feature]
+            precision, dtype = _feature_precision(counterfactual_policy, feature)
+            value = _round_feature(old + (new - old) * fraction, precision, dtype)
+            if value != old:
+                modified[feature] = value
+        return modified
+
+    candidates = []
+    for feature in features:
+        for fraction in LOCAL_SEARCH_FRACTIONS:
+            candidates.append(make({feature: fraction}))
+    for index in range(len(features)):
+        for other in range(index + 1, len(features)):
+            for fraction in (0.5, 1.0):
+                candidates.append(
+                    make({features[index]: fraction, features[other]: fraction})
+                )
+    if len(features) > 2:
+        candidates.append(make({feature: 1.0 for feature in features}))
+
+    unique = []
+    seen = set()
+    for modified in candidates:
+        if not modified:
+            continue
+        key = tuple(sorted((key, float(value)) for key, value in modified.items()))
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(modified)
+    return unique
+
+
+def _changes_allowed(modified, counterfactual_policy):
+    if not isinstance(modified, dict) or not modified:
+        return False
     actionable = set(counterfactual_policy.get("actionable_features", {}))
     sensitive = set(counterfactual_policy.get("sensitive_attributes", []))
-    changed = set(modified_attributes)
-    if not changed or not changed.issubset(actionable) or changed & sensitive:
-        return False, None
-    candidate = dict(applicant)
-    candidate.update(modified_attributes)
-    try:
-        probability = _predict_probability(model, candidate)
-    except Exception:
-        return False, None
-    if not math.isfinite(probability) or probability >= threshold:
-        return False, None
-    return True, probability
+    changed = set(modified)
+    return changed.issubset(actionable) and not (changed & sensitive)
 
 
 def assess_scenario_robustness(
@@ -262,9 +335,6 @@ def assess_scenario_robustness(
             if dtype == "int" and perturbed == int(round(value)):
                 perturbed = int(round(value)) + (1 if sign > 0 else -1)
             perturbed = _clamp_feature(perturbed, feature, counterfactual_policy)
-            candidate = dict(applicant)
-            candidate.update(modified_attributes)
-            candidate[feature] = perturbed
             feasible, _ = feasible_change_summary(
                 applicant,
                 {**modified_attributes, feature: perturbed},
@@ -272,6 +342,9 @@ def assess_scenario_robustness(
                 counterfactual_policy,
             )
             if feasible:
+                candidate = dict(applicant)
+                candidate.update(modified_attributes)
+                candidate[feature] = perturbed
                 variants.append(candidate)
 
     for feature in context_features:
@@ -281,13 +354,11 @@ def assess_scenario_robustness(
             base = float(applicant[feature])
         except (TypeError, ValueError):
             continue
-        config = counterfactual_policy.get("feature_types", {}).get(feature, {})
         precision, dtype = _feature_precision(counterfactual_policy, feature)
         for sign in (1.0, -1.0):
             perturbed = _round_feature(base * (1.0 + sign * context_step), precision, dtype)
             if perturbed == base:
                 continue
-            # Age and MaritalStatus are never perturbed.
             if feature in counterfactual_policy.get("sensitive_attributes", []):
                 continue
             candidate = dict(applicant)
@@ -297,16 +368,12 @@ def assess_scenario_robustness(
 
     if not variants:
         return None, 0
-    robust_count = 0
-    for candidate in variants:
-        try:
-            probability = _predict_probability(model, candidate)
-        except Exception:
-            continue
-        if math.isfinite(probability) and probability < threshold:
-            robust_count += 1
+    probabilities = _predict_probabilities_batch(model, variants)
+    robust_count = sum(
+        1 for probability in probabilities
+        if probability is not None and probability < threshold
+    )
     return round(robust_count / len(variants), 6), len(variants)
-
 
 def evaluate_applicant_recourse(
     model,
@@ -332,7 +399,11 @@ def evaluate_applicant_recourse(
         "selected_robustness": None,
         "robustness_variants": 0,
         "selected_revised_probability": None,
+        "selected_source": None,
+        "local_search_candidates": 0,
+        "engine_error": False,
     }
+    dice_error = False
     try:
         response = generate_counterfactuals(
             applicant,
@@ -341,50 +412,56 @@ def evaluate_applicant_recourse(
             metadata=metadata,
             policy=counterfactual_policy,
         )
-    except CounterfactualError:
-        response = None
     except Exception:
         response = None
+        dice_error = True
 
     probe_candidate = build_max_favourable_candidate(
         applicant, recourse_policy, counterfactual_policy
     )
-    try:
-        probe_probability = _predict_probability(model, probe_candidate)
-        probe_feasible = math.isfinite(probe_probability) and probe_probability < threshold
-    except Exception:
-        probe_feasible = False
-        probe_probability = None
+    probe_probability = _predict_probabilities_batch(model, [probe_candidate])[0]
+    probe_feasible = probe_probability is not None and probe_probability < threshold
 
-    scenarios = []
+    dice_scenarios = []
     if isinstance(response, dict):
-        scenarios = response.get("scenarios", []) or []
+        dice_scenarios = response.get("scenarios", []) or []
+    local_scenarios = generate_local_constrained_candidates(
+        applicant, recourse_policy, counterfactual_policy
+    )
+    result["returned_scenarios"] = len(dice_scenarios)
+    result["local_search_candidates"] = len(local_scenarios)
+    result["engine_error"] = bool(dice_error)
 
-    result["returned_scenarios"] = len(scenarios)
-    feasible_candidates = []
-
-    for scenario in scenarios:
+    candidate_rows = []
+    for scenario in dice_scenarios:
         modified = scenario.get("modified_attributes", {}) or {}
-        valid, revised_probability = _scenario_valid(
-            model,
-            applicant,
-            modified,
-            threshold,
-            counterfactual_policy,
-            recourse_policy,
-        )
-        if valid:
+        if _changes_allowed(modified, counterfactual_policy):
+            holder = dict(applicant)
+            holder.update(modified)
+            candidate_rows.append(("dice", modified, holder))
+    for modified in local_scenarios:
+        if _changes_allowed(modified, counterfactual_policy):
+            holder = dict(applicant)
+            holder.update(modified)
+            candidate_rows.append(("local_constrained_search", modified, holder))
+
+    probabilities = _predict_probabilities_batch(model, [row[2] for row in candidate_rows])
+    feasible_candidates = []
+    for (source, modified, _), probability in zip(candidate_rows, probabilities):
+        model_valid = probability is not None and probability < threshold
+        if source == "dice" and model_valid:
             result["valid_scenarios"] += 1
         realistic, summary = feasible_change_summary(
             applicant, modified, recourse_policy, counterfactual_policy
         )
-        if realistic:
+        if source == "dice" and realistic:
             result["realistic_scenarios"] += 1
-        if valid and realistic:
+        if model_valid and realistic:
             feasible_candidates.append(
                 {
+                    "source": source,
                     "modified": modified,
-                    "revised_probability": revised_probability,
+                    "revised_probability": probability,
                     "cost": summary["normalized_cost"],
                     "changed_feature_count": summary["changed_feature_count"],
                     "estimated_months": summary["estimated_months"],
@@ -408,32 +485,32 @@ def evaluate_applicant_recourse(
             recourse_policy,
             counterfactual_policy,
         )
-        kitchen = selected["modified"]
+        actionable_count = max(1, len(counterfactual_policy.get("actionable_features", {})))
         result.update(
             {
                 "status": "available",
                 "available": True,
                 "selected_cost": selected["cost"],
                 "selected_revised_probability": round(selected["revised_probability"], 6),
-                "selected_changed_features": sorted(kitchen.keys()),
+                "selected_changed_features": sorted(selected["modified"].keys()),
                 "selected_changed_feature_count": selected["changed_feature_count"],
                 "selected_sparsity_score": round(
-                    1.0 - selected["changed_feature_count"] / max(1, len(counterfactual_policy.get("actionable_features", {}))),
-                    6,
+                    1.0 - selected["changed_feature_count"] / actionable_count, 6
                 ),
                 "selected_estimated_months": selected["estimated_months"],
                 "selected_robustness": robustness,
                 "robustness_variants": variant_count,
+                "selected_source": selected["source"],
             }
         )
         return result
 
-    if not probe_feasible:
-        result["status"] = "proven_absence_within_policy_bounds"
-    elif not scenarios:
+    # A maximum-change bounds probe cannot prove absence for non-monotonic models.
+    # Report inconclusive searches separately from unsuccessful searches.
+    if probe_feasible:
         result["status"] = "search_unsuccessful"
     else:
-        result["status"] = "search_unsuccessful"
+        result["status"] = "inconclusive_search"
     return result
 
 
@@ -652,6 +729,10 @@ def evaluate_model_recourse_fairness(
             else None
         ),
         "status_counts": status_counts,
+        "selected_source_counts": {
+            source: sum(1 for r in overall_available if r.get("selected_source") == source)
+            for source in sorted({r.get("selected_source") for r in overall_available if r.get("selected_source")})
+        },
     }
 
     flags = []
@@ -709,6 +790,7 @@ def evaluate_model_recourse_fairness(
             "sample_per_group": int(recourse_policy["sample_per_group"]),
             "random_state": int(recourse_policy["random_state"]),
             "num_counterfactuals": num_counterfactuals,
+            "search_method": "DiCE random search plus batched local constrained search",
             "high_risk_available_by_group": available_by_group,
             "cost_function": (
                 "Normalized recourse cost = sum(cost_weight_i * utilization_i) + "
@@ -728,15 +810,22 @@ def evaluate_model_recourse_fairness(
         "warnings": warnings,
         "flags": flags,
         "recourse_disparity_detected": bool(flags),
+        "search_method": (
+            "DiCE random search plus a deterministic batched local search within the "
+            "realistic financial and time constraints. The lowest-cost valid realistic "
+            "scenario is selected. Sensitive and restricted features never change."
+        ),
         "search_status_definitions": {
-            "available": "At least one returned scenario is model-valid and meets realistic constraints.",
-            "search_unsuccessful": "DiCE returned no scenario that met the constraints, but the maximum favourable realistic candidate lowers risk. The search may have failed; absence is not proven.",
-            "proven_absence_within_policy_bounds": "The maximum favourable change allowed by realistic constraints still does not lower predicted risk below the threshold. Under the configured bounds, no feasible recourse was found.",
-            "search_error": "The counterfactual engine raised an error. Absence is not proven.",
+            "available": "At least one scenario (DiCE or local constrained search) is model-valid and meets all realistic constraints.",
+            "search_unsuccessful": "No feasible scenario was found, but the maximum favourable realistic candidate lowers risk below the threshold. The search did not find it; absence is not proven.",
+            "inconclusive_search": "No feasible scenario was found and the maximum favourable realistic candidate did not lower risk. Because models can be non-monotonic, this probe cannot prove that no feasible combination exists. Reported separately; no proven_absence status is assigned.",
+            "search_error": "The counterfactual engine raised an error and no feasible scenario was found. Absence is not proven.",
         },
+        "proven_absence_policy": "No applicant is labelled proven_absence from a maximum-change bounds probe. Non-monotonic models require an exhaustive search to prove absence.",
         "limitations": [
-            "Search status 'proven_absence_within_policy_bounds' checks the maximum favourable realistic change per feature. Non-monotone models can still have other feasible combinations.",
+            "A maximum-change bounds probe cannot establish impossibility for non-monotonic models. Unsuccessful searches are reported as search_unsuccessful or inconclusive_search, not proven absence.",
             "Recourse cost is a transparent normalized proxy, not a monetary estimate.",
-            "Sampled high-risk applicants are small stratified groups; rates are descriptive.",
+            "Sampled high-risk applicants are stratified by Age; rates are descriptive for the sampled applicants.",
+            "The local constrained search explores single-feature, pair and all-maximum changes. More complex feasible combinations can exist.",
         ],
     }

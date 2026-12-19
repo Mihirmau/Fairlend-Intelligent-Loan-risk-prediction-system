@@ -1,0 +1,62 @@
+{
+  "created_at": "2026-12-19T06:46:35.974862+00:00",
+  "frontier": [
+    {
+      "candidate_id": "ebm",
+      "roc_auc": 0.7603155567252877,
+      "worst_calibration_error": 0.007786707990399544,
+      "worst_disparity": 0.5827580905394153
+    },
+    {
+      "candidate_id": "xgboost",
+      "roc_auc": 0.7595788880588781,
+      "worst_calibration_error": 0.004983969499251728,
+      "worst_disparity": 0.5937714852319801
+    },
+    {
+      "candidate_id": "ebm_reweight_age",
+      "roc_auc": 0.7231196300750835,
+      "worst_calibration_error": 0.08307387596189411,
+      "worst_disparity": 0.48828973843058354
+    },
+    {
+      "candidate_id": "xgboost_reweight_age",
+      "roc_auc": 0.7224116873797521,
+      "worst_calibration_error": 0.08276810633514538,
+      "worst_disparity": 0.4796875304385093
+    },
+    {
+      "candidate_id": "ebm_constrained_hpo_joint",
+      "roc_auc": 0.708478756577563,
+      "worst_calibration_error": 0.08306118293566517,
+      "worst_disparity": 0.09619387138877522
+    },
+    {
+      "candidate_id": "ebm_reweight_joint",
+      "roc_auc": 0.7076631974785212,
+      "worst_calibration_error": 0.08297137878346128,
+      "worst_disparity": 0.10956304911070852
+    },
+    {
+      "candidate_id": "xgboost_equalized_odds_joint",
+      "roc_auc": 0.6814804749550303,
+      "worst_calibration_error": 0.14237126276353487,
+      "worst_disparity": 0.06600950655523752
+    },
+    {
+      "candidate_id": "ebm_equalized_odds_joint",
+      "roc_auc": 0.6754068566616327,
+      "worst_calibration_error": 0.17258502901638142,
+      "worst_disparity": 0.04779392215546674
+    }
+  ],
+  "objectives": {
+    "maximize": [
+      "roc_auc"
+    ],
+    "minimize": [
+      "worst_disparity",
+      "worst_calibration_error"
+    ]
+  }
+}

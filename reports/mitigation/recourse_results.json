@@ -1,0 +1,810 @@
+{
+  "created_at": "2026-12-19T06:45:45.216918+00:00",
+  "models": {
+    "ebm": {
+      "availability_gap": 0.38,
+      "average_cost_gap": 0.217021,
+      "decision_threshold": 0.16936671575846837,
+      "flags": [
+        {
+          "message": "ebm: recourse availability gap = 0.3800 breaches policy threshold 0.1.",
+          "metric": "availability_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.38
+        },
+        {
+          "message": "ebm: average recourse cost gap = 0.2170 breaches policy threshold 0.1.",
+          "metric": "average_cost_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.217021
+        }
+      ],
+      "groups": {
+        "18-25": {
+          "availability_rate": 0.53,
+          "available_count": 53,
+          "average_recourse_cost": 0.384164,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 2.3208,
+          "mean_robustness": 0.90304,
+          "mean_sparsity_score": 0.613207,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 53,
+            "inconclusive_search": 39,
+            "search_unsuccessful": 8
+          }
+        },
+        "26-35": {
+          "availability_rate": 0.63,
+          "available_count": 63,
+          "average_recourse_cost": 0.370761,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 2.2857,
+          "mean_robustness": 0.918254,
+          "mean_sparsity_score": 0.619048,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 63,
+            "inconclusive_search": 24,
+            "search_unsuccessful": 13
+          }
+        },
+        "36-45": {
+          "availability_rate": 0.64,
+          "available_count": 64,
+          "average_recourse_cost": 0.263226,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.7188,
+          "mean_robustness": 0.896094,
+          "mean_sparsity_score": 0.713542,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 64,
+            "inconclusive_search": 22,
+            "search_unsuccessful": 14
+          }
+        },
+        "46-55": {
+          "availability_rate": 0.89,
+          "available_count": 89,
+          "average_recourse_cost": 0.22566,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.5618,
+          "mean_robustness": 0.896879,
+          "mean_sparsity_score": 0.7397,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 89,
+            "inconclusive_search": 3,
+            "search_unsuccessful": 8
+          }
+        },
+        "56-69": {
+          "availability_rate": 0.91,
+          "available_count": 91,
+          "average_recourse_cost": 0.167143,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.3077,
+          "mean_robustness": 0.936081,
+          "mean_sparsity_score": 0.782051,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 91,
+            "inconclusive_search": 1,
+            "search_unsuccessful": 8
+          }
+        }
+      },
+      "limitations": [
+        "A maximum-change bounds probe cannot establish impossibility for non-monotonic models. Unsuccessful searches are reported as search_unsuccessful or inconclusive_search, not proven absence.",
+        "Recourse cost is a transparent normalized proxy, not a monetary estimate.",
+        "Sampled high-risk applicants are stratified by Age; rates are descriptive for the sampled applicants.",
+        "The local constrained search explores single-feature, pair and all-maximum changes. More complex feasible combinations can exist."
+      ],
+      "model": "ebm",
+      "overall": {
+        "availability_rate": 0.72,
+        "available_count": 360,
+        "average_recourse_cost": 0.266275,
+        "counterfactual_validity": 1.0,
+        "mean_changed_features": 1.7639,
+        "mean_estimated_months": 9.7418,
+        "mean_robustness": 0.911296,
+        "mean_sparsity_score": 0.706018,
+        "returned_scenarios": 1425,
+        "sampled_applicants": 500,
+        "selected_source_counts": {
+          "dice": 3,
+          "local_constrained_search": 357
+        },
+        "status_counts": {
+          "available": 360,
+          "inconclusive_search": 89,
+          "search_unsuccessful": 51
+        },
+        "valid_scenarios": 1425
+      },
+      "proven_absence_policy": "No applicant is labelled proven_absence from a maximum-change bounds probe. Non-monotonic models require an exhaustive search to prove absence.",
+      "recourse_disparity_detected": true,
+      "search_method": "DiCE random search plus a deterministic batched local search within the realistic financial and time constraints. The lowest-cost valid realistic scenario is selected. Sensitive and restricted features never change.",
+      "search_status_definitions": {
+        "available": "At least one scenario (DiCE or local constrained search) is model-valid and meets all realistic constraints.",
+        "inconclusive_search": "No feasible scenario was found and the maximum favourable realistic candidate did not lower risk. Because models can be non-monotonic, this probe cannot prove that no feasible combination exists. Reported separately; no proven_absence status is assigned.",
+        "search_error": "The counterfactual engine raised an error and no feasible scenario was found. Absence is not proven.",
+        "search_unsuccessful": "No feasible scenario was found, but the maximum favourable realistic candidate lowers risk below the threshold. The search did not find it; absence is not proven."
+      },
+      "seconds": 230.469,
+      "strategy": {
+        "constraints": {
+          "CreditScore": {
+            "cost_weight": 0.25,
+            "description": "Credit score increase is capped at 100 points. A 100-point gain is estimated to take 24 months.",
+            "max_increase": 100,
+            "time_months_at_limit": 24,
+            "type": "increase_abs_cap"
+          },
+          "DTIRatio": {
+            "cost_weight": 0.1,
+            "description": "Debt-to-income decrease is capped at 0.30. A 0.30 decrease is estimated to take 12 months.",
+            "max_decrease": 0.3,
+            "time_months_at_limit": 12,
+            "type": "decrease_abs_cap"
+          },
+          "Income": {
+            "cost_weight": 0.25,
+            "description": "Income increase is capped at 50% (and at most 50,000). A 50% gain is estimated to take 12 months.",
+            "max_increase_abs": 50000,
+            "max_increase_ratio": 0.5,
+            "time_months_at_limit": 12,
+            "type": "increase_ratio_cap"
+          },
+          "LoanAmount": {
+            "cost_weight": 0.15,
+            "description": "Requested loan decrease is capped at 40% of the original amount. A 40% reduction is estimated to take 6 months.",
+            "max_decrease_ratio": 0.4,
+            "time_months_at_limit": 6,
+            "type": "decrease_ratio_cap"
+          },
+          "LoanTerm": {
+            "cost_weight": 0.1,
+            "description": "Loan term decrease is capped at 24 months. Changing the requested term takes no extra time.",
+            "max_decrease": 24,
+            "time_months_at_limit": 0,
+            "type": "decrease_abs_cap"
+          },
+          "MonthsEmployed": {
+            "cost_weight": 0.15,
+            "description": "Employment tenure increase is capped at 24 months. These months are also the time cost.",
+            "max_increase": 24,
+            "time_months_at_limit": 24,
+            "type": "increase_abs_cap"
+          }
+        },
+        "cost_function": "Normalized recourse cost = sum(cost_weight_i * utilization_i) + time_cost_weight * (estimated_months / time_constraint_months), divided by sum(cost_weight) + time_cost_weight. utilization_i is the change divided by the realistic change limit for that feature. estimated_months is the maximum estimated time across changed features.",
+        "high_risk_available_by_group": {
+          "18-25": 3854,
+          "26-35": 3404,
+          "36-45": 1830,
+          "46-55": 823,
+          "56-69": 461
+        },
+        "num_counterfactuals": 3,
+        "random_state": 42,
+        "robustness_definition": "A scenario is robust if it stays below the decision threshold after small deterministic perturbations of changed numeric features (+/-1%) and contextual non-sensitive numeric features (+/-2%).",
+        "sample": "reproducible stratified sample of predicted-default applicants",
+        "sample_per_group": 100,
+        "search_method": "DiCE random search plus batched local constrained search",
+        "stratify_by": "Age",
+        "time_constraint_months": 24
+      },
+      "target_kind": "baseline",
+      "warnings": []
+    },
+    "ebm_constrained_hpo_joint": {
+      "availability_gap": 0.07999999999999996,
+      "average_cost_gap": 0.02985399999999999,
+      "decision_threshold": 0.15201704086997203,
+      "flags": [],
+      "groups": {
+        "18-25": {
+          "availability_rate": 0.67,
+          "available_count": 67,
+          "average_recourse_cost": 0.228649,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.597,
+          "mean_robustness": 0.875622,
+          "mean_sparsity_score": 0.733831,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 67,
+            "inconclusive_search": 27,
+            "search_unsuccessful": 6
+          }
+        },
+        "26-35": {
+          "availability_rate": 0.71,
+          "available_count": 71,
+          "average_recourse_cost": 0.222788,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.4648,
+          "mean_robustness": 0.855164,
+          "mean_sparsity_score": 0.755868,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 71,
+            "inconclusive_search": 16,
+            "search_unsuccessful": 13
+          }
+        },
+        "36-45": {
+          "availability_rate": 0.69,
+          "available_count": 69,
+          "average_recourse_cost": 0.231834,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.5942,
+          "mean_robustness": 0.88285,
+          "mean_sparsity_score": 0.734299,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 69,
+            "inconclusive_search": 28,
+            "search_unsuccessful": 3
+          }
+        },
+        "46-55": {
+          "availability_rate": 0.63,
+          "available_count": 63,
+          "average_recourse_cost": 0.218606,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.4286,
+          "mean_robustness": 0.887302,
+          "mean_sparsity_score": 0.761905,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 63,
+            "inconclusive_search": 25,
+            "search_unsuccessful": 12
+          }
+        },
+        "56-69": {
+          "availability_rate": 0.68,
+          "available_count": 68,
+          "average_recourse_cost": 0.24846,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.6618,
+          "mean_robustness": 0.890033,
+          "mean_sparsity_score": 0.723039,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 68,
+            "inconclusive_search": 23,
+            "search_unsuccessful": 9
+          }
+        }
+      },
+      "limitations": [
+        "A maximum-change bounds probe cannot establish impossibility for non-monotonic models. Unsuccessful searches are reported as search_unsuccessful or inconclusive_search, not proven absence.",
+        "Recourse cost is a transparent normalized proxy, not a monetary estimate.",
+        "Sampled high-risk applicants are stratified by Age; rates are descriptive for the sampled applicants.",
+        "The local constrained search explores single-feature, pair and all-maximum changes. More complex feasible combinations can exist."
+      ],
+      "model": "ebm_constrained_hpo_joint",
+      "overall": {
+        "availability_rate": 0.676,
+        "available_count": 338,
+        "average_recourse_cost": 0.230182,
+        "counterfactual_validity": 1.0,
+        "mean_changed_features": 1.5503,
+        "mean_estimated_months": 10.8089,
+        "mean_robustness": 0.877876,
+        "mean_sparsity_score": 0.741617,
+        "returned_scenarios": 1497,
+        "sampled_applicants": 500,
+        "selected_source_counts": {
+          "dice": 3,
+          "local_constrained_search": 335
+        },
+        "status_counts": {
+          "available": 338,
+          "inconclusive_search": 119,
+          "search_unsuccessful": 43
+        },
+        "valid_scenarios": 1497
+      },
+      "proven_absence_policy": "No applicant is labelled proven_absence from a maximum-change bounds probe. Non-monotonic models require an exhaustive search to prove absence.",
+      "recourse_disparity_detected": false,
+      "search_method": "DiCE random search plus a deterministic batched local search within the realistic financial and time constraints. The lowest-cost valid realistic scenario is selected. Sensitive and restricted features never change.",
+      "search_status_definitions": {
+        "available": "At least one scenario (DiCE or local constrained search) is model-valid and meets all realistic constraints.",
+        "inconclusive_search": "No feasible scenario was found and the maximum favourable realistic candidate did not lower risk. Because models can be non-monotonic, this probe cannot prove that no feasible combination exists. Reported separately; no proven_absence status is assigned.",
+        "search_error": "The counterfactual engine raised an error and no feasible scenario was found. Absence is not proven.",
+        "search_unsuccessful": "No feasible scenario was found, but the maximum favourable realistic candidate lowers risk below the threshold. The search did not find it; absence is not proven."
+      },
+      "seconds": 338.556,
+      "strategy": {
+        "constraints": {
+          "CreditScore": {
+            "cost_weight": 0.25,
+            "description": "Credit score increase is capped at 100 points. A 100-point gain is estimated to take 24 months.",
+            "max_increase": 100,
+            "time_months_at_limit": 24,
+            "type": "increase_abs_cap"
+          },
+          "DTIRatio": {
+            "cost_weight": 0.1,
+            "description": "Debt-to-income decrease is capped at 0.30. A 0.30 decrease is estimated to take 12 months.",
+            "max_decrease": 0.3,
+            "time_months_at_limit": 12,
+            "type": "decrease_abs_cap"
+          },
+          "Income": {
+            "cost_weight": 0.25,
+            "description": "Income increase is capped at 50% (and at most 50,000). A 50% gain is estimated to take 12 months.",
+            "max_increase_abs": 50000,
+            "max_increase_ratio": 0.5,
+            "time_months_at_limit": 12,
+            "type": "increase_ratio_cap"
+          },
+          "LoanAmount": {
+            "cost_weight": 0.15,
+            "description": "Requested loan decrease is capped at 40% of the original amount. A 40% reduction is estimated to take 6 months.",
+            "max_decrease_ratio": 0.4,
+            "time_months_at_limit": 6,
+            "type": "decrease_ratio_cap"
+          },
+          "LoanTerm": {
+            "cost_weight": 0.1,
+            "description": "Loan term decrease is capped at 24 months. Changing the requested term takes no extra time.",
+            "max_decrease": 24,
+            "time_months_at_limit": 0,
+            "type": "decrease_abs_cap"
+          },
+          "MonthsEmployed": {
+            "cost_weight": 0.15,
+            "description": "Employment tenure increase is capped at 24 months. These months are also the time cost.",
+            "max_increase": 24,
+            "time_months_at_limit": 24,
+            "type": "increase_abs_cap"
+          }
+        },
+        "cost_function": "Normalized recourse cost = sum(cost_weight_i * utilization_i) + time_cost_weight * (estimated_months / time_constraint_months), divided by sum(cost_weight) + time_cost_weight. utilization_i is the change divided by the realistic change limit for that feature. estimated_months is the maximum estimated time across changed features.",
+        "high_risk_available_by_group": {
+          "18-25": 2249,
+          "26-35": 2667,
+          "36-45": 2528,
+          "46-55": 2387,
+          "56-69": 3075
+        },
+        "num_counterfactuals": 3,
+        "random_state": 42,
+        "robustness_definition": "A scenario is robust if it stays below the decision threshold after small deterministic perturbations of changed numeric features (+/-1%) and contextual non-sensitive numeric features (+/-2%).",
+        "sample": "reproducible stratified sample of predicted-default applicants",
+        "sample_per_group": 100,
+        "search_method": "DiCE random search plus batched local constrained search",
+        "stratify_by": "Age",
+        "time_constraint_months": 24
+      },
+      "target_kind": "mitigated",
+      "warnings": []
+    },
+    "xgboost": {
+      "availability_gap": 0.45,
+      "average_cost_gap": 0.19125,
+      "decision_threshold": 0.17461,
+      "flags": [
+        {
+          "message": "xgboost: recourse availability gap = 0.4500 breaches policy threshold 0.1.",
+          "metric": "availability_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.45
+        },
+        {
+          "message": "xgboost: average recourse cost gap = 0.1913 breaches policy threshold 0.1.",
+          "metric": "average_cost_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.19125
+        }
+      ],
+      "groups": {
+        "18-25": {
+          "availability_rate": 0.46,
+          "available_count": 46,
+          "average_recourse_cost": 0.345383,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 2.1522,
+          "mean_robustness": 0.913104,
+          "mean_sparsity_score": 0.641304,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 46,
+            "inconclusive_search": 45,
+            "search_unsuccessful": 9
+          }
+        },
+        "26-35": {
+          "availability_rate": 0.56,
+          "available_count": 56,
+          "average_recourse_cost": 0.275401,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.7143,
+          "mean_robustness": 0.934821,
+          "mean_sparsity_score": 0.714286,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 56,
+            "inconclusive_search": 30,
+            "search_unsuccessful": 14
+          }
+        },
+        "36-45": {
+          "availability_rate": 0.72,
+          "available_count": 72,
+          "average_recourse_cost": 0.274224,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.6944,
+          "mean_robustness": 0.922685,
+          "mean_sparsity_score": 0.717593,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 72,
+            "inconclusive_search": 10,
+            "search_unsuccessful": 18
+          }
+        },
+        "46-55": {
+          "availability_rate": 0.88,
+          "available_count": 88,
+          "average_recourse_cost": 0.271343,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.7727,
+          "mean_robustness": 0.926326,
+          "mean_sparsity_score": 0.704545,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 88,
+            "inconclusive_search": 3,
+            "search_unsuccessful": 9
+          }
+        },
+        "56-69": {
+          "availability_rate": 0.91,
+          "available_count": 91,
+          "average_recourse_cost": 0.154133,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.2967,
+          "mean_robustness": 0.908974,
+          "mean_sparsity_score": 0.783883,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 91,
+            "search_unsuccessful": 9
+          }
+        }
+      },
+      "limitations": [
+        "A maximum-change bounds probe cannot establish impossibility for non-monotonic models. Unsuccessful searches are reported as search_unsuccessful or inconclusive_search, not proven absence.",
+        "Recourse cost is a transparent normalized proxy, not a monetary estimate.",
+        "Sampled high-risk applicants are stratified by Age; rates are descriptive for the sampled applicants.",
+        "The local constrained search explores single-feature, pair and all-maximum changes. More complex feasible combinations can exist."
+      ],
+      "model": "xgboost",
+      "overall": {
+        "availability_rate": 0.706,
+        "available_count": 353,
+        "average_recourse_cost": 0.252007,
+        "counterfactual_validity": 1.0,
+        "mean_changed_features": 1.6742,
+        "mean_estimated_months": 9.669,
+        "mean_robustness": 0.920735,
+        "mean_sparsity_score": 0.720963,
+        "returned_scenarios": 1497,
+        "sampled_applicants": 500,
+        "selected_source_counts": {
+          "dice": 5,
+          "local_constrained_search": 348
+        },
+        "status_counts": {
+          "available": 353,
+          "inconclusive_search": 88,
+          "search_unsuccessful": 59
+        },
+        "valid_scenarios": 1497
+      },
+      "proven_absence_policy": "No applicant is labelled proven_absence from a maximum-change bounds probe. Non-monotonic models require an exhaustive search to prove absence.",
+      "recourse_disparity_detected": true,
+      "search_method": "DiCE random search plus a deterministic batched local search within the realistic financial and time constraints. The lowest-cost valid realistic scenario is selected. Sensitive and restricted features never change.",
+      "search_status_definitions": {
+        "available": "At least one scenario (DiCE or local constrained search) is model-valid and meets all realistic constraints.",
+        "inconclusive_search": "No feasible scenario was found and the maximum favourable realistic candidate did not lower risk. Because models can be non-monotonic, this probe cannot prove that no feasible combination exists. Reported separately; no proven_absence status is assigned.",
+        "search_error": "The counterfactual engine raised an error and no feasible scenario was found. Absence is not proven.",
+        "search_unsuccessful": "No feasible scenario was found, but the maximum favourable realistic candidate lowers risk below the threshold. The search did not find it; absence is not proven."
+      },
+      "seconds": 394.808,
+      "strategy": {
+        "constraints": {
+          "CreditScore": {
+            "cost_weight": 0.25,
+            "description": "Credit score increase is capped at 100 points. A 100-point gain is estimated to take 24 months.",
+            "max_increase": 100,
+            "time_months_at_limit": 24,
+            "type": "increase_abs_cap"
+          },
+          "DTIRatio": {
+            "cost_weight": 0.1,
+            "description": "Debt-to-income decrease is capped at 0.30. A 0.30 decrease is estimated to take 12 months.",
+            "max_decrease": 0.3,
+            "time_months_at_limit": 12,
+            "type": "decrease_abs_cap"
+          },
+          "Income": {
+            "cost_weight": 0.25,
+            "description": "Income increase is capped at 50% (and at most 50,000). A 50% gain is estimated to take 12 months.",
+            "max_increase_abs": 50000,
+            "max_increase_ratio": 0.5,
+            "time_months_at_limit": 12,
+            "type": "increase_ratio_cap"
+          },
+          "LoanAmount": {
+            "cost_weight": 0.15,
+            "description": "Requested loan decrease is capped at 40% of the original amount. A 40% reduction is estimated to take 6 months.",
+            "max_decrease_ratio": 0.4,
+            "time_months_at_limit": 6,
+            "type": "decrease_ratio_cap"
+          },
+          "LoanTerm": {
+            "cost_weight": 0.1,
+            "description": "Loan term decrease is capped at 24 months. Changing the requested term takes no extra time.",
+            "max_decrease": 24,
+            "time_months_at_limit": 0,
+            "type": "decrease_abs_cap"
+          },
+          "MonthsEmployed": {
+            "cost_weight": 0.15,
+            "description": "Employment tenure increase is capped at 24 months. These months are also the time cost.",
+            "max_increase": 24,
+            "time_months_at_limit": 24,
+            "type": "increase_abs_cap"
+          }
+        },
+        "cost_function": "Normalized recourse cost = sum(cost_weight_i * utilization_i) + time_cost_weight * (estimated_months / time_constraint_months), divided by sum(cost_weight) + time_cost_weight. utilization_i is the change divided by the realistic change limit for that feature. estimated_months is the maximum estimated time across changed features.",
+        "high_risk_available_by_group": {
+          "18-25": 3931,
+          "26-35": 3439,
+          "36-45": 1743,
+          "46-55": 871,
+          "56-69": 417
+        },
+        "num_counterfactuals": 3,
+        "random_state": 42,
+        "robustness_definition": "A scenario is robust if it stays below the decision threshold after small deterministic perturbations of changed numeric features (+/-1%) and contextual non-sensitive numeric features (+/-2%).",
+        "sample": "reproducible stratified sample of predicted-default applicants",
+        "sample_per_group": 100,
+        "search_method": "DiCE random search plus batched local constrained search",
+        "stratify_by": "Age",
+        "time_constraint_months": 24
+      },
+      "target_kind": "baseline",
+      "warnings": []
+    },
+    "xgboost_reweight_joint": {
+      "availability_gap": 0.15000000000000002,
+      "average_cost_gap": 0.054731,
+      "decision_threshold": 0.16666666666666666,
+      "flags": [
+        {
+          "message": "xgboost_reweight_joint: recourse availability gap = 0.1500 breaches policy threshold 0.1.",
+          "metric": "availability_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.15000000000000002
+        }
+      ],
+      "groups": {
+        "18-25": {
+          "availability_rate": 0.72,
+          "available_count": 72,
+          "average_recourse_cost": 0.245738,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.6528,
+          "mean_robustness": 0.924537,
+          "mean_sparsity_score": 0.724537,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 72,
+            "inconclusive_search": 21,
+            "search_unsuccessful": 7
+          }
+        },
+        "26-35": {
+          "availability_rate": 0.63,
+          "available_count": 63,
+          "average_recourse_cost": 0.208585,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.5397,
+          "mean_robustness": 0.889594,
+          "mean_sparsity_score": 0.743386,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 63,
+            "inconclusive_search": 25,
+            "search_unsuccessful": 12
+          }
+        },
+        "36-45": {
+          "availability_rate": 0.66,
+          "available_count": 66,
+          "average_recourse_cost": 0.260845,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.6667,
+          "mean_robustness": 0.913131,
+          "mean_sparsity_score": 0.722222,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 66,
+            "inconclusive_search": 27,
+            "search_unsuccessful": 7
+          }
+        },
+        "46-55": {
+          "availability_rate": 0.57,
+          "available_count": 57,
+          "average_recourse_cost": 0.235412,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.614,
+          "mean_robustness": 0.90731,
+          "mean_sparsity_score": 0.730994,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 57,
+            "inconclusive_search": 36,
+            "search_unsuccessful": 7
+          }
+        },
+        "56-69": {
+          "availability_rate": 0.66,
+          "available_count": 66,
+          "average_recourse_cost": 0.206114,
+          "counterfactual_validity": 1.0,
+          "insufficient_data": false,
+          "mean_changed_features": 1.4394,
+          "mean_robustness": 0.90303,
+          "mean_sparsity_score": 0.760101,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 66,
+            "inconclusive_search": 27,
+            "search_unsuccessful": 7
+          }
+        }
+      },
+      "limitations": [
+        "A maximum-change bounds probe cannot establish impossibility for non-monotonic models. Unsuccessful searches are reported as search_unsuccessful or inconclusive_search, not proven absence.",
+        "Recourse cost is a transparent normalized proxy, not a monetary estimate.",
+        "Sampled high-risk applicants are stratified by Age; rates are descriptive for the sampled applicants.",
+        "The local constrained search explores single-feature, pair and all-maximum changes. More complex feasible combinations can exist."
+      ],
+      "model": "xgboost_reweight_joint",
+      "overall": {
+        "availability_rate": 0.648,
+        "available_count": 324,
+        "average_recourse_cost": 0.231703,
+        "counterfactual_validity": 1.0,
+        "mean_changed_features": 1.5833,
+        "mean_estimated_months": 10.6728,
+        "mean_robustness": 0.908008,
+        "mean_sparsity_score": 0.736111,
+        "returned_scenarios": 1497,
+        "sampled_applicants": 500,
+        "selected_source_counts": {
+          "dice": 14,
+          "local_constrained_search": 310
+        },
+        "status_counts": {
+          "available": 324,
+          "inconclusive_search": 136,
+          "search_unsuccessful": 40
+        },
+        "valid_scenarios": 1497
+      },
+      "proven_absence_policy": "No applicant is labelled proven_absence from a maximum-change bounds probe. Non-monotonic models require an exhaustive search to prove absence.",
+      "recourse_disparity_detected": true,
+      "search_method": "DiCE random search plus a deterministic batched local search within the realistic financial and time constraints. The lowest-cost valid realistic scenario is selected. Sensitive and restricted features never change.",
+      "search_status_definitions": {
+        "available": "At least one scenario (DiCE or local constrained search) is model-valid and meets all realistic constraints.",
+        "inconclusive_search": "No feasible scenario was found and the maximum favourable realistic candidate did not lower risk. Because models can be non-monotonic, this probe cannot prove that no feasible combination exists. Reported separately; no proven_absence status is assigned.",
+        "search_error": "The counterfactual engine raised an error and no feasible scenario was found. Absence is not proven.",
+        "search_unsuccessful": "No feasible scenario was found, but the maximum favourable realistic candidate lowers risk below the threshold. The search did not find it; absence is not proven."
+      },
+      "seconds": 234.109,
+      "strategy": {
+        "constraints": {
+          "CreditScore": {
+            "cost_weight": 0.25,
+            "description": "Credit score increase is capped at 100 points. A 100-point gain is estimated to take 24 months.",
+            "max_increase": 100,
+            "time_months_at_limit": 24,
+            "type": "increase_abs_cap"
+          },
+          "DTIRatio": {
+            "cost_weight": 0.1,
+            "description": "Debt-to-income decrease is capped at 0.30. A 0.30 decrease is estimated to take 12 months.",
+            "max_decrease": 0.3,
+            "time_months_at_limit": 12,
+            "type": "decrease_abs_cap"
+          },
+          "Income": {
+            "cost_weight": 0.25,
+            "description": "Income increase is capped at 50% (and at most 50,000). A 50% gain is estimated to take 12 months.",
+            "max_increase_abs": 50000,
+            "max_increase_ratio": 0.5,
+            "time_months_at_limit": 12,
+            "type": "increase_ratio_cap"
+          },
+          "LoanAmount": {
+            "cost_weight": 0.15,
+            "description": "Requested loan decrease is capped at 40% of the original amount. A 40% reduction is estimated to take 6 months.",
+            "max_decrease_ratio": 0.4,
+            "time_months_at_limit": 6,
+            "type": "decrease_ratio_cap"
+          },
+          "LoanTerm": {
+            "cost_weight": 0.1,
+            "description": "Loan term decrease is capped at 24 months. Changing the requested term takes no extra time.",
+            "max_decrease": 24,
+            "time_months_at_limit": 0,
+            "type": "decrease_abs_cap"
+          },
+          "MonthsEmployed": {
+            "cost_weight": 0.15,
+            "description": "Employment tenure increase is capped at 24 months. These months are also the time cost.",
+            "max_increase": 24,
+            "time_months_at_limit": 24,
+            "type": "increase_abs_cap"
+          }
+        },
+        "cost_function": "Normalized recourse cost = sum(cost_weight_i * utilization_i) + time_cost_weight * (estimated_months / time_constraint_months), divided by sum(cost_weight) + time_cost_weight. utilization_i is the change divided by the realistic change limit for that feature. estimated_months is the maximum estimated time across changed features.",
+        "high_risk_available_by_group": {
+          "18-25": 1968,
+          "26-35": 2386,
+          "36-45": 2238,
+          "46-55": 2110,
+          "56-69": 2636
+        },
+        "num_counterfactuals": 3,
+        "random_state": 42,
+        "robustness_definition": "A scenario is robust if it stays below the decision threshold after small deterministic perturbations of changed numeric features (+/-1%) and contextual non-sensitive numeric features (+/-2%).",
+        "sample": "reproducible stratified sample of predicted-default applicants",
+        "sample_per_group": 100,
+        "search_method": "DiCE random search plus batched local constrained search",
+        "stratify_by": "Age",
+        "time_constraint_months": 24
+      },
+      "target_kind": "mitigated",
+      "warnings": []
+    }
+  }
+}

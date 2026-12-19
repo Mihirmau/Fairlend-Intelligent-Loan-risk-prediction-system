@@ -186,3 +186,28 @@ and EBM (0.375); XGBoost robustness (0.75) and EBM cost gap (0.155) were also fl
 Removing Age lowers Age disparities but costs about 0.05 ROC-AUC and raises Age
 calibration bias gap to about 0.15. Recommendations are experiments only; no model
 was promoted.
+
+## Bias mitigation and performance optimization phase
+
+- Policy: `configs/mitigation_policy.json`. Engine: `src/bias_mitigation.py`.
+  Runner: `python src/run_mitigation_assessment.py --stage all` (stages: train, evaluate, recourse).
+- Methods: group-label reweighing (Age, Income, joint) for XGBoost and EBM;
+  Fairlearn `ExponentiatedGradient` with `EqualizedOdds` (Age, Income, joint);
+  fairness-constrained Optuna HPO with joint reweighing; validation-based calibration
+  selection (isotonic / Platt / none) and F1 threshold optimization on training data only.
+- Outputs: `reports/mitigation/mitigation_report.json`, `model_comparison.json`,
+  `model_comparison.csv`, `pareto_frontier.json`, `recourse_improvement.json` and
+  `reports/mitigation/charts/*.png`.
+- Experimental artifacts: `models/mitigated/` (14 candidates). Original models unchanged.
+- Compatibility copy: `models/compat/fairlend_xgboost_sklearn190.joblib` removes the
+  scikit-learn 1.7.2 -> 1.9.0 pickle warning with identical test predictions; the
+  original artifact is unchanged.
+- MLflow: experiment `fairlend_v2_bias_mitigation`, SQLite store
+  `reports/mitigation/mlflow.db` (gitignored).
+- Recourse: `configs/fairness_policy.json` now uses 100 predicted-default applicants per
+  Age group where available. `src/recourse_fairness.py` adds a batched local constrained
+  search, batched robustness, and `inconclusive_search` instead of proven absence.
+- Results, trade-off charts, Pareto frontier and limitations: `docs/BIAS_MITIGATION.md`.
+- Test-set comparisons are exploratory: the existing test split informed earlier
+  development and no unused independent dataset is available. No model is promoted
+  automatically and policy thresholds were not relaxed.

@@ -1,0 +1,101 @@
+{
+  "automatic_promotion": false,
+  "calibration": {
+    "brier_by_method_on_threshold_split": {
+      "isotonic": 0.09639307282300248,
+      "none": 0.14194194243195615,
+      "platt": 0.09757878796091411
+    },
+    "calibration_samples": 30641,
+    "method": "isotonic",
+    "selection": "lowest Brier score on the threshold-validation split, calibrator fit on the calibration split only"
+  },
+  "calibration_rows": 30641,
+  "candidate_id": "xgboost_equalized_odds_joint",
+  "categorical_features": [
+    "Education",
+    "EmploymentType",
+    "MaritalStatus",
+    "HasMortgage",
+    "HasDependents",
+    "LoanPurpose",
+    "HasCoSigner"
+  ],
+  "category": "equalized_odds",
+  "data_used": "data/processed/train.csv only",
+  "display_name": "XGBOOST EqualizedOdds joint",
+  "experimental": true,
+  "features": [
+    "Age",
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "NumCreditLines",
+    "InterestRate",
+    "LoanTerm",
+    "DTIRatio",
+    "Education",
+    "EmploymentType",
+    "MaritalStatus",
+    "HasMortgage",
+    "HasDependents",
+    "LoanPurpose",
+    "HasCoSigner"
+  ],
+  "fit_rows": 132780,
+  "hpo": null,
+  "hyperparameters": {
+    "colsample_bytree": 0.85,
+    "learning_rate": 0.08,
+    "max_depth": 3,
+    "min_child_weight": 2,
+    "n_estimators": 120,
+    "reg_lambda": 1.5,
+    "subsample": 0.85
+  },
+  "model_kind": "xgboost",
+  "model_name": "FairLend V2 XGBoost equalized_odds joint",
+  "numeric_features": [
+    "Age",
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "NumCreditLines",
+    "InterestRate",
+    "LoanTerm",
+    "DTIRatio"
+  ],
+  "original_model_modified": false,
+  "project": "FairLend V2",
+  "strategy_attribute": "joint",
+  "strategy_type": "equalized_odds",
+  "target": "Default",
+  "threshold": 0.17170698924731181,
+  "threshold_best_score": 0.33198178529099864,
+  "threshold_rows": 40856,
+  "threshold_selection": "F1 optimization on threshold-validation split inside V2 train.csv",
+  "threshold_validation_samples": 40856,
+  "train_seconds": 59.766,
+  "training_note": "Fairlearn ExponentiatedGradient with EqualizedOdds constraint on joint; 50000 stratified training rows; base predict threshold 0.17461",
+  "training_rows_used": 50000,
+  "validation_metrics": {
+    "accuracy": 0.7378842764832583,
+    "balanced_accuracy": 0.6609769771164831,
+    "brier_score": 0.09639307282300248,
+    "confusion_matrix": {
+      "fn": 2084,
+      "fp": 8625,
+      "tn": 27486,
+      "tp": 2661
+    },
+    "f1": 0.3319817852909987,
+    "log_loss": 0.33260947409929137,
+    "pr_auc": 0.2122719692905127,
+    "precision": 0.23577884104199895,
+    "recall": 0.5608008429926238,
+    "roc_auc": 0.6837832530122627,
+    "threshold": 0.17170698924731181
+  }
+}
