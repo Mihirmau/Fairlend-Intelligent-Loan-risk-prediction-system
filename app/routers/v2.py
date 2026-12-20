@@ -1,6 +1,8 @@
 """FairLend V2 API: live XGBoost/EBM scoring, DiCE, EBM explanations, fairness, mitigation and assistant."""
 from __future__ import annotations
 
+import os
+
 from fastapi import APIRouter, HTTPException, Query
 
 from app.schemas import (
@@ -25,6 +27,7 @@ def v2_status():
     models = service.list_models()
     return {
         "status": "ready",
+        "temporary_history": os.getenv("FAIRLEND_TEMPORARY_HISTORY") == "true",
         "live_model_count": sum(1 for m in models if m["live"]),
         "published_candidate_count": len(service.list_models()),
         "production_approved": False,

@@ -4,19 +4,19 @@ services:
     runtime: python
     branch: feature/system-integration
     autoDeployTrigger: "off"
-    plan: standard
+    plan: free
     buildCommand: pip install --no-cache-dir -r requirements-api.txt && pip check
     startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
     healthCheckPath: /healthz
-    disk:
-      name: fairlend-history
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: "3.13.12"
-      - key: FAIRLEND_DATA_DIR
-        value: /var/data
+      - key: FAIRLEND_TEMPORARY_HISTORY
+        value: "true"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: MKL_NUM_THREADS
+        value: "1"
       - key: FRONTEND_ORIGINS
         sync: false
       - key: GEMINI_API_KEY

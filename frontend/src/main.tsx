@@ -548,7 +548,10 @@ function App() {
                 ))}
               {tab === 6 && (
                 <section>
-                  <h2>Saved in this browser</h2>
+                  <h2>Assessment history for this browser</h2>
+                  {system.temporary_history && (
+                    <p className="warn">History is temporary. Saved assessments can disappear when the free server sleeps, restarts or redeploys.</p>
+                  )}
                   <p>
                     Latest 50 saved assessments. Select a row to reopen it.
                     Simulations are excluded.
