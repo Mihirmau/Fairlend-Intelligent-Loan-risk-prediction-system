@@ -70,11 +70,18 @@ def v2_what_if(request: V2WhatIfRequest):
 @router.post("/counterfactuals")
 def v2_counterfactuals(request: V2CounterfactualRequest):
     try:
-        return service.counterfactuals(
+        result = service.counterfactuals(
             request.applicant.model_dump(),
             request.model_id,
             request.num_counterfactuals,
         )
+        from recourse_fairness import feasible_change_summary
+        policy = service.read_json(service.V2_CONFIGS / "fairness_policy.json")["recourse"]
+        for scenario in result["scenarios"]:
+            _, scenario["effort"] = feasible_change_summary(
+                request.applicant.model_dump(), scenario["modified_attributes"], policy
+            )
+        return result
     except Exception as exc:
         _fail(exc)
 

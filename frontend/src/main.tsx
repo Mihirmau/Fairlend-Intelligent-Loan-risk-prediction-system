@@ -1,51 +1,127 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Activity,
-  SlidersHorizontal,
-  History,
+  LayoutDashboard,
+  ClipboardList,
+  ChartNoAxesColumn,
   Scale,
-  ChartScatter,
+  FlaskConical,
   MessagesSquare,
-  ArrowRight,
-  Send,
+  History,
+  BookOpen,
+  UsersRound,
+  SlidersHorizontal,
+  Activity,
+  PanelLeft,
+  Moon,
+  Sun,
+  ChevronRight,
   ShieldCheck,
+  Send,
+  ArrowRight,
+  Menu,
+  X,
 } from "lucide-react";
 import { BrandMark } from "./components/brand/BrandMark";
 import { Button } from "./components/Button";
-import { modelColor, titleCase, formatSigned } from "./lib/v2";
-import { lazy, Suspense } from "react";
 import { api } from "./api";
-import { Bars } from "./Bars";
-const Reports = lazy(() => import("./Reports"));
+import { Home } from "./Home";
+import { Demo, Form, Local, Scenarios, Gauges } from "./Assessment";
+import { Loading, pct, Seg, models, nice } from "./shared";
+import { Learning } from "./Learning";
 import "./index.css";
 import "./console.css";
-
-const tabs = [
+const Reports = lazy(() => import("./Reports"));
+const names = [
+  "Overview",
   "Assessment",
-  "History",
   "EBM insights",
   "Fairness",
-  "Mitigation",
+  "Model lab",
   "Assistant",
+  "History",
+  "Learning Centre",
+  "Demo applicants",
+  "Scenarios",
+  "Results",
+];
+const routes = [
+  "overview",
+  "assessment",
+  "insights",
+  "fairness",
+  "lab",
+  "assistant",
+  "history",
+  "learn",
+  "demo",
+  "scenarios",
+  "results",
 ];
 const icons = [
-  Activity,
-  History,
-  SlidersHorizontal,
+  LayoutDashboard,
+  ClipboardList,
+  ChartNoAxesColumn,
   Scale,
-  ChartScatter,
+  FlaskConical,
   MessagesSquare,
+  History,
+  BookOpen,
+  UsersRound,
+  SlidersHorizontal,
+  Activity,
 ];
-export const pct = (n: number) => (n * 100).toFixed(2) + "%";
-const label = (s: string) =>
-  s
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .replace("DTIRatio", "Debt-to-income ratio");
+const titles = [
+  null,
+  "Loan assessment",
+  "Why did the model predict this risk?",
+  "Fairness & recourse",
+  "Model laboratory",
+  "Assistant",
+  "Assessment history",
+  "Learning Centre",
+  "Try a Demo Applicant",
+  "What changes could reduce the predicted risk?",
+  "Risk assessment",
+];
+const tour = [
+  [
+    0,
+    "Read the dashboard",
+    "Switch models and compare age or income groups. These statistics come from the held-out evaluation.",
+  ],
+  [
+    8,
+    "Try an applicant",
+    "Choose Load and analyze. Applicant B has examples within the financial limits.",
+  ],
+  [
+    10,
+    "Read both estimates",
+    "Each gauge shows the chance of default. The small mark is the model’s cutoff.",
+  ],
+  [
+    2,
+    "Explore the reasons",
+    "Select a factor to see which way it moves the EBM score.",
+  ],
+  [
+    9,
+    "Test a change",
+    "Move a slider or apply a feasible scenario. Your original score stays saved.",
+  ],
+] as const;
+const current = () => Math.max(0, routes.indexOf(location.hash.slice(1)));
 function App() {
-  const [tab, go] = useState(0),
-    [schema, setSchema] = useState<any>(),
-    [history, setHistory] = useState<any[]>([]);
+  const [tab, go] = useState(current),
+    [dark, theme] = useState(localStorage.theme === "dark"),
+    [mini, collapse] = useState(false),
+    [open, drawer] = useState(false),
+    [level, modeTo] = useState(localStorage.level || "Beginner"),
+    [guide, step] = useState(localStorage.toured ? -1 : 0);
+  const [schema, setSchema] = useState<any>(),
+    [history, setHistory] = useState<any[]>([]),
+    [system, sys] = useState<any>();
   const [saved, save] = useState<any>(),
     [trial, simulate] = useState<any>(),
     [form, fill] = useState<any>({});
@@ -56,11 +132,35 @@ function App() {
     [mode, status] = useState(""),
     [analysis, show] = useState<any>({});
   const result = trial || saved;
-  function navigate(i: number) {
+  function nav(i: number) {
+    location.hash = routes[i];
     go(i);
+    drawer(false);
     fail("");
     window.scrollTo(0, 0);
   }
+  useEffect(() => {
+    function sync() {
+      go(current());
+      window.scrollTo(0, 0);
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") drawer(false);
+    }
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("keydown", escape);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("keydown", escape);
+    };
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    localStorage.theme = dark ? "dark" : "light";
+  }, [dark]);
+  useEffect(() => {
+    document.title = names[tab] + " · FairLend";
+  }, [tab]);
   async function run(fn: () => Promise<void>) {
     wait(true);
     fail("");
@@ -68,35 +168,43 @@ function App() {
       await fn();
     } catch (e) {
       fail(String(e));
+      window.scrollTo(0, 0);
     } finally {
       wait(false);
     }
   }
-  const refresh = async () =>
+  async function refresh() {
     setHistory((await api("predictions")).predictions);
-  useEffect(() => {
+  }
+  function init() {
     void run(async () => {
-      setSchema((await api("schema")).features);
+      const [s, d] = await Promise.all([
+        api("schema"),
+        api("status"),
+        refresh(),
+      ]);
+      sys(d);
+      setSchema(s.features);
       status(
-        (await api("assistant/status")).gemini_configured
+        d.assistant.gemini_configured
           ? "Gemini configured"
           : "Local report · Gemini credentials missing",
       );
-      await refresh();
     });
-  }, []);
+  }
+  useEffect(init, []);
   async function activate(r: any, persist: boolean) {
     if (persist) {
-      save(r);
+      save({ ...r, schema });
       simulate(null);
       talk([]);
       fill(r.applicant);
-      await refresh();
-    } else simulate(r);
+    } else simulate({ ...r, schema });
     show({});
+    nav(10);
     const applicant = r.applicant;
     await Promise.all(
-      ["local", "xgboost", "ebm"].map(async (id) => {
+      ["local", ...models].map(async (id) => {
         if (id !== "local" && !r.models[id].predicted_class) return;
         let data;
         try {
@@ -110,10 +218,32 @@ function App() {
         show((old: any) => ({ ...old, [id]: data }));
       }),
     );
+    if (persist) await refresh();
+  }
+  function score(applicant: any, persist: boolean) {
+    void run(async () =>
+      activate(
+        await api(persist ? "predict" : "what-if", { applicant }),
+        persist,
+      ),
+    );
+  }
+  function reset() {
+    fill({});
+    save(null);
+    simulate(null);
+    talk([]);
+    show({});
+  }
+  function load(p: any, analyze: boolean) {
+    reset();
+    fill(p.applicant);
+    if (analyze) score(p.applicant, true);
+    else nav(1);
   }
   function send(message: string) {
     if (!message.trim()) return;
-    navigate(5);
+    nav(5);
     ask("");
     void run(async () => {
       const next = [...chat, { role: "user", content: message }];
@@ -127,366 +257,387 @@ function App() {
       talk([...next, { role: "assistant", content: d.reply }]);
     });
   }
+  const empty = (
+    <section>
+      <h2>Start with an applicant</h2>
+      <p>
+        Score a new case or reopen a saved assessment to see individual results.
+      </p>
+      <div className="actions">
+        <button onClick={() => nav(8)}>Try a demo</button>
+        <button onClick={() => nav(6)}>History</button>
+      </div>
+    </section>
+  );
+  function finish() {
+    localStorage.toured = "yes";
+    step(-1);
+  }
   return (
-    <>
+    <div className={(mini ? "mini " : "") + (open ? "opened " : "") + level}>
+      <a
+        href="#content"
+        className="skip"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("content")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
+      {open && (
+        <button
+          aria-label="Close navigation"
+          className="shade"
+          onClick={() => drawer(false)}
+        />
+      )}
       <aside>
-        <strong>
-          <BrandMark /> FairLend <small>V2</small>
-        </strong>
+        <div className="logo">
+          <BrandMark size={35} />
+          <span>FairLend</span>
+          <small>V2</small>
+          <button
+            className="mobile"
+            aria-label="Close menu"
+            onClick={() => drawer(false)}
+          >
+            <X />
+          </button>
+        </div>
         <nav>
-          {tabs.map((tabName, i) => {
-            const Icon = icons[i];
-            return (
-              <button
-                key={i}
-                aria-current={tab === i ? "page" : undefined}
-                onClick={() => navigate(i)}
-              >
-                <Icon size={18} />
-                {tabName}
-              </button>
-            );
-          })}
+          {[
+            [0, 1, 8, 6],
+            [10, 2, 9, 3, 4],
+            [5, 7],
+          ].map((arr, j) => (
+            <div key={j}>
+              <small>{["Workspace", "Analysis", "Resources"][j]}</small>
+              {arr.map((i) => {
+                const Icon = icons[i];
+                return (
+                  <button
+                    key={i}
+                    title={names[i]}
+                    aria-label={names[i]}
+                    aria-current={tab === i ? "page" : undefined}
+                    onClick={() => nav(i)}
+                  >
+                    <Icon />
+                    <span>{names[i]}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </nav>
         <footer>
-          <ShieldCheck size={20} /> Research use only
-          <br />
-          Automatic promotion blocked
+          <ShieldCheck />
+          <span>
+            Research workspace
+            <br />
+            <small>Manual review only</small>
+          </span>
         </footer>
       </aside>
-      <main>
+      <main inert={open}>
         <header>
-          <div>
-            <small>CREDIT RISK &nbsp; / &nbsp; WORKSPACE</small>
-            <h1>{tabs[tab]}</h1>
+          <div className="line">
+            <button
+              className="desktop"
+              aria-label="Collapse sidebar"
+              onClick={() => collapse(!mini)}
+            >
+              <PanelLeft />
+            </button>
+            <button
+              className="mobile"
+              aria-label="Open menu"
+              onClick={() => drawer(true)}
+            >
+              <Menu />
+            </button>
+            <span className="crumb">
+              Workspace <ChevronRight />
+            </span>
+            <b>{names[tab]}</b>
           </div>
-          <span className="badge">Manual review only</span>
+          <div className="line">
+            <span className="online">{system ? "● Online" : "Connecting"}</span>
+            <Seg
+              items={["Beginner", "Advanced"]}
+              value={level}
+              change={(s) => {
+                localStorage.level = s;
+                modeTo(s);
+              }}
+            />
+            <button aria-label="Switch theme" onClick={() => theme(!dark)}>
+              {dark ? <Sun /> : <Moon />}
+            </button>
+          </div>
         </header>
-        {error && <p role="alert">{error}</p>}
-        {busy && <p role="status">Processing request…</p>}
-        <div key={tab} className="enter">
-          {tab === 0 && (
-            <>
-              {result && (
-                <>
-                  <div className="actions">
-                    <h2>{trial ? "What-if simulation" : "Saved assessment"}</h2>
-                    {trial ? (
-                      <Button
-                        variant="secondary"
-                        disabled={busy}
-                        onClick={() => run(() => activate(saved, true))}
-                      >
-                        Restore original
-                      </Button>
-                    ) : (
-                      <Button
-                        disabled={busy}
-                        onClick={() => send("Explain This Prediction")}
-                      >
-                        Explain This Prediction
-                      </Button>
-                    )}
-                  </div>
-                  <div className="pair">
-                    {Object.entries(result.models).map(
-                      ([id, m]: [string, any]) => (
-                        <section key={id}>
-                          <small>
-                            {id === "ebm"
-                              ? "EBM · CHALLENGER"
-                              : "XGBOOST · BASELINE"}
-                          </small>
-                          <h2 className="big">{pct(m.default_probability)}</h2>
-                          <b
-                            style={{
-                              color: m.predicted_class ? "#ae3050" : "#04775e",
-                            }}
-                          >
-                            {titleCase(m.risk_category)} risk
-                          </b>{" "}
-                          · Default probability
-                          <div className="track">
-                            <div
-                              style={{
-                                background: modelColor(id),
-                                width: pct(m.default_probability),
-                              }}
-                            />
-                            <i style={{ left: pct(m.decision_threshold) }} />
-                          </div>
-                          Threshold {pct(m.decision_threshold)}{" "}
-                          {trial && (
-                            <p>
-                              Original{" "}
-                              {pct(saved.models[id].default_probability)} ·{" "}
-                              {formatSigned(
-                                100 *
-                                  (m.default_probability -
-                                    saved.models[id].default_probability),
-                                2,
-                              )}{" "}
-                              pp
-                            </p>
-                          )}
-                        </section>
-                      ),
-                    )}
-                  </div>
-                </>
-              )}
-              <section>
-                <h2>
-                  {saved ? "Adjust applicant details" : "Applicant details"}
-                </h2>
-                <p>
-                  {saved
-                    ? "Run a what-if comparison against the saved assessment, or save a new score."
-                    : "Enter the 16 model inputs to compare XGBoost and EBM. Use de-identified values."}
-                </p>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const persist =
-                      (e.nativeEvent as SubmitEvent).submitter?.getAttribute(
-                        "value",
-                      ) !== "trial";
-                    void run(async () => {
-                      const r = await api(persist ? "predict" : "what-if", {
-                        applicant: form,
-                      });
-                      window.scrollTo(0, 0);
-                      await activate(r, persist);
-                    });
+        <div id="content" tabIndex={-1}>
+          {guide >= 0 && (
+            <div className="tour">
+              <div>
+                <small>Quick tour · {guide + 1} / 5</small>
+                <h3>{tour[guide][1]}</h3>
+                <p>{tour[guide][2]}</p>
+              </div>
+              <div className="actions">
+                <button onClick={finish}>Skip</button>
+                <button
+                  className="primary"
+                  disabled={busy || (guide === 1 && tab === 8 && !saved)}
+                  onClick={() => {
+                    if (guide === 4) return finish();
+                    if (guide === 1 && !saved) {
+                      nav(8);
+                      return;
+                    }
+                    step(guide + 1);
+                    nav(tour[guide + 1][0]);
                   }}
                 >
-                  <fieldset disabled={busy}>
-                    <div className="fields">
-                      {Object.entries(schema || {}).map(
-                        ([k, f]: [string, any]) => {
-                          const props = {
-                            name: k,
-                            required: true,
-                            value: form[k] ?? "",
-                            onChange: (e: any) =>
-                              fill({ ...form, [k]: e.target.value }),
-                          };
-                          return (
-                            <label key={k}>
-                              {label(k)}
-                              {k === "InterestRate"
-                                ? " (%)"
-                                : k === "LoanTerm"
-                                  ? " (months)"
-                                  : ""}
-                              {f.type === "numeric" ? (
-                                <input
-                                  {...props}
-                                  type="number"
-                                  min={f.training_min}
-                                  max={f.training_max}
-                                  step={
-                                    [
-                                      "Income",
-                                      "LoanAmount",
-                                      "InterestRate",
-                                      "DTIRatio",
-                                    ].includes(k)
-                                      ? "any"
-                                      : 1
-                                  }
-                                  placeholder={
-                                    f.training_min + " – " + f.training_max
-                                  }
-                                />
-                              ) : (
-                                <select {...props}>
-                                  <option value="">Select</option>
-                                  {f.training_categories.map((v: string) => (
-                                    <option key={v}>{v}</option>
-                                  ))}
-                                </select>
-                              )}
-                            </label>
-                          );
-                        },
-                      )}
-                    </div>
-                    <div className="actions">
-                      <Button disabled={!schema} icon={ArrowRight}>
-                        Score & save
-                      </Button>
-                      {saved && (
-                        <Button variant="secondary" value="trial">
-                          Run what-if
-                        </Button>
-                      )}
-                      <Button
-                        variant="ghost"
-                        type="button"
-                        onClick={() => {
-                          fill({});
-                          save(null);
-                          simulate(null);
-                          talk([]);
-                        }}
-                      >
-                        Clear
-                      </Button>
-                    </div>
-                  </fieldset>
-                </form>
-              </section>
-              {result && (
-                <>
-                  <section>
-                    <h2>Local EBM explanation</h2>
-                    <p>
-                      Contributions to the uncalibrated logit · coral raises
-                      risk, teal lowers it
-                    </p>
-                    {analysis.local?.terms ? (
-                      <Bars
-                        rows={analysis.local.terms.map((t: any) => [
-                          t.term,
-                          t.contribution_logit,
-                        ])}
-                      />
-                    ) : (
-                      analysis.local?.error
-                    )}
-                  </section>
-                  <section>
-                    <h2>DiCE scenarios</h2>
-                    <p>
-                      Hypothetical changes for the displayed scores. No outcome
-                      is guaranteed.
-                    </p>
-                    {Object.entries(result.models).map(
-                      ([id, m]: [string, any]) => (
-                        <article key={id}>
-                          <h3>{id.toUpperCase()}</h3>
-                          {!m.predicted_class
-                            ? "Already below threshold."
-                            : analysis[id]?.error ||
-                              analysis[id]?.message ||
-                              analysis[id]?.scenarios?.map((s: any) => (
-                                <div className="scenario" key={s.rank}>
-                                  <b>
-                                    {pct(m.default_probability)} →{" "}
-                                    {pct(s.revised_probability)} · reduction{" "}
-                                    {(
-                                      (m.default_probability -
-                                        s.revised_probability) *
-                                      100
-                                    ).toFixed(2)}{" "}
-                                    pp
-                                  </b>
-                                  {s.changed_features.map((k: string) => (
-                                    <p key={k}>
-                                      {label(k)} · {result.applicant[k]} →{" "}
-                                      {s.modified_attributes[k]}
-                                    </p>
-                                  ))}
-                                </div>
-                              ))}
-                        </article>
-                      ),
-                    )}
-                  </section>
-                </>
-              )}
-            </>
-          )}
-          {tab === 1 && (
-            <section>
-              <h2>Saved in this browser’s workspace</h2>
-              <p>Latest 50 assessments · simulations excluded</p>
-              {!history.length && "No assessments saved yet."}
-              {history.map((h) => (
-                <button
-                  className="record"
-                  key={h.prediction_id}
-                  disabled={busy}
-                  onClick={() =>
-                    run(async () => {
-                      const r = await api("predictions/" + h.prediction_id);
-                      navigate(0);
-                      await activate(r, true);
-                    })
-                  }
-                >
-                  {new Date(h.timestamp).toLocaleString()}{" "}
-                  <b>
-                    XGBoost {pct(h.models.xgboost)} · EBM {pct(h.models.ebm)}
-                  </b>
-                  <ArrowRight size={16} />
+                  {guide === 4
+                    ? "Finish"
+                    : guide === 1 && !saved
+                      ? "Select a profile below"
+                      : "Next"}
                 </button>
-              ))}
-            </section>
-          )}
-          {tab >= 2 && tab <= 4 && (
-            <Suspense fallback={<p>Loading reports…</p>}>
-              <Reports tab={tab} />
-            </Suspense>
-          )}
-          {tab === 5 && (
-            <section>
-              <h2>FairLend assistant</h2>
-              <p>
-                {mode} ·{" "}
-                {saved
-                  ? "Using saved assessment " + saved.prediction_id.slice(-6)
-                  : "Report questions only"}
-                {trial ? " · Simulation excluded" : ""}
-              </p>
-              <div className="actions">
-                {[
-                  "Compare models",
-                  "Explain DiCE",
-                  "Age fairness",
-                  "EBM effects",
-                  "Mitigation",
-                ].map((q) => (
-                  <Button
-                    key={q}
-                    disabled={busy}
-                    variant="secondary"
-                    onClick={() => send(q)}
-                  >
-                    {q}
-                  </Button>
-                ))}
               </div>
-              {chat.map((m, i) => (
-                <article className={m.role} key={i}>
-                  {m.content}
-                </article>
-              ))}
-              <form
-                className="actions"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  send(question);
-                }}
-              >
-                <input
-                  aria-label="Question"
-                  placeholder="Ask a follow-up"
-                  maxLength={4000}
-                  value={question}
-                  onChange={(e) => ask(e.target.value)}
-                />
-                <Button icon={Send} disabled={busy || !question.trim()}>
-                  Send
-                </Button>
-              </form>
-            </section>
+            </div>
           )}
+          {error && (
+            <p role="alert">
+              {error} <button onClick={init}>Retry connection</button>
+            </p>
+          )}
+          {busy && (
+            <div role="status" className="progress">
+              Processing…
+            </div>
+          )}
+          {!schema ? (
+            !error && <Loading />
+          ) : (
+            <div className="enter" key={tab + "-" + level}>
+              {tab !== 0 && <h1>{titles[tab]}</h1>}
+              {tab === 0 && <Home {...{ nav, history, system }} />}
+              {tab === 8 && <Demo {...{ load, busy, run }} />}
+              {tab === 1 && (
+                <Form
+                  {...{ form, fill, score, reset, nav, busy, schema, saved }}
+                />
+              )}
+              {tab === 10 &&
+                (result ? (
+                  <>
+                    <p>
+                      {trial
+                        ? "Unsaved what-if comparison"
+                        : "Saved assessment · " +
+                          saved.prediction_id.slice(-6)}{" "}
+                      · Default means failing to repay as agreed.
+                    </p>
+                    <Gauges result={result} base={trial ? saved : null} />
+                    <section>
+                      <h2>Compare models</h2>
+                      <p>
+                        At or above the cutoff mark, a model labels the estimate
+                        higher risk. The two estimates differ by{" "}
+                        {(
+                          100 *
+                          Math.abs(
+                            result.models.ebm.default_probability -
+                              result.models.xgboost.default_probability,
+                          )
+                        ).toFixed(2)}{" "}
+                        percentage points. Neither model decides eligibility.
+                      </p>
+                      <div className="actions">
+                        <button className="primary" onClick={() => nav(2)}>
+                          Why did I receive this prediction?
+                        </button>
+                        <button onClick={() => nav(9)}>
+                          How could the predicted risk change?
+                        </button>
+                        <button onClick={() => nav(4)}>Compare Models</button>
+                        <button onClick={() => nav(9)}>
+                          Explore Alternative Scenarios
+                        </button>
+                      </div>
+                      <div className="actions">
+                        <button disabled={busy} onClick={() => nav(1)}>
+                          Edit inputs
+                        </button>
+                        {trial ? (
+                          <button
+                            disabled={busy}
+                            onClick={() => run(() => activate(saved, true))}
+                          >
+                            Restore original
+                          </button>
+                        ) : (
+                          <button
+                            disabled={busy}
+                            onClick={() => send("Explain This Prediction")}
+                          >
+                            Explain This Prediction
+                          </button>
+                        )}
+                        <button
+                          disabled={busy}
+                          onClick={() => {
+                            reset();
+                            nav(1);
+                          }}
+                        >
+                          Reset
+                        </button>
+                      </div>
+                      <details>
+                        <summary>View all inputs</summary>
+                        {Object.entries(result.applicant).map(([k, v]) => (
+                          <div key={k} className="row">
+                            {nice(k)}
+                            <b>{String(v)}</b>
+                          </div>
+                        ))}
+                      </details>
+                    </section>
+                  </>
+                ) : (
+                  empty
+                ))}
+              {tab === 2 && (result ? <Local data={analysis.local} /> : empty)}
+              {tab >= 2 && tab <= 4 && (
+                <Suspense fallback={<Loading />}>
+                  <Reports tab={tab} />
+                </Suspense>
+              )}
+              {tab === 9 &&
+                (saved ? (
+                  <>
+                    {trial && (
+                      <p>
+                        These scenarios use your unsaved what-if inputs. Restore
+                        the saved assessment on Results.
+                      </p>
+                    )}
+                    <Scenarios saved={result} analysis={analysis} />
+                    {trial && <button onClick={() => nav(10)}>Results</button>}
+                  </>
+                ) : (
+                  empty
+                ))}
+              {tab === 6 && (
+                <section>
+                  <h2>Saved in this browser</h2>
+                  <p>
+                    Latest 50 saved assessments. Select a row to reopen it.
+                    Simulations are excluded.
+                  </p>
+                  {!history.length && (
+                    <button onClick={() => nav(8)}>Try a demo</button>
+                  )}
+                  {history.map((h) => (
+                    <button
+                      className="record"
+                      key={h.prediction_id}
+                      disabled={busy}
+                      onClick={() =>
+                        run(async () =>
+                          activate(
+                            await api("predictions/" + h.prediction_id),
+                            true,
+                          ),
+                        )
+                      }
+                    >
+                      {new Date(h.timestamp).toLocaleString()} ·{" "}
+                      {h.prediction_id.slice(-6)}
+                      <b>
+                        XGBoost {pct(h.models.xgboost)} · EBM{" "}
+                        {pct(h.models.ebm)}
+                      </b>
+                      <ArrowRight />
+                    </button>
+                  ))}
+                </section>
+              )}
+              {tab === 7 && (
+                <Learning
+                  restart={() => {
+                    step(0);
+                    nav(0);
+                  }}
+                  nav={nav}
+                />
+              )}
+              {tab === 5 && (
+                <section>
+                  <h2>FairLend assistant</h2>
+                  <p>
+                    {mode} ·{" "}
+                    {saved
+                      ? "Using saved assessment " +
+                        saved.prediction_id.slice(-6)
+                      : "Report questions only"}
+                    {trial ? " · Simulation excluded" : ""}
+                  </p>
+                  <div className="actions">
+                    {[
+                      "Compare models",
+                      "Explain DiCE",
+                      "Age fairness",
+                      "EBM effects",
+                      "Mitigation",
+                    ].map((q) => (
+                      <Button
+                        key={q}
+                        disabled={busy}
+                        variant="secondary"
+                        onClick={() => send(q)}
+                      >
+                        {q}
+                      </Button>
+                    ))}
+                  </div>
+                  {chat.map((m, i) => (
+                    <article className={m.role} key={i}>
+                      {m.content}
+                    </article>
+                  ))}
+                  <form
+                    className="actions"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      send(question);
+                    }}
+                  >
+                    <input
+                      aria-label="Question"
+                      placeholder="Ask a follow-up"
+                      maxLength={4000}
+                      value={question}
+                      onChange={(e) => ask(e.target.value)}
+                    />
+                    <Button icon={Send} disabled={busy || !question.trim()}>
+                      Send
+                    </Button>
+                  </form>
+                </section>
+              )}
+            </div>
+          )}
+          <p className="fine">
+            Academic evaluation · No model has production approval.
+          </p>
         </div>
-        <p>Academic evaluation only · No model has production approval.</p>
       </main>
-    </>
+    </div>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);

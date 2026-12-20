@@ -1,0 +1,134 @@
+﻿[
+  {
+    "name": "Established Salaried Professional",
+    "description": "Steady earnings and a long employment history.",
+    "applicant": {
+      "Age": 42,
+      "Income": 96000,
+      "LoanAmount": 28000,
+      "CreditScore": 780,
+      "MonthsEmployed": 108,
+      "NumCreditLines": 3,
+      "InterestRate": 6.5,
+      "LoanTerm": 48,
+      "DTIRatio": 0.21,
+      "Education": "Master's",
+      "EmploymentType": "Full-time",
+      "MaritalStatus": "Married",
+      "HasMortgage": "Yes",
+      "HasDependents": "Yes",
+      "LoanPurpose": "Auto",
+      "HasCoSigner": "No"
+    }
+  },
+  {
+    "name": "Young Working Professional",
+    "description": "Early career with a sizable education loan.",
+    "applicant": {
+      "Age": 26,
+      "Income": 42000,
+      "LoanAmount": 54000,
+      "CreditScore": 640,
+      "MonthsEmployed": 20,
+      "NumCreditLines": 2,
+      "InterestRate": 13,
+      "LoanTerm": 48,
+      "DTIRatio": 0.39,
+      "Education": "Bachelor's",
+      "EmploymentType": "Full-time",
+      "MaritalStatus": "Single",
+      "HasMortgage": "No",
+      "HasDependents": "No",
+      "LoanPurpose": "Education",
+      "HasCoSigner": "No"
+    }
+  },
+  {
+    "name": "High Debt Applicant",
+    "description": "Multiple credit lines and substantial monthly repayments.",
+    "applicant": {
+      "Age": 32,
+      "Income": 45000,
+      "LoanAmount": 99000,
+      "CreditScore": 560,
+      "MonthsEmployed": 30,
+      "NumCreditLines": 4,
+      "InterestRate": 18,
+      "LoanTerm": 60,
+      "DTIRatio": 0.74,
+      "Education": "High School",
+      "EmploymentType": "Full-time",
+      "MaritalStatus": "Single",
+      "HasMortgage": "No",
+      "HasDependents": "Yes",
+      "LoanPurpose": "Other",
+      "HasCoSigner": "No"
+    }
+  },
+  {
+    "name": "Self-Employed Entrepreneur",
+    "description": "An established business owner financing equipment.",
+    "applicant": {
+      "Age": 38,
+      "Income": 74000,
+      "LoanAmount": 88000,
+      "CreditScore": 685,
+      "MonthsEmployed": 55,
+      "NumCreditLines": 3,
+      "InterestRate": 14,
+      "LoanTerm": 48,
+      "DTIRatio": 0.42,
+      "Education": "Bachelor's",
+      "EmploymentType": "Self-employed",
+      "MaritalStatus": "Married",
+      "HasMortgage": "Yes",
+      "HasDependents": "Yes",
+      "LoanPurpose": "Business",
+      "HasCoSigner": "No"
+    }
+  },
+  {
+    "name": "First-Time Borrower",
+    "description": "A first instalment loan with limited credit history.",
+    "applicant": {
+      "Age": 23,
+      "Income": 35000,
+      "LoanAmount": 19500,
+      "CreditScore": 615,
+      "MonthsEmployed": 12,
+      "NumCreditLines": 1,
+      "InterestRate": 14.5,
+      "LoanTerm": 36,
+      "DTIRatio": 0.25,
+      "Education": "High School",
+      "EmploymentType": "Part-time",
+      "MaritalStatus": "Single",
+      "HasMortgage": "No",
+      "HasDependents": "No",
+      "LoanPurpose": "Auto",
+      "HasCoSigner": "No"
+    }
+  },
+  {
+    "name": "High-Income Large Loan Applicant",
+    "description": "Higher income paired with a large housing request.",
+    "applicant": {
+      "Age": 49,
+      "Income": 144000,
+      "LoanAmount": 231000,
+      "CreditScore": 725,
+      "MonthsEmployed": 96,
+      "NumCreditLines": 4,
+      "InterestRate": 9.75,
+      "LoanTerm": 60,
+      "DTIRatio": 0.4,
+      "Education": "Master's",
+      "EmploymentType": "Full-time",
+      "MaritalStatus": "Married",
+      "HasMortgage": "No",
+      "HasDependents": "Yes",
+      "LoanPurpose": "Home",
+      "HasCoSigner": "Yes"
+    }
+  }
+]

@@ -39,4 +39,6 @@ async def scope_history(request: Request, call_next):
 app.add_middleware(CORSMiddleware, allow_origins=os.getenv("FRONTEND_ORIGINS", "http://127.0.0.1:5173,http://localhost:5173").split(","),
                    allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-Workspace"])
 app.include_router(router)
-app.mount("/", StaticFiles(directory=service.ROOT / "frontend/dist", html=True, check_dir=False))
+dist = service.ROOT / "frontend/dist"
+if dist.is_dir():
+    app.mount("/", StaticFiles(directory=dist, html=True))
