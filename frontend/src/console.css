@@ -913,3 +913,32 @@ tr:hover {
     min-height: 30px;
   }
 }
+.markdown {
+  overflow-x: auto;
+}
+.markdown strong {
+  display: inline;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+.markdown p {
+  color: inherit;
+}
+.markdown ul,
+.markdown ol {
+  padding-left: 1.4em;
+  list-style: revert;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  font-size: 17px;
+  margin: 16px 0 6px;
+}
+.markdown table {
+  white-space: normal;
+  min-width: 400px;
+}
+.markdown pre {
+  white-space: pre-wrap;
+}

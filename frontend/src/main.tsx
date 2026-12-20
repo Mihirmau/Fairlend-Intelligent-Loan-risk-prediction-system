@@ -31,6 +31,7 @@ import { Loading, pct, Seg, models, nice } from "./shared";
 import { Learning } from "./Learning";
 import "./index.css";
 import "./console.css";
+const Answer = lazy(() => import("./Answer"));
 const Reports = lazy(() => import("./Reports"));
 const names = [
   "Overview",
@@ -198,6 +199,7 @@ function App() {
       save({ ...r, schema });
       simulate(null);
       talk([]);
+      ask("");
       fill(r.applicant);
     } else simulate({ ...r, schema });
     show({});
@@ -251,10 +253,22 @@ function App() {
       const d = await api("assistant/chat", {
         message,
         prediction_id: saved?.prediction_id,
-        history: chat.slice(-10),
+        level,
+        history: chat
+          .slice(-12)
+          .map(({ role, content }) => ({ role, content })),
       });
-      status(d.mode);
-      talk([...next, { role: "assistant", content: d.reply }]);
+
+      talk([
+        ...next,
+        {
+          role: "assistant",
+          content: d.reply,
+          mode: d.mode,
+          model: d.model,
+          live: d.live,
+        },
+      ]);
     });
   }
   const empty = (
@@ -578,7 +592,29 @@ function App() {
               )}
               {tab === 5 && (
                 <section>
-                  <h2>FairLend assistant</h2>
+                  <div className="row">
+                    <h2>FairLend assistant</h2>
+                    <button
+                      disabled={busy || !chat.length}
+                      onClick={() => {
+                        talk([]);
+                        ask("");
+                        status(
+                          system.assistant.gemini_configured
+                            ? "Gemini configured"
+                            : "Local report",
+                        );
+                      }}
+                    >
+                      Clear conversation
+                    </button>
+                  </div>
+                  <p>
+                    Ask about your assessment or the evaluation reports. Keep
+                    names, account numbers and personal details out of chat.
+                    Recent messages and model summaries may be processed by
+                    Google Gemini.
+                  </p>
                   <p>
                     {mode} ·{" "}
                     {saved
@@ -607,7 +643,18 @@ function App() {
                   </div>
                   {chat.map((m, i) => (
                     <article className={m.role} key={i}>
-                      {m.content}
+                      {m.role === "user" ? (
+                        m.content
+                      ) : (
+                        <>
+                          <small className={m.live ? "online" : "warn"}>
+                            {m.mode} {m.model}
+                          </small>
+                          <Suspense fallback={<p>{m.content}</p>}>
+                            <Answer text={m.content} />
+                          </Suspense>
+                        </>
+                      )}
                     </article>
                   ))}
                   <form
@@ -620,6 +667,7 @@ function App() {
                     <input
                       aria-label="Question"
                       placeholder="Ask a follow-up"
+                      autoComplete="off"
                       maxLength={4000}
                       value={question}
                       onChange={(e) => ask(e.target.value)}

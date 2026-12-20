@@ -60,7 +60,7 @@ class V2EbmLocalRequest(BaseModel):
 class V2AssistantMessage(BaseModel):
 
     role: Literal["user", "assistant"]
-    content: str = Field(min_length=1, max_length=6000)
+    content: str = Field(min_length=1, max_length=100000)
 
 
 class V2AssistantRequest(BaseModel):
@@ -68,5 +68,6 @@ class V2AssistantRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     message: str = Field(min_length=1, max_length=4000)
+    level: Literal["Beginner", "Advanced"] = "Beginner"
     prediction_id: str | None = Field(default=None, max_length=64)
     history: list[V2AssistantMessage] = Field(default_factory=list, max_length=12)

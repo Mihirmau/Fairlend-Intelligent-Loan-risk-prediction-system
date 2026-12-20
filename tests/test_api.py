@@ -1,4 +1,4 @@
-﻿"""Integration checks against the shipped artifacts and a temporary history DB."""
+"""Integration checks against the shipped artifacts and a temporary history DB."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -34,16 +34,16 @@ class WorkspaceTest(unittest.TestCase):
             blocked = dict(body, model_id="ebm_reweight_joint")
             self.assertEqual(client.post("/v2/predict", json=blocked).status_code, 503)
             pid = result["prediction_id"]
-            question = {"message": "Compare models private-string", "prediction_id": pid}
+            question = {"message": "Compare models", "prediction_id": pid}
             with patch.dict("os.environ", GEMINI_API_KEY="test", GEMINI_MODEL="test"), patch(
-                "fairlend_assistant_demo.generate_text", side_effect=TimeoutError
+                "app.services.gemini.generate", side_effect=TimeoutError
             ) as provider:
                 answer = client.post("/v2/assistant/chat", json=question).json()
                 self.assertIn("Local report", answer["mode"])
                 self.assertIn("EBM", answer["reply"])
                 prompt = provider.call_args.args[0]
                 self.assertNotIn(pid, prompt)
-                self.assertNotIn("private-string", prompt)
+                self.assertNotIn("feature_values", prompt)
                 self.assertNotIn(str(applicant["Income"]), prompt)
             client.headers["X-Workspace"] = "b" * 36
             self.assertEqual(client.get("/v2/predictions").json()["predictions"], [])

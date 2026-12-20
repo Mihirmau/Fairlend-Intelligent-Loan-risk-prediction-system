@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from contextvars import ContextVar
-import re
 import hashlib
 import json
 import os
@@ -25,6 +24,7 @@ if str(ROOT / "src") not in sys.path:
 
 import dice_engine as dice_engine  # noqa: E402
 from ebm_model import build_local_explanation  # noqa: E402
+from app.services import gemini
 from app.services.storage_service import connection  # noqa: E402
 
 V2_MODELS = ROOT / "models"
@@ -620,52 +620,54 @@ def _local_grounded_reply(message: str, context: dict) -> str:
 
 
 def assistant_chat(request):
-    from fairlend_assistant_demo import generate_text
     prediction = None
     explanation = None
     if request.prediction_id:
         prediction = get_v2_prediction(request.prediction_id)
         if not prediction:
             raise V2NotFound("Prediction unavailable")
-        explanation = local_ebm_explanation(prediction["applicant"])
-    message = request.message.lower()
-    if request.history and re.search(r"^(why|how so|and |what about|how about|tell me more|what does that|explain that|which one)", message.strip()):
-        previous = next((m.content for m in reversed(request.history) if m.role == "user"), "")
-        message += " " + previous.lower()
-    if prediction and any(k in message for k in ("dice", "counterfactual", "explain this prediction")):
-        primary = prediction["primary_model"]
-        if prediction["selected"]["predicted_class"]:
-            try:
-                explanation["scenarios"] = counterfactuals(prediction["applicant"], primary, 3)["scenarios"]
-            except (V2Error, dice_engine.CounterfactualError):
-                explanation["scenarios"] = []
-    context = assistant_context(prediction, explanation)
-    reply = _local_grounded_reply(message, context)
-    if any(word in message for word in ("approve", "reject", "deny", "eligible", "lend to")):
-        reply = "I cannot make lending decisions. This workspace requires human review."
-    if "dice" in message or "counterfactual" in message:
-        reply += " DiCE searches permitted feature changes for a score below the model threshold. Scenarios are hypothetical."
-    if "ebm" in message:
-        reply += " EBM adds feature effects and interactions to a base logit before probability calibration."
-    if not assistant_status()["gemini_configured"]:
-        return {"reply": reply, "mode": "Local report - Gemini credentials missing"}
+    if not gemini.clean_message(request.message):
+        return {"mode": "Local report - privacy check", "live": False,
+                "reply": "Please remove names, contact details, identifiers and financial amounts. I can explain a saved assessment without them."}
 
-    # The model can select and organize verified sentences. Neither personal
-    # inputs, user text, nor numerical results are sent to the provider.
-    sentences = reply.split(". ")
-    topics = [t for t in ("compare", "risk", "fairness", "age", "income", "ebm", "dice", "mitigation", "recourse") if t in message]
-    outlines = [re.sub(r"[+-]?\d+(?:\.\d+)?%?", "[value]", sentence) for sentence in sentences]
-    try:
-        selection = generate_text(
-            "Build a concise response for the requested topics by choosing relevant sentence indices in logical order. "
-            "Return only a JSON array of unique zero-based indices. Include both models when comparing. "
-            + json.dumps({"topics": topics, "sentences": outlines})
-        )
-        order = json.loads(selection.strip().removeprefix("```json").removesuffix("```"))
-        if (isinstance(order, list) and order and len(set(order)) == len(order)
-                and all(type(i) is int and 0 <= i < len(sentences) for i in order)):
-            answer = ". ".join(sentences[i].rstrip(".") for i in order) + "."
-            return {"reply": answer, "mode": "Gemini - verified facts"}
-    except Exception:
-        pass
-    return {"reply": reply, "mode": "Local report - Gemini unavailable"}
+    topics = " ".join([m.content for m in request.history if m.role == "user"] + [request.message]).lower()
+    if prediction:
+        from recourse_fairness import feasible_change_summary
+        applicant = prediction["applicant"]
+        explanation = local_ebm_explanation(applicant)
+        explanation["search"] = {}
+        if any(word in topics for word in ("dice", "counterfactual", "scenario", "recourse",
+                                           "alternative", "reduce", "change", "explain this prediction")):
+            policy = report_recourse()["policy"]
+            for name, score in prediction["models"].items():
+                if not score["predicted_class"]:
+                    explanation["search"][name] = "already below cutoff"
+                    continue
+                try:
+                    rows = counterfactuals(applicant, name, 3)["scenarios"]
+                    if name == prediction["primary_model"]:
+                        explanation["scenarios"] = rows
+                    explanation["search"][name] = [
+                        {"features": row["changed_features"],
+                         "revised_probability": row["revised_probability"],
+                         "within_limits": feasible_change_summary(
+                             applicant, row["modified_attributes"], policy
+                         )[0]}
+                        for row in rows
+                    ] or "no option found"
+                except (V2Error, dice_engine.CounterfactualError):
+                    explanation["search"][name] = "search unavailable"
+
+    context = assistant_context(prediction, explanation)
+    reason = "Gemini credentials missing"
+    if assistant_status()["gemini_configured"]:
+        try:
+            reply = gemini.answer(request, context, topics)
+            return {"reply": reply, "mode": "Live Gemini", "live": True,
+                    "model": os.environ["GEMINI_MODEL"]}
+        except Exception as exc:
+            reason = gemini.failure(exc)
+    reply = _local_grounded_reply(topics, context)
+    if any(word in request.message.lower() for word in ("approve", "reject", "deny", "eligible", "lend to")):
+        reply = "I cannot make lending decisions. This workspace requires human review."
+    return {"reply": reply, "mode": "Local report - " + reason, "live": False}
