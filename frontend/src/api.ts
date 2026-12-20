@@ -1,7 +1,7 @@
 const key = (localStorage.fairlendKey ||= crypto.randomUUID());
 export async function api(path: string, body?: unknown) {
   const r = await fetch(
-    (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "") +
+    (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/$/, "") +
       "/v2/" +
       path,
     {
@@ -10,6 +10,9 @@ export async function api(path: string, body?: unknown) {
       body: JSON.stringify(body),
     },
   );
+  if (!r.headers.get("content-type")?.includes("application/json")) {
+    throw Error("The API is unavailable. Check the backend origin and retry.")
+  }
   const data = await r.json();
   if (!r.ok)
     throw Error(

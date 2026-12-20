@@ -1,6 +1,14 @@
--r requirements-xai.txt
-fastapi>=0.115
-uvicorn>=0.34
+# Inference only. Training, experiment tracking and notebooks use their own files.
+fastapi==0.165.0
+uvicorn==0.55.0
 httpx>=0.27
 google-genai==3.12.0
 python-dotenv>=1.2
+numpy==2.5.5
+pandas==3.0.5
+scikit-learn==1.9.0
+joblib==1.6.0
+xgboost==3.4.1
+interpret-core==0.7.8
+dice-ml==0.12
+fairlearn==0.15.0
