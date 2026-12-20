@@ -1,0 +1,106 @@
+{
+  "policy_version": "2.0",
+  "description": "FairLend V2 EBM training policy. Matches the 16 predictive features and target of the V2 XGBoost pipeline.",
+  "model_name": "FairLend V2 EBM",
+  "target": "Default",
+  "identifier": "LoanID",
+  "train_data_path": "data/processed/train.csv",
+  "test_data_path": "data/processed/test.csv",
+  "xgboost_model_path": "models/fairlend_xgboost.joblib",
+  "xgboost_metadata_path": "models/model_metadata.json",
+  "model_path": "models/ebm_v2.joblib",
+  "metadata_path": "models/ebm_v2_metadata.json",
+  "report_dir": "reports/ebm_v2",
+  "feature_config": {
+    "raw_input_features": [
+      "Age",
+      "Income",
+      "LoanAmount",
+      "CreditScore",
+      "MonthsEmployed",
+      "NumCreditLines",
+      "InterestRate",
+      "LoanTerm",
+      "DTIRatio",
+      "Education",
+      "EmploymentType",
+      "MaritalStatus",
+      "HasMortgage",
+      "HasDependents",
+      "LoanPurpose",
+      "HasCoSigner"
+    ],
+    "engineering": "none",
+    "drop_features": [],
+    "numeric_features": [
+      "Age",
+      "Income",
+      "LoanAmount",
+      "CreditScore",
+      "MonthsEmployed",
+      "NumCreditLines",
+      "InterestRate",
+      "LoanTerm",
+      "DTIRatio"
+    ],
+    "categorical_features": [
+      "Education",
+      "EmploymentType",
+      "MaritalStatus",
+      "HasMortgage",
+      "HasDependents",
+      "LoanPurpose",
+      "HasCoSigner"
+    ]
+  },
+  "sensitive_attributes": ["Age", "MaritalStatus"],
+  "sensitive_attributes_note": "Age and MaritalStatus are audited as sensitive attributes and are immutable in counterfactuals. They stay in the V2 EBM inputs so the EBM compares with the V2 XGBoost model on the same 16 features.",
+  "split": {
+    "development_fraction": 0.30,
+    "calibration_fraction_of_development": 0.5,
+    "random_state": 42
+  },
+  "imbalance": {
+    "strategies": ["unweighted", "weighted"],
+    "weight_mode": "positive_weight_equals_negative_positive_ratio"
+  },
+  "hpo": {
+    "n_trials_per_strategy": 4,
+    "cv_folds": 3,
+    "random_state": 42,
+    "objective": "roc_auc",
+    "storage_file": "optuna_ebm_v2.db",
+    "study_prefix": "fairlend_v2_ebm",
+    "fixed_params": {
+      "outer_bags": 1,
+      "inner_bags": 0,
+      "max_interaction_bins": 32,
+      "validation_size": 0.15,
+      "early_stopping_rounds": 50,
+      "max_leaves": 2,
+      "n_jobs": 4
+    },
+    "search_space": {
+      "learning_rate_min": 0.04,
+      "learning_rate_max": 0.14,
+      "max_rounds_min": 400,
+      "max_rounds_max": 1000,
+      "max_rounds_step": 100,
+      "max_bins": [64, 128, 256],
+      "interactions": [2, 4],
+      "min_samples_leaf_min": 5,
+      "min_samples_leaf_max": 40,
+      "reg_lambda_min": 0.0001,
+      "reg_lambda_max": 10.0
+    }
+  },
+  "calibration": {
+    "method": "isotonic"
+  },
+  "threshold": {
+    "metric": "f1"
+  },
+  "explanation": {
+    "curve_missing_values_note": "EBM keeps a separate score for missing values; the missing bin score is reported separately from the displayed curve."
+  }
+}

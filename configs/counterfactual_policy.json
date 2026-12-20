@@ -1,0 +1,137 @@
+{
+  "policy_version": "2.0",
+  "dataset": "FairLend V2 Loan Default",
+  "description": "DiCE counterfactual feature mapping and feasibility policy for the FairLend V2 schema. Update this file when the V2 schema changes.",
+  "outcome_name": "Default",
+  "label_schema_path": "docs/input_schema.json",
+  "training_data_path": "data/processed/train.csv",
+  "dice": {
+    "method": "random",
+    "seed": 42,
+    "total_candidates": 5,
+    "random": {
+      "sample_size": 1000,
+      "random_seed": 42
+    },
+    "genetic": {
+      "initialization": "random",
+      "maxiterations": 20,
+      "proximity_weight": 0.5,
+      "sparsity_weight": 0.5,
+      "diversity_weight": 5.0,
+      "categorical_penalty": 0.1
+    }
+  },
+  "feature_types": {
+    "Age": {"type": "numeric", "dtype": "int", "precision": 0, "min": 18, "max": 69},
+    "Income": {"type": "numeric", "dtype": "int", "precision": 0},
+    "LoanAmount": {"type": "numeric", "dtype": "int", "precision": 0},
+    "CreditScore": {"type": "numeric", "dtype": "int", "precision": 0},
+    "MonthsEmployed": {"type": "numeric", "dtype": "int", "precision": 0},
+    "NumCreditLines": {"type": "numeric", "dtype": "int", "precision": 0, "min": 1, "max": 4},
+    "InterestRate": {"type": "numeric", "dtype": "float", "precision": 2, "min": 2.0, "max": 25.0},
+    "LoanTerm": {"type": "numeric", "dtype": "int", "precision": 0},
+    "DTIRatio": {"type": "numeric", "dtype": "float", "precision": 2},
+    "Education": {"type": "categorical", "categories": ["Bachelor's", "High School", "Master's", "PhD"]},
+    "EmploymentType": {"type": "categorical", "categories": ["Full-time", "Part-time", "Self-employed", "Unemployed"]},
+    "MaritalStatus": {"type": "categorical", "categories": ["Divorced", "Married", "Single"]},
+    "HasMortgage": {"type": "categorical", "categories": ["No", "Yes"]},
+    "HasDependents": {"type": "categorical", "categories": ["No", "Yes"]},
+    "LoanPurpose": {"type": "categorical", "categories": ["Auto", "Business", "Education", "Home", "Other"]},
+    "HasCoSigner": {"type": "categorical", "categories": ["No", "Yes"]}
+  },
+  "actionable_features": {
+    "Income": {
+      "direction": "increase",
+      "min": 15000,
+      "max": 149999,
+      "cost_weight": 0.30
+    },
+    "LoanAmount": {
+      "direction": "decrease",
+      "min": 5000,
+      "max": 249999,
+      "cost_weight": 0.25
+    },
+    "CreditScore": {
+      "direction": "increase",
+      "min": 300,
+      "max": 849,
+      "cost_weight": 0.20
+    },
+    "MonthsEmployed": {
+      "direction": "increase",
+      "min": 0,
+      "max": 119,
+      "cost_weight": 0.12
+    },
+    "DTIRatio": {
+      "direction": "decrease",
+      "min": 0.1,
+      "max": 0.9,
+      "cost_weight": 0.08
+    },
+    "LoanTerm": {
+      "direction": "decrease",
+      "min": 12,
+      "max": 60,
+      "cost_weight": 0.05
+    }
+  },
+  "restricted_features": {
+    "Age": {
+      "category": "sensitive",
+      "reason": "Protected demographic attribute; must not change in counterfactuals."
+    },
+    "MaritalStatus": {
+      "category": "sensitive",
+      "reason": "Protected personal attribute; must not change in counterfactuals."
+    },
+    "Education": {
+      "category": "immutable",
+      "reason": "Recorded borrower qualification is fixed for the current application."
+    },
+    "EmploymentType": {
+      "category": "immutable",
+      "reason": "Recorded employment classification is fixed for the current application."
+    },
+    "NumCreditLines": {
+      "category": "historical",
+      "reason": "Existing credit history cannot be changed at application time."
+    },
+    "InterestRate": {
+      "category": "immutable",
+      "reason": "Interest rate is set by the lender, not by the applicant."
+    },
+    "HasMortgage": {
+      "category": "immutable",
+      "reason": "Existing mortgage status is an application fact."
+    },
+    "HasDependents": {
+      "category": "immutable",
+      "reason": "Dependent status is an application fact."
+    },
+    "LoanPurpose": {
+      "category": "immutable",
+      "reason": "Declared loan purpose is fixed for the current application."
+    },
+    "HasCoSigner": {
+      "category": "immutable",
+      "reason": "Co-signer status is fixed for the current application."
+    }
+  },
+  "sensitive_attributes": ["Age", "MaritalStatus"],
+  "ranking_weights": {
+    "risk_reduction": 0.5,
+    "feasibility": 0.2,
+    "cost": 0.3
+  },
+  "mad": {
+    "Income": 5000,
+    "LoanAmount": 25000,
+    "CreditScore": 50,
+    "MonthsEmployed": 24,
+    "DTIRatio": 0.1,
+    "LoanTerm": 12
+  }
+}

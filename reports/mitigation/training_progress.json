@@ -1,0 +1,92 @@
+{
+  "completed": [
+    {
+      "candidate_id": "xgboost_reweight_age",
+      "skipped": true
+    },
+    {
+      "candidate_id": "xgboost_reweight_income",
+      "skipped": true
+    },
+    {
+      "candidate_id": "xgboost_reweight_joint",
+      "skipped": true
+    },
+    {
+      "calibration_method": "isotonic",
+      "candidate_id": "xgboost_equalized_odds_age",
+      "seconds": 51.97,
+      "threshold": 0.1795219989136339,
+      "validation_f1": 0.34602448540293285,
+      "validation_roc_auc": 0.7060796795642893
+    },
+    {
+      "calibration_method": "isotonic",
+      "candidate_id": "xgboost_equalized_odds_income",
+      "seconds": 57.922,
+      "threshold": 0.24679703304113285,
+      "validation_f1": 0.3459405776711082,
+      "validation_roc_auc": 0.7058090994985342
+    },
+    {
+      "calibration_method": "isotonic",
+      "candidate_id": "xgboost_equalized_odds_joint",
+      "seconds": 59.766,
+      "threshold": 0.17170698924731181,
+      "validation_f1": 0.3319817852909987,
+      "validation_roc_auc": 0.6837832530122627
+    },
+    {
+      "candidate_id": "xgboost_constrained_hpo_joint",
+      "skipped": true
+    },
+    {
+      "candidate_id": "ebm_reweight_age",
+      "skipped": true
+    },
+    {
+      "candidate_id": "ebm_reweight_income",
+      "skipped": true
+    },
+    {
+      "candidate_id": "ebm_reweight_joint",
+      "skipped": true
+    },
+    {
+      "calibration_method": "isotonic",
+      "candidate_id": "ebm_equalized_odds_age",
+      "seconds": 87.331,
+      "threshold": 0.16821932392866648,
+      "validation_f1": 0.34574951330305,
+      "validation_roc_auc": 0.7000914490938971
+    },
+    {
+      "calibration_method": "isotonic",
+      "candidate_id": "ebm_equalized_odds_income",
+      "seconds": 78.707,
+      "threshold": 0.16317991631799164,
+      "validation_f1": 0.3623941779296005,
+      "validation_roc_auc": 0.6937762120243989
+    },
+    {
+      "calibration_method": "isotonic",
+      "candidate_id": "ebm_equalized_odds_joint",
+      "seconds": 132.668,
+      "threshold": 0.1910048391688016,
+      "validation_f1": 0.32503843744661465,
+      "validation_roc_auc": 0.674618734256882
+    },
+    {
+      "candidate_id": "ebm_constrained_hpo_joint",
+      "skipped": true
+    }
+  ],
+  "finished_at": "2026-12-19T06:20:53.118665+00:00",
+  "split_rows": {
+    "calibration": 30641,
+    "fit": 132780,
+    "threshold": 40856
+  },
+  "started_at": "2026-12-19T06:13:03.592421+00:00",
+  "updated_at": "2026-12-19T06:20:53.115323+00:00"
+}

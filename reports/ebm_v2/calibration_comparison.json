@@ -1,0 +1,7 @@
+{
+  "method": "isotonic",
+  "data": "calibration split inside V2 train.csv",
+  "samples": 30642,
+  "brier_before": 0.09064021129011147,
+  "brier_after": 0.09074186327278438
+}

@@ -1,0 +1,16 @@
+{
+  "learning_rate": 0.06394922730941083,
+  "max_rounds": 1000,
+  "max_bins": 64,
+  "interactions": 2,
+  "min_samples_leaf": 30,
+  "reg_lambda": 0.10129197956845731,
+  "max_interaction_bins": 32,
+  "outer_bags": 1,
+  "inner_bags": 0,
+  "validation_size": 0.15,
+  "early_stopping_rounds": 50,
+  "max_leaves": 2,
+  "random_state": 42,
+  "n_jobs": 4
+}

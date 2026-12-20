@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FairLend V2 XAI Outputs",
+  "type": "object",
+  "$defs": {
+    "risk": {
+      "type": "object",
+      "required": ["default_probability", "predicted_class", "risk_category", "decision_threshold"],
+      "properties": {
+        "default_probability": {"type": "number", "minimum": 0, "maximum": 1},
+        "predicted_class": {"type": "integer", "enum": [0, 1]},
+        "risk_category": {"type": "string", "enum": ["low", "medium", "high"]},
+        "decision_threshold": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": ["feature", "from", "to"],
+      "properties": {
+        "feature": {"type": "string"},
+        "from": {},
+        "to": {},
+        "change": {"type": ["number", "null"]},
+        "percent_change": {"type": ["number", "null"]}
+      }
+    },
+    "counterfactual_scenario": {
+      "type": "object",
+      "required": [
+        "rank",
+        "modified_attributes",
+        "changed_features",
+        "changes",
+        "revised_probability",
+        "revised_risk",
+        "risk_reduction",
+        "feasibility",
+        "cost",
+        "rank_score"
+      ],
+      "properties": {
+        "rank": {"type": ["integer", "null"]},
+        "modified_attributes": {"type": "object"},
+        "changed_features": {"type": "array", "items": {"type": "string"}},
+        "changes": {"type": "array", "items": {"$ref": "#/$defs/change"}},
+        "revised_probability": {"type": "number", "minimum": 0, "maximum": 1},
+        "revised_risk": {"$ref": "#/$defs/risk"},
+        "risk_reduction": {"type": "number"},
+        "risk_reduction_percentage_points": {"type": "number"},
+        "risk_reduction_score": {"type": "number"},
+        "feasibility": {
+          "type": "object",
+          "required": ["valid", "feasibility_score", "checks"],
+          "properties": {
+            "valid": {"type": "boolean"},
+            "feasibility_score": {"type": "number"},
+            "checks": {"type": "object", "additionalProperties": {"type": "boolean"}}
+          }
+        },
+        "cost": {
+          "type": "object",
+          "required": ["normalized_cost", "cost_score", "changed_feature_count", "changed_features"],
+          "properties": {
+            "normalized_cost": {"type": "number"},
+            "cost_score": {"type": "number"},
+            "changed_feature_count": {"type": "integer"},
+            "changed_features": {"type": "array", "items": {"type": "string"}},
+            "details": {"type": "array", "items": {"type": "object"}}
+          }
+        },
+        "rank_score": {"type": "number"}
+      }
+    },
+    "counterfactual_response": {
+      "type": "object",
+      "required": [
+        "status",
+        "model_name",
+        "decision_threshold",
+        "original_risk",
+        "scenario_count",
+        "requested_scenarios",
+        "scenarios",
+        "candidate_validation"
+      ],
+      "properties": {
+        "status": {"type": "string", "enum": ["counterfactuals_generated", "no_feasible_counterfactual"]},
+        "model_name": {"type": "string"},
+        "model_version": {"type": "string"},
+        "model_sha256": {"type": ["string", "null"]},
+        "decision_threshold": {"type": "number"},
+        "original_risk": {"$ref": "#/$defs/risk"},
+        "scenario_count": {"type": "integer"},
+        "requested_scenarios": {"type": "integer"},
+        "scenarios": {"type": "array", "items": {"$ref": "#/$defs/counterfactual_scenario"}},
+        "method": {"type": "string"},
+        "dice_version": {"type": "string"},
+        "policy_version": {"type": ["string", "number", "null"]},
+        "candidate_validation": {
+          "type": "object",
+          "required": ["generated_by_dice", "valid_scenarios", "returned_scenarios", "rejected_scenarios"],
+          "properties": {
+            "generated_by_dice": {"type": "integer"},
+            "valid_scenarios": {"type": "integer"},
+            "returned_scenarios": {"type": "integer"},
+            "rejected_scenarios": {"type": "integer"}
+          }
+        },
+        "counterfactual_disclaimer": {"type": "string"}
+      }
+    },
+    "ebm_local_explanation": {
+      "type": "object",
+      "required": [
+        "base_logit",
+        "decision_logit",
+        "default_probability",
+        "decision_threshold",
+        "logit_additivity_error",
+        "terms",
+        "explanation_method"
+      ],
+      "properties": {
+        "base_logit": {"type": "number"},
+        "decision_logit": {"type": "number"},
+        "raw_default_probability": {"type": "number"},
+        "default_probability": {"type": "number"},
+        "decision_threshold": {"type": "number"},
+        "logit_additivity_error": {"type": "number"},
+        "term_count": {"type": "integer"},
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["term", "features", "contribution_logit", "direction"],
+            "properties": {
+              "term": {"type": "string"},
+              "features": {"type": "array", "items": {"type": "string"}},
+              "feature_values": {"type": "array"},
+              "contribution_logit": {"type": "number"},
+              "direction": {"type": "string", "enum": ["increases_risk", "decreases_risk", "neutral"]},
+              "term_type": {"type": "string"}
+            }
+          }
+        },
+        "explanation_method": {"type": "string"}
+      }
+    },
+    "ebm_explanation_bundle": {
+      "type": "object",
+      "required": ["global", "curves", "interactions", "local_example"],
+      "properties": {
+        "global": {
+          "type": "object",
+          "required": ["term_importance", "feature_importance"],
+          "properties": {
+            "term_importance": {"type": "array", "items": {"type": "object"}},
+            "feature_importance": {"type": "array", "items": {"type": "object"}}
+          }
+        },
+        "curves": {"type": "object"},
+        "interactions": {"type": "object"},
+        "local_example": {"$ref": "#/$defs/ebm_local_explanation"}
+      }
+    }
+  },
+  "properties": {
+    "counterfactual_response": {"$ref": "#/$defs/counterfactual_response"},
+    "ebm_explanation_bundle": {"$ref": "#/$defs/ebm_explanation_bundle"}
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "automatic_promotion": false,
+  "calibration": {
+    "brier_by_method_on_threshold_split": {
+      "isotonic": 0.09425759876331426,
+      "none": 0.09413780812055328,
+      "platt": 0.09477634839893004
+    },
+    "calibration_samples": 30641,
+    "method": "none",
+    "selection": "lowest Brier score on the threshold-validation split, calibrator fit on the calibration split only"
+  },
+  "calibration_rows": 30641,
+  "candidate_id": "xgboost_reweight_age",
+  "categorical_features": [
+    "Education",
+    "EmploymentType",
+    "MaritalStatus",
+    "HasMortgage",
+    "HasDependents",
+    "LoanPurpose",
+    "HasCoSigner"
+  ],
+  "category": "reweight",
+  "data_used": "data/processed/train.csv only",
+  "display_name": "XGBOOST reweight Age",
+  "experimental": true,
+  "features": [
+    "Age",
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "NumCreditLines",
+    "InterestRate",
+    "LoanTerm",
+    "DTIRatio",
+    "Education",
+    "EmploymentType",
+    "MaritalStatus",
+    "HasMortgage",
+    "HasDependents",
+    "LoanPurpose",
+    "HasCoSigner"
+  ],
+  "fit_rows": 132780,
+  "hpo": null,
+  "hyperparameters": {
+    "colsample_bytree": 0.8131752993762865,
+    "learning_rate": 0.04246329243932717,
+    "max_depth": 3,
+    "min_child_weight": 2,
+    "n_estimators": 387,
+    "reg_lambda": 1.534715032999194,
+    "subsample": 0.7652278648029363
+  },
+  "model_kind": "xgboost",
+  "model_name": "FairLend V2 XGBoost reweight Age",
+  "numeric_features": [
+    "Age",
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "NumCreditLines",
+    "InterestRate",
+    "LoanTerm",
+    "DTIRatio"
+  ],
+  "original_model_modified": false,
+  "project": "FairLend V2",
+  "strategy_attribute": "Age",
+  "strategy_type": "reweight",
+  "target": "Default",
+  "threshold": 0.16400855779647827,
+  "threshold_best_score": 0.3286968684435465,
+  "threshold_rows": 40856,
+  "threshold_selection": "F1 optimization on threshold-validation split inside V2 train.csv",
+  "threshold_validation_samples": 40856,
+  "train_seconds": 4.6,
+  "training_note": "group-label reweighing on fit split",
+  "training_rows_used": 132780,
+  "validation_metrics": {
+    "accuracy": 0.7885500293714509,
+    "balanced_accuracy": 0.6396643804539095,
+    "brier_score": 0.09413780812055328,
+    "confusion_matrix": {
+      "fn": 2630,
+      "fp": 6009,
+      "tn": 30102,
+      "tp": 2115
+    },
+    "f1": 0.3286968684435465,
+    "log_loss": 0.324043187812937,
+    "pr_auc": 0.2830733370149627,
+    "precision": 0.2603397341211226,
+    "recall": 0.4457323498419389,
+    "roc_auc": 0.722069608637622,
+    "threshold": 0.16400855779647827
+  }
+}

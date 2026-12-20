@@ -1,0 +1,14 @@
+{
+  "source_artifact": "models/fairlend_xgboost.joblib",
+  "source_sha256": "a6be13d0e8e7bb7f6ddb1cc4c8c2b188a9220731f4a40486b829f83b4bf710d1",
+  "original_artifact_modified": false,
+  "compat_artifact": "models/compat/fairlend_xgboost_sklearn190.joblib",
+  "compat_sha256": "ca3ea3aa569de4cd4c4daa7cfd34f4f3007a2edccceb19c7b0da437a956cefe2",
+  "saved_with_sklearn_version": "1.9.0",
+  "original_pickle_sklearn_version": "1.7.2",
+  "warnings_before": 5,
+  "warnings_after": 0,
+  "test_rows_checked": 51070,
+  "max_abs_probability_difference": 0.0,
+  "predictions_identical_within_1e-9": true
+}

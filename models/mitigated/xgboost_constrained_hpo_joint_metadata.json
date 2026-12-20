@@ -1,0 +1,192 @@
+{
+  "automatic_promotion": false,
+  "calibration": {
+    "brier_by_method_on_threshold_split": {
+      "isotonic": 0.09645849058466821,
+      "none": 0.09668629195623721,
+      "platt": 0.0965776682124939
+    },
+    "calibration_samples": 30641,
+    "method": "isotonic",
+    "selection": "lowest Brier score on the threshold-validation split, calibrator fit on the calibration split only"
+  },
+  "calibration_rows": 30641,
+  "candidate_id": "xgboost_constrained_hpo_joint",
+  "categorical_features": [
+    "Education",
+    "EmploymentType",
+    "MaritalStatus",
+    "HasMortgage",
+    "HasDependents",
+    "LoanPurpose",
+    "HasCoSigner"
+  ],
+  "category": "constrained_hpo",
+  "data_used": "data/processed/train.csv only",
+  "display_name": "XGBOOST constrained HPO + joint reweigh",
+  "experimental": true,
+  "features": [
+    "Age",
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "NumCreditLines",
+    "InterestRate",
+    "LoanTerm",
+    "DTIRatio",
+    "Education",
+    "EmploymentType",
+    "MaritalStatus",
+    "HasMortgage",
+    "HasDependents",
+    "LoanPurpose",
+    "HasCoSigner"
+  ],
+  "fit_rows": 132780,
+  "hpo": {
+    "best_trial_user_attrs": {
+      "mean_demographic_parity_difference": 0.0038620799490364788,
+      "mean_equalized_odds_difference": 0.01483466907276687,
+      "mean_roc_auc": 0.6930218899412761
+    },
+    "best_trial_value": 0.6930218899412761,
+    "constraint_attribute": "joint",
+    "cv_folds": 2,
+    "data": "fit split inside V2 train.csv only",
+    "method": "Optuna TPE constrained objective",
+    "objective": "roc_auc - 1.5*max(0, equalized_odds_difference - 0.1) - 0.5*max(0, demographic_parity_difference - 0.1)",
+    "subsample_rows": 50000,
+    "trials": [
+      {
+        "number": 0,
+        "params": {
+          "colsample_bytree": 0.7467983561008608,
+          "learning_rate": 0.11207488496994687,
+          "max_depth": 4,
+          "min_child_weight": 3,
+          "n_estimators": 200,
+          "reg_lambda": 0.5715491938156609,
+          "subsample": 0.7468055921327309
+        },
+        "state": "TrialState.COMPLETE",
+        "user_attrs": {
+          "mean_demographic_parity_difference": 0.02479535770352098,
+          "mean_equalized_odds_difference": 0.06876070816676183,
+          "mean_roc_auc": 0.6883932165122147
+        },
+        "value": 0.6883932165122147
+      },
+      {
+        "number": 1,
+        "params": {
+          "colsample_bytree": 0.9497327922401265,
+          "learning_rate": 0.06902851863975029,
+          "max_depth": 4,
+          "min_child_weight": 1,
+          "n_estimators": 350,
+          "reg_lambda": 0.8152843673110735,
+          "subsample": 0.9909729556485982
+        },
+        "state": "TrialState.COMPLETE",
+        "user_attrs": {
+          "mean_demographic_parity_difference": 0.02664705044262028,
+          "mean_equalized_odds_difference": 0.06824671616219302,
+          "mean_roc_auc": 0.6909154234646162
+        },
+        "value": 0.6909154234646162
+      },
+      {
+        "number": 2,
+        "params": {
+          "colsample_bytree": 0.7873687420594125,
+          "learning_rate": 0.038684926168761874,
+          "max_depth": 2,
+          "min_child_weight": 3,
+          "n_estimators": 150,
+          "reg_lambda": 2.045610287221892,
+          "subsample": 0.8295835055926347
+        },
+        "state": "TrialState.COMPLETE",
+        "user_attrs": {
+          "mean_demographic_parity_difference": 0.000430292598967319,
+          "mean_equalized_odds_difference": 0.00047892720306513814,
+          "mean_roc_auc": 0.68599779140576
+        },
+        "value": 0.68599779140576
+      },
+      {
+        "number": 3,
+        "params": {
+          "colsample_bytree": 0.7599021346475079,
+          "learning_rate": 0.04497900658389178,
+          "max_depth": 3,
+          "min_child_weight": 3,
+          "n_estimators": 150,
+          "reg_lambda": 1.6338208828908807,
+          "subsample": 0.935552788417904
+        },
+        "state": "TrialState.COMPLETE",
+        "user_attrs": {
+          "mean_demographic_parity_difference": 0.0038620799490364788,
+          "mean_equalized_odds_difference": 0.01483466907276687,
+          "mean_roc_auc": 0.6930218899412761
+        },
+        "value": 0.6930218899412761
+      }
+    ]
+  },
+  "hyperparameters": {
+    "colsample_bytree": 0.7599021346475079,
+    "learning_rate": 0.04497900658389178,
+    "max_depth": 3,
+    "min_child_weight": 3,
+    "n_estimators": 150,
+    "reg_lambda": 1.6338208828908807,
+    "subsample": 0.935552788417904
+  },
+  "model_kind": "xgboost",
+  "model_name": "FairLend V2 XGBoost constrained_hpo joint",
+  "numeric_features": [
+    "Age",
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "NumCreditLines",
+    "InterestRate",
+    "LoanTerm",
+    "DTIRatio"
+  ],
+  "original_model_modified": false,
+  "project": "FairLend V2",
+  "strategy_attribute": "joint",
+  "strategy_type": "constrained_hpo",
+  "target": "Default",
+  "threshold": 0.17424242424242425,
+  "threshold_best_score": 0.3038702543309989,
+  "threshold_rows": 40856,
+  "threshold_selection": "F1 optimization on threshold-validation split inside V2 train.csv",
+  "threshold_validation_samples": 40856,
+  "train_seconds": 23.796,
+  "training_note": "fairness-constrained HPO with joint reweighing on fit split; CV on a stratified training subsample",
+  "training_rows_used": 132780,
+  "validation_metrics": {
+    "accuracy": 0.7688711572351674,
+    "balanced_accuracy": 0.623589532905785,
+    "brier_score": 0.09645849058466821,
+    "confusion_matrix": {
+      "fn": 2684,
+      "fp": 6759,
+      "tn": 29352,
+      "tp": 2061
+    },
+    "f1": 0.3038702543309989,
+    "log_loss": 0.3338269784506729,
+    "pr_auc": 0.2396267124855857,
+    "precision": 0.2336734693877551,
+    "recall": 0.4343519494204426,
+    "roc_auc": 0.6970862291799677,
+    "threshold": 0.17424242424242425
+  }
+}

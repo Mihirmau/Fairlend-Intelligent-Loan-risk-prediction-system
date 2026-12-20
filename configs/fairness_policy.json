@@ -1,0 +1,154 @@
+{
+  "policy_version": "2.0",
+  "description": "FairLend V2 Responsible AI and fairness policy. Thresholds are project governance limits; do not relax them to hide disparities.",
+  "favourable_outcome": "non_default",
+  "favourable_outcome_note": "The favourable lending outcome is predicted non-default (model predicted class 0, true class 0).",
+  "sensitive_attributes": {
+    "Age": {
+      "source": "Age",
+      "groups": [
+        {
+          "label": "18-25",
+          "min": 18,
+          "max": 25
+        },
+        {
+          "label": "26-35",
+          "min": 26,
+          "max": 35
+        },
+        {
+          "label": "36-45",
+          "min": 36,
+          "max": 45
+        },
+        {
+          "label": "46-55",
+          "min": 46,
+          "max": 55
+        },
+        {
+          "label": "56-69",
+          "min": 56,
+          "max": 69
+        }
+      ]
+    },
+    "Income": {
+      "source": "Income",
+      "groups": [
+        {
+          "label": "under_40k",
+          "min": 0,
+          "max": 39999
+        },
+        {
+          "label": "40k_to_79k",
+          "min": 40000,
+          "max": 79999
+        },
+        {
+          "label": "80k_to_119k",
+          "min": 80000,
+          "max": 119999
+        },
+        {
+          "label": "120k_and_above",
+          "min": 120000,
+          "max": null
+        }
+      ]
+    }
+  },
+  "min_group_size": 30,
+  "confidence_level": 0.95,
+  "bootstrap_samples": 300,
+  "random_state": 42,
+  "thresholds": {
+    "demographic_parity_difference_max": 0.1,
+    "disparate_impact_ratio_min": 0.8,
+    "disparate_impact_ratio_max": 1.25,
+    "equal_opportunity_difference_max": 0.1,
+    "equalized_odds_difference_max": 0.1,
+    "calibration_bias_gap_max": 0.05,
+    "max_group_calibration_error_max": 0.05
+  },
+  "recourse": {
+    "stratify_by": "Age",
+    "sample_per_group": 100,
+    "random_state": 42,
+    "num_counterfactuals": 3,
+    "high_risk_definition": "predicted default at the model decision threshold",
+    "max_estimated_months": 24,
+    "constraints": {
+      "Income": {
+        "type": "increase_ratio_cap",
+        "max_increase_ratio": 0.5,
+        "max_increase_abs": 50000,
+        "time_months_at_limit": 12,
+        "cost_weight": 0.25,
+        "description": "Income increase is capped at 50% (and at most 50,000). A 50% gain is estimated to take 12 months."
+      },
+      "MonthsEmployed": {
+        "type": "increase_abs_cap",
+        "max_increase": 24,
+        "time_months_at_limit": 24,
+        "cost_weight": 0.15,
+        "description": "Employment tenure increase is capped at 24 months. These months are also the time cost."
+      },
+      "CreditScore": {
+        "type": "increase_abs_cap",
+        "max_increase": 100,
+        "time_months_at_limit": 24,
+        "cost_weight": 0.25,
+        "description": "Credit score increase is capped at 100 points. A 100-point gain is estimated to take 24 months."
+      },
+      "LoanAmount": {
+        "type": "decrease_ratio_cap",
+        "max_decrease_ratio": 0.4,
+        "time_months_at_limit": 6,
+        "cost_weight": 0.15,
+        "description": "Requested loan decrease is capped at 40% of the original amount. A 40% reduction is estimated to take 6 months."
+      },
+      "DTIRatio": {
+        "type": "decrease_abs_cap",
+        "max_decrease": 0.3,
+        "time_months_at_limit": 12,
+        "cost_weight": 0.1,
+        "description": "Debt-to-income decrease is capped at 0.30. A 0.30 decrease is estimated to take 12 months."
+      },
+      "LoanTerm": {
+        "type": "decrease_abs_cap",
+        "max_decrease": 24,
+        "time_months_at_limit": 0,
+        "cost_weight": 0.1,
+        "description": "Loan term decrease is capped at 24 months. Changing the requested term takes no extra time."
+      }
+    },
+    "time_constraint_months": 24,
+    "time_cost_weight": 0.25,
+    "min_group_sample_size": 3,
+    "robustness": {
+      "changed_feature_relative_step": 0.01,
+      "context_relative_step": 0.02,
+      "context_features": [
+        "InterestRate"
+      ],
+      "description": "A scenario is robust if it stays below the decision threshold after small deterministic perturbations of changed numeric features (+/-1%) and contextual non-sensitive numeric features (+/-2%)."
+    },
+    "thresholds": {
+      "availability_gap_max": 0.1,
+      "average_cost_gap_max": 0.1,
+      "robustness_min": 0.8
+    },
+    "search_note": "Recourse assessment samples up to 100 predicted-default applicants per Age group where available. Searches use DiCE plus a deterministic batched local search within the realistic constraints in this policy."
+  },
+  "limitations": [
+    "Fairness metrics are computed from the V2 test split and observed labels. They show disparities, not their cause.",
+    "Age and Income groups are coarse bands and may hide differences inside a band.",
+    "Bootstrap intervals show sampling uncertainty on this test split only.",
+    "Calibration metrics use grouped bins and are approximations.",
+    "Recourse availability depends on the DiCE search budget. A failed search is not proof that no feasible action exists.",
+    "Counterfactual scenarios are hypothetical model changes, not loan approvals or causal effects."
+  ]
+}

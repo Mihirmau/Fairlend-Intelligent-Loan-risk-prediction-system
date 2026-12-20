@@ -1,0 +1,576 @@
+{
+  "after": {
+    "ebm": {
+      "availability_gap": 0.38,
+      "availability_rate": 0.72,
+      "average_cost_gap": 0.217021,
+      "average_recourse_cost": 0.266275,
+      "counterfactual_validity": 1.0,
+      "flags": [
+        {
+          "message": "ebm: recourse availability gap = 0.3800 breaches policy threshold 0.1.",
+          "metric": "availability_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.38
+        },
+        {
+          "message": "ebm: average recourse cost gap = 0.2170 breaches policy threshold 0.1.",
+          "metric": "average_cost_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.217021
+        }
+      ],
+      "groups": {
+        "18-25": {
+          "availability_rate": 0.53,
+          "average_recourse_cost": 0.384164,
+          "mean_robustness": 0.90304,
+          "mean_sparsity_score": 0.613207,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 53,
+            "inconclusive_search": 39,
+            "search_unsuccessful": 8
+          }
+        },
+        "26-35": {
+          "availability_rate": 0.63,
+          "average_recourse_cost": 0.370761,
+          "mean_robustness": 0.918254,
+          "mean_sparsity_score": 0.619048,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 63,
+            "inconclusive_search": 24,
+            "search_unsuccessful": 13
+          }
+        },
+        "36-45": {
+          "availability_rate": 0.64,
+          "average_recourse_cost": 0.263226,
+          "mean_robustness": 0.896094,
+          "mean_sparsity_score": 0.713542,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 64,
+            "inconclusive_search": 22,
+            "search_unsuccessful": 14
+          }
+        },
+        "46-55": {
+          "availability_rate": 0.89,
+          "average_recourse_cost": 0.22566,
+          "mean_robustness": 0.896879,
+          "mean_sparsity_score": 0.7397,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 89,
+            "inconclusive_search": 3,
+            "search_unsuccessful": 8
+          }
+        },
+        "56-69": {
+          "availability_rate": 0.91,
+          "average_recourse_cost": 0.167143,
+          "mean_robustness": 0.936081,
+          "mean_sparsity_score": 0.782051,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 91,
+            "inconclusive_search": 1,
+            "search_unsuccessful": 8
+          }
+        }
+      },
+      "mean_changed_features": 1.7639,
+      "mean_estimated_months": 9.7418,
+      "mean_robustness": 0.911296,
+      "mean_sparsity_score": 0.706018,
+      "sampled_applicants": 500,
+      "selected_source_counts": {
+        "dice": 3,
+        "local_constrained_search": 357
+      },
+      "status_counts": {
+        "available": 360,
+        "inconclusive_search": 89,
+        "search_unsuccessful": 51
+      }
+    },
+    "ebm_constrained_hpo_joint": {
+      "availability_gap": 0.07999999999999996,
+      "availability_rate": 0.676,
+      "average_cost_gap": 0.02985399999999999,
+      "average_recourse_cost": 0.230182,
+      "counterfactual_validity": 1.0,
+      "flags": [],
+      "groups": {
+        "18-25": {
+          "availability_rate": 0.67,
+          "average_recourse_cost": 0.228649,
+          "mean_robustness": 0.875622,
+          "mean_sparsity_score": 0.733831,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 67,
+            "inconclusive_search": 27,
+            "search_unsuccessful": 6
+          }
+        },
+        "26-35": {
+          "availability_rate": 0.71,
+          "average_recourse_cost": 0.222788,
+          "mean_robustness": 0.855164,
+          "mean_sparsity_score": 0.755868,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 71,
+            "inconclusive_search": 16,
+            "search_unsuccessful": 13
+          }
+        },
+        "36-45": {
+          "availability_rate": 0.69,
+          "average_recourse_cost": 0.231834,
+          "mean_robustness": 0.88285,
+          "mean_sparsity_score": 0.734299,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 69,
+            "inconclusive_search": 28,
+            "search_unsuccessful": 3
+          }
+        },
+        "46-55": {
+          "availability_rate": 0.63,
+          "average_recourse_cost": 0.218606,
+          "mean_robustness": 0.887302,
+          "mean_sparsity_score": 0.761905,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 63,
+            "inconclusive_search": 25,
+            "search_unsuccessful": 12
+          }
+        },
+        "56-69": {
+          "availability_rate": 0.68,
+          "average_recourse_cost": 0.24846,
+          "mean_robustness": 0.890033,
+          "mean_sparsity_score": 0.723039,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 68,
+            "inconclusive_search": 23,
+            "search_unsuccessful": 9
+          }
+        }
+      },
+      "mean_changed_features": 1.5503,
+      "mean_estimated_months": 10.8089,
+      "mean_robustness": 0.877876,
+      "mean_sparsity_score": 0.741617,
+      "sampled_applicants": 500,
+      "selected_source_counts": {
+        "dice": 3,
+        "local_constrained_search": 335
+      },
+      "status_counts": {
+        "available": 338,
+        "inconclusive_search": 119,
+        "search_unsuccessful": 43
+      }
+    },
+    "xgboost": {
+      "availability_gap": 0.45,
+      "availability_rate": 0.706,
+      "average_cost_gap": 0.19125,
+      "average_recourse_cost": 0.252007,
+      "counterfactual_validity": 1.0,
+      "flags": [
+        {
+          "message": "xgboost: recourse availability gap = 0.4500 breaches policy threshold 0.1.",
+          "metric": "availability_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.45
+        },
+        {
+          "message": "xgboost: average recourse cost gap = 0.1913 breaches policy threshold 0.1.",
+          "metric": "average_cost_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.19125
+        }
+      ],
+      "groups": {
+        "18-25": {
+          "availability_rate": 0.46,
+          "average_recourse_cost": 0.345383,
+          "mean_robustness": 0.913104,
+          "mean_sparsity_score": 0.641304,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 46,
+            "inconclusive_search": 45,
+            "search_unsuccessful": 9
+          }
+        },
+        "26-35": {
+          "availability_rate": 0.56,
+          "average_recourse_cost": 0.275401,
+          "mean_robustness": 0.934821,
+          "mean_sparsity_score": 0.714286,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 56,
+            "inconclusive_search": 30,
+            "search_unsuccessful": 14
+          }
+        },
+        "36-45": {
+          "availability_rate": 0.72,
+          "average_recourse_cost": 0.274224,
+          "mean_robustness": 0.922685,
+          "mean_sparsity_score": 0.717593,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 72,
+            "inconclusive_search": 10,
+            "search_unsuccessful": 18
+          }
+        },
+        "46-55": {
+          "availability_rate": 0.88,
+          "average_recourse_cost": 0.271343,
+          "mean_robustness": 0.926326,
+          "mean_sparsity_score": 0.704545,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 88,
+            "inconclusive_search": 3,
+            "search_unsuccessful": 9
+          }
+        },
+        "56-69": {
+          "availability_rate": 0.91,
+          "average_recourse_cost": 0.154133,
+          "mean_robustness": 0.908974,
+          "mean_sparsity_score": 0.783883,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 91,
+            "search_unsuccessful": 9
+          }
+        }
+      },
+      "mean_changed_features": 1.6742,
+      "mean_estimated_months": 9.669,
+      "mean_robustness": 0.920735,
+      "mean_sparsity_score": 0.720963,
+      "sampled_applicants": 500,
+      "selected_source_counts": {
+        "dice": 5,
+        "local_constrained_search": 348
+      },
+      "status_counts": {
+        "available": 353,
+        "inconclusive_search": 88,
+        "search_unsuccessful": 59
+      }
+    },
+    "xgboost_reweight_joint": {
+      "availability_gap": 0.15000000000000002,
+      "availability_rate": 0.648,
+      "average_cost_gap": 0.054731,
+      "average_recourse_cost": 0.231703,
+      "counterfactual_validity": 1.0,
+      "flags": [
+        {
+          "message": "xgboost_reweight_joint: recourse availability gap = 0.1500 breaches policy threshold 0.1.",
+          "metric": "availability_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.15000000000000002
+        }
+      ],
+      "groups": {
+        "18-25": {
+          "availability_rate": 0.72,
+          "average_recourse_cost": 0.245738,
+          "mean_robustness": 0.924537,
+          "mean_sparsity_score": 0.724537,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 72,
+            "inconclusive_search": 21,
+            "search_unsuccessful": 7
+          }
+        },
+        "26-35": {
+          "availability_rate": 0.63,
+          "average_recourse_cost": 0.208585,
+          "mean_robustness": 0.889594,
+          "mean_sparsity_score": 0.743386,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 63,
+            "inconclusive_search": 25,
+            "search_unsuccessful": 12
+          }
+        },
+        "36-45": {
+          "availability_rate": 0.66,
+          "average_recourse_cost": 0.260845,
+          "mean_robustness": 0.913131,
+          "mean_sparsity_score": 0.722222,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 66,
+            "inconclusive_search": 27,
+            "search_unsuccessful": 7
+          }
+        },
+        "46-55": {
+          "availability_rate": 0.57,
+          "average_recourse_cost": 0.235412,
+          "mean_robustness": 0.90731,
+          "mean_sparsity_score": 0.730994,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 57,
+            "inconclusive_search": 36,
+            "search_unsuccessful": 7
+          }
+        },
+        "56-69": {
+          "availability_rate": 0.66,
+          "average_recourse_cost": 0.206114,
+          "mean_robustness": 0.90303,
+          "mean_sparsity_score": 0.760101,
+          "sample_size": 100,
+          "status_counts": {
+            "available": 66,
+            "inconclusive_search": 27,
+            "search_unsuccessful": 7
+          }
+        }
+      },
+      "mean_changed_features": 1.5833,
+      "mean_estimated_months": 10.6728,
+      "mean_robustness": 0.908008,
+      "mean_sparsity_score": 0.736111,
+      "sampled_applicants": 500,
+      "selected_source_counts": {
+        "dice": 14,
+        "local_constrained_search": 310
+      },
+      "status_counts": {
+        "available": 324,
+        "inconclusive_search": 136,
+        "search_unsuccessful": 40
+      }
+    }
+  },
+  "before": {
+    "ebm": {
+      "availability_gap": 0.375,
+      "availability_rate": 0.2,
+      "average_cost_gap": 0.15512200000000004,
+      "average_recourse_cost": 0.15741,
+      "counterfactual_validity": 1.0,
+      "flags": [
+        {
+          "message": "ebm: recourse availability gap = 0.3750 breaches policy threshold 0.1.",
+          "metric": "availability_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.375
+        },
+        {
+          "message": "ebm: average recourse cost gap = 0.1551 breaches policy threshold 0.1.",
+          "metric": "average_cost_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.15512200000000004
+        }
+      ],
+      "groups": {
+        "18-25": {
+          "availability_rate": 0.375,
+          "average_recourse_cost": 0.142492,
+          "mean_robustness": 0.888889,
+          "mean_sparsity_score": 0.666667,
+          "sample_size": 8,
+          "status_counts": {
+            "available": 3,
+            "proven_absence_within_policy_bounds": 3,
+            "search_unsuccessful": 2
+          }
+        },
+        "26-35": {
+          "availability_rate": 0.0,
+          "average_recourse_cost": null,
+          "mean_robustness": null,
+          "mean_sparsity_score": null,
+          "sample_size": 8,
+          "status_counts": {
+            "proven_absence_within_policy_bounds": 3,
+            "search_unsuccessful": 5
+          }
+        },
+        "36-45": {
+          "availability_rate": 0.125,
+          "average_recourse_cost": 0.109545,
+          "mean_robustness": 1.0,
+          "mean_sparsity_score": 0.833333,
+          "sample_size": 8,
+          "status_counts": {
+            "available": 1,
+            "search_unsuccessful": 7
+          }
+        },
+        "46-55": {
+          "availability_rate": 0.25,
+          "average_recourse_cost": 0.103004,
+          "mean_robustness": 0.75,
+          "mean_sparsity_score": 0.833333,
+          "sample_size": 8,
+          "status_counts": {
+            "available": 2,
+            "search_unsuccessful": 6
+          }
+        },
+        "56-69": {
+          "availability_rate": 0.25,
+          "average_recourse_cost": 0.258126,
+          "mean_robustness": 1.0,
+          "mean_sparsity_score": 0.666667,
+          "sample_size": 8,
+          "status_counts": {
+            "available": 2,
+            "search_unsuccessful": 6
+          }
+        }
+      },
+      "mean_changed_features": 1.625,
+      "mean_estimated_months": 6.0347,
+      "mean_robustness": 0.895833,
+      "mean_sparsity_score": 0.729167,
+      "sampled_applicants": 40,
+      "selected_source_counts": null,
+      "status_counts": {
+        "available": 8,
+        "proven_absence_within_policy_bounds": 6,
+        "search_unsuccessful": 26
+      }
+    },
+    "xgboost": {
+      "availability_gap": 0.125,
+      "availability_rate": 0.05,
+      "average_cost_gap": 0.021568000000000004,
+      "average_recourse_cost": 0.153216,
+      "counterfactual_validity": 1.0,
+      "flags": [
+        {
+          "message": "xgboost: recourse availability gap = 0.1250 breaches policy threshold 0.1.",
+          "metric": "availability_gap",
+          "severity": "review",
+          "threshold": 0.1,
+          "value": 0.125
+        },
+        {
+          "message": "xgboost: mean counterfactual robustness = 0.7500 is below policy threshold 0.8.",
+          "metric": "mean_robustness",
+          "severity": "review",
+          "threshold": 0.8,
+          "value": 0.75
+        }
+      ],
+      "groups": {
+        "18-25": {
+          "availability_rate": 0.0,
+          "average_recourse_cost": null,
+          "mean_robustness": null,
+          "mean_sparsity_score": null,
+          "sample_size": 8,
+          "status_counts": {
+            "proven_absence_within_policy_bounds": 5,
+            "search_unsuccessful": 3
+          }
+        },
+        "26-35": {
+          "availability_rate": 0.125,
+          "average_recourse_cost": 0.164,
+          "mean_robustness": 0.5,
+          "mean_sparsity_score": 0.833333,
+          "sample_size": 8,
+          "status_counts": {
+            "available": 1,
+            "proven_absence_within_policy_bounds": 2,
+            "search_unsuccessful": 5
+          }
+        },
+        "36-45": {
+          "availability_rate": 0.0,
+          "average_recourse_cost": null,
+          "mean_robustness": null,
+          "mean_sparsity_score": null,
+          "sample_size": 8,
+          "status_counts": {
+            "proven_absence_within_policy_bounds": 1,
+            "search_unsuccessful": 7
+          }
+        },
+        "46-55": {
+          "availability_rate": 0.0,
+          "average_recourse_cost": null,
+          "mean_robustness": null,
+          "mean_sparsity_score": null,
+          "sample_size": 8,
+          "status_counts": {
+            "proven_absence_within_policy_bounds": 1,
+            "search_unsuccessful": 7
+          }
+        },
+        "56-69": {
+          "availability_rate": 0.125,
+          "average_recourse_cost": 0.142432,
+          "mean_robustness": 1.0,
+          "mean_sparsity_score": 0.833333,
+          "sample_size": 8,
+          "status_counts": {
+            "available": 1,
+            "search_unsuccessful": 7
+          }
+        }
+      },
+      "mean_changed_features": 1.0,
+      "mean_estimated_months": 7.4335,
+      "mean_robustness": 0.75,
+      "mean_sparsity_score": 0.833333,
+      "sampled_applicants": 40,
+      "selected_source_counts": null,
+      "status_counts": {
+        "available": 2,
+        "proven_absence_within_policy_bounds": 9,
+        "search_unsuccessful": 29
+      }
+    }
+  },
+  "created_at": "2026-12-19T06:45:45.220677+00:00",
+  "methodology": {
+    "after_sample": "sample_per_group=100 (up to 100 predicted-default applicants per Age group)",
+    "before_sample": "reports/fairness/recourse_fairness.json at sample_per_group=8 (40 applicants per model)",
+    "evaluation_label": "exploratory V2 test split"
+  },
+  "sample_per_group_after": 100,
+  "sample_per_group_before": 8,
+  "search_improvements": [
+    "DiCE search is supplemented by a deterministic batched local constrained search within the realistic financial and time limits.",
+    "Candidate validation and robustness variants use batched model prediction calls.",
+    "Maximum-change probes are no longer labelled proven absence; searches that cannot prove absence are reported as inconclusive_search."
+  ]
+}

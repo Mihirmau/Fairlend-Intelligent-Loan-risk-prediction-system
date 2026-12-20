@@ -1,0 +1,209 @@
+{
+  "branch": "feature/xai",
+  "base_branch": "feature/ml-model-training",
+  "repository": "https://github.com/Mihirmau/Fairlend-Intelligent-Loan-risk-prediction-system",
+  "v2_dataset": {
+    "status": "validated_and_preprocessed",
+    "raw_rows": 255347,
+    "columns": 18,
+    "train_rows": 204277,
+    "test_rows": 51070,
+    "positive_rate": 0.116128,
+    "source": "archive/Loan_default.csv (local, not committed)",
+    "processed_paths": [
+      "data/processed/clean.csv",
+      "data/processed/train.csv",
+      "data/processed/test.csv"
+    ]
+  },
+  "v2_xgboost": {
+    "model_path": "models/fairlend_xgboost.joblib",
+    "metadata_path": "models/model_metadata.json",
+    "threshold": 0.17461,
+    "status": "available_and_integrated",
+    "source": "Existing V2 tracked artifact from feature/ml-model-training",
+    "test_metrics_source": "recomputed on processed test.csv; matches models/model_metadata.json"
+  },
+  "v2_ebm": {
+    "status": "trained_and_evaluated",
+    "model_path": "models/ebm_v2.joblib",
+    "metadata_path": "models/ebm_v2_metadata.json",
+    "report_dir": "reports/ebm_v2",
+    "trained": true,
+    "real_metrics_available": true,
+    "selected_strategy": "unweighted",
+    "weighted_candidate_tested": true,
+    "optuna_trials_per_strategy": 4,
+    "calibration": "isotonic",
+    "threshold": 0.16936671575846837,
+    "model_sha256": "81d7bf02652b7fff2d82b5dafa14b6f96c5a753332d3fb6dc937a7b2c892974f",
+    "test_metrics": {
+      "accuracy": 0.8009203054630899,
+      "balanced_accuracy": 0.6777353916092053,
+      "precision": 0.29579637485537985,
+      "recall": 0.5172820772213792,
+      "f1": 0.37637244678893456,
+      "roc_auc": 0.7603155567252877,
+      "pr_auc": 0.32434795893799667,
+      "brier_score": 0.09048877159181282,
+      "log_loss": 0.3150009211374256
+    }
+  },
+  "dice": {
+    "engine": "src/dice_engine.py",
+    "policy": "configs/counterfactual_policy.json",
+    "xgboost_integration": "implemented_and_tested",
+    "ebm_integration": "implemented_and_tested",
+    "sensitive_attributes": [
+      "Age",
+      "MaritalStatus"
+    ],
+    "samples": {
+      "xgboost": "reports/counterfactual/sample_xgboost_counterfactuals.json",
+      "ebm": "reports/counterfactual/sample_ebm_counterfactuals.json"
+    }
+  },
+  "explanations": {
+    "global": "reports/ebm_v2/global_explanation.json",
+    "feature_effect_curves": "reports/ebm_v2/feature_effect_curves.json",
+    "interactions": "reports/ebm_v2/interactions.json",
+    "local_example": "reports/ebm_v2/sample_local_explanation.json"
+  },
+  "model_comparison": {
+    "json": "reports/ebm_v2/model_comparison.json",
+    "csv": "reports/ebm_v2/model_comparison.csv"
+  },
+  "ebm_training_script": "src/train_ebm.py",
+  "ebm_pipeline": "src/ebm_pipeline.py",
+  "ebm_policy": "configs/ebm_policy.json",
+  "output_schema": "docs/xai_output_schema.json",
+  "documentation": [
+    "docs/XAI_INTEGRATION.md",
+    "docs/FAIRNESS_ASSESSMENT.md"
+  ],
+  "tests": {
+    "command": "python -m unittest discover -s tests -v",
+    "count": 23,
+    "status": "passed",
+    "mitigation_tests": "tests/test_mitigation.py"
+  },
+  "integration_readiness": {
+    "backend": "ready",
+    "frontend": "ready (JSON outputs and schema)",
+    "gemini": "ready (local and global explanation JSON; no Gemini code added)",
+    "fairness": "ready (JSON outputs, schema and charts; recommendations are experiments only)"
+  },
+  "fairness": {
+    "policy": "configs/fairness_policy.json",
+    "engine": "src/fairness_engine.py",
+    "recourse_engine": "src/recourse_fairness.py",
+    "age_sensitivity": "src/age_sensitivity.py",
+    "runner": "src/run_fairness_assessment.py",
+    "assessment": "reports/fairness/fairness_assessment.json",
+    "summary": "reports/fairness/fairness_summary.json",
+    "recourse": "reports/fairness/recourse_fairness.json",
+    "age_sensitivity_report": "reports/fairness/age_sensitivity.json",
+    "charts_dir": "reports/fairness/charts",
+    "documentation": "docs/FAIRNESS_ASSESSMENT.md",
+    "output_schema": "docs/fairness_output_schema.json",
+    "age_excluded_models": {
+      "xgboost": "models/age_excluded_xgboost.joblib",
+      "ebm": "models/age_excluded_ebm.joblib",
+      "experimental": true,
+      "promoted": false
+    },
+    "measured": {
+      "evaluation_dataset": "V2 processed test.csv (51,070 rows)",
+      "xgboost_age": {
+        "dp_diff": 0.4733,
+        "di_ratio": 0.5118,
+        "eo_diff": 0.4182,
+        "eq_odds_diff": 0.5938,
+        "calib_bias_gap": 0.0082,
+        "max_calib_error": 0.0047,
+        "flags": 4
+      },
+      "xgboost_income": {
+        "dp_diff": 0.2912,
+        "di_ratio": 0.6648,
+        "eo_diff": 0.2381,
+        "eq_odds_diff": 0.4181,
+        "calib_bias_gap": 0.0064,
+        "max_calib_error": 0.005,
+        "flags": 4
+      },
+      "ebm_age": {
+        "dp_diff": 0.4602,
+        "di_ratio": 0.5237,
+        "eo_diff": 0.4032,
+        "eq_odds_diff": 0.5828,
+        "calib_bias_gap": 0.0027,
+        "max_calib_error": 0.0029,
+        "flags": 4
+      },
+      "ebm_income": {
+        "dp_diff": 0.2927,
+        "di_ratio": 0.6633,
+        "eo_diff": 0.2374,
+        "eq_odds_diff": 0.4191,
+        "calib_bias_gap": 0.0097,
+        "max_calib_error": 0.0078,
+        "flags": 4
+      },
+      "recourse": {
+        "xgboost": {
+          "availability_rate": 0.05,
+          "availability_gap": 0.125,
+          "cost_gap": 0.0216,
+          "validity": 1.0,
+          "sparsity": 0.8333,
+          "robustness": 0.75,
+          "flags": 2
+        },
+        "ebm": {
+          "availability_rate": 0.2,
+          "availability_gap": 0.375,
+          "cost_gap": 0.1551,
+          "validity": 1.0,
+          "sparsity": 0.7292,
+          "robustness": 0.8958,
+          "flags": 2
+        }
+      },
+      "fairness_flags": 28,
+      "fairness_warnings": 0,
+      "disparity_detected": true,
+      "recommendations": "experiment only, automatic_promotion false"
+    },
+    "status": "evaluated_on_v2_test_split"
+  },
+  "bias_mitigation": {
+    "status": "completed_experimental",
+    "policy_path": "configs/mitigation_policy.json",
+    "engine_path": "src/bias_mitigation.py",
+    "runner_path": "src/run_mitigation_assessment.py",
+    "report_path": "reports/mitigation/mitigation_report.json",
+    "comparison_csv": "reports/mitigation/model_comparison.csv",
+    "pareto_frontier_path": "reports/mitigation/pareto_frontier.json",
+    "recourse_improvement_path": "reports/mitigation/recourse_improvement.json",
+    "charts_dir": "reports/mitigation/charts",
+    "models_dir": "models/mitigated",
+    "candidate_count": 18,
+    "pareto_candidate_count": 8,
+    "policy_satisfying_candidates": [],
+    "thresholds_unchanged": true,
+    "automatic_promotion": false,
+    "experimental_only": true,
+    "evaluation_label": "exploratory",
+    "fresh_independent_data_available": false,
+    "mlflow_logged": true,
+    "sklearn_compatibility": "models/compat/fairlend_xgboost_sklearn190.joblib",
+    "recourse_sample_per_group": 100,
+    "recourse_search_method": "DiCE random search plus batched local constrained search",
+    "proven_absence_from_bounds_probe": false,
+    "inconclusive_search_status": "inconclusive_search",
+    "documentation": [
+      "docs/BIAS_MITIGATION.md"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "policy_version": "1.0",
+  "description": "FairLend V2 bias mitigation and performance optimization policy. Experiments only. Thresholds come from configs/fairness_policy.json and must not be relaxed.",
+  "random_state": 42,
+  "split": {
+    "source": "data/processed/train.csv",
+    "fit_fraction": 0.65,
+    "calibration_fraction": 0.15,
+    "threshold_fraction": 0.2,
+    "stratify_by": "Default"
+  },
+  "evaluation": {
+    "dataset": "data/processed/test.csv",
+    "label": "exploratory",
+    "note": "The existing test split has informed earlier development. No unused independent dataset is available. All test comparisons are exploratory. Model selection and threshold optimization use training data only."
+  },
+  "fairness_metrics_bootstrap_samples": 100,
+  "reweighing": {
+    "strategy": "group_label_reweighing",
+    "formula": "weight(s, y) = P(S=s) * P(Y=y) / P(S=s, Y=y), computed on the fit split only, normalized to mean 1.0",
+    "attributes": [
+      "Age",
+      "Income",
+      "joint"
+    ]
+  },
+  "exponentiated_gradient": {
+    "constraints": "EqualizedOdds",
+    "eps": 0.01,
+    "max_iter": 10,
+    "subsample_rows": 50000,
+    "base_params": {
+      "xgboost": {
+        "n_estimators": 120,
+        "learning_rate": 0.08,
+        "max_depth": 3,
+        "min_child_weight": 2,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "reg_lambda": 1.5
+      },
+      "ebm": {
+        "learning_rate": 0.09,
+        "max_rounds": 250,
+        "max_bins": 64,
+        "interactions": 2,
+        "min_samples_leaf": 20,
+        "reg_lambda": 0.5,
+        "max_interaction_bins": 32,
+        "outer_bags": 1,
+        "inner_bags": 0,
+        "validation_size": 0.15,
+        "early_stopping_rounds": 40,
+        "max_leaves": 2,
+        "n_jobs": 4
+      }
+    },
+    "evaluation_note": "ExponentiatedGradient is a randomized classifier. Fairness and binary metrics use expected rates and the expected confusion matrix of the randomized rule, not a hard cutoff on expected probabilities. Ranking and probability scores use the expected positive probability."
+  },
+  "constrained_hpo": {
+    "trials": {
+      "xgboost": 4,
+      "ebm": 3
+    },
+    "cv_folds": 2,
+    "subsample_rows": 50000,
+    "constraint_attribute": "joint",
+    "primary_metric": "roc_auc",
+    "equalized_odds_weight": 1.5,
+    "demographic_parity_weight": 0.5,
+    "fairness_penalty_starts_at_policy_thresholds": true,
+    "xgboost_space": {
+      "n_estimators_min": 150,
+      "n_estimators_max": 350,
+      "n_estimators_step": 50,
+      "learning_rate_min": 0.03,
+      "learning_rate_max": 0.12,
+      "max_depth_min": 2,
+      "max_depth_max": 4,
+      "min_child_weight_min": 1,
+      "min_child_weight_max": 5,
+      "subsample_min": 0.7,
+      "subsample_max": 1.0,
+      "colsample_bytree_min": 0.7,
+      "colsample_bytree_max": 1.0,
+      "reg_lambda_min": 0.5,
+      "reg_lambda_max": 5.0
+    },
+    "ebm_space": {
+      "learning_rate_min": 0.04,
+      "learning_rate_max": 0.12,
+      "max_rounds_min": 200,
+      "max_rounds_max": 500,
+      "max_rounds_step": 100,
+      "max_bins": [
+        64,
+        128
+      ],
+      "interactions": [
+        2
+      ],
+      "min_samples_leaf_min": 10,
+      "min_samples_leaf_max": 40,
+      "reg_lambda_min": 0.01,
+      "reg_lambda_max": 5.0
+    }
+  },
+  "calibration": {
+    "methods": [
+      "isotonic",
+      "platt",
+      "none"
+    ],
+    "selection": "lowest Brier score on the threshold-validation split, calibrator fit on the calibration split only"
+  },
+  "threshold": {
+    "metric": "f1",
+    "selection": "maximize F1 on the threshold-validation split (training data only)"
+  },
+  "mlflow": {
+    "enabled": true,
+    "experiment_name": "fairlend_v2_bias_mitigation",
+    "tracking_uri": "sqlite",
+    "tracking_db": "reports/mitigation/mlflow.db"
+  },
+  "limitations": [
+    "All reduced-training candidates use only data/processed/train.csv for fitting, calibration and threshold selection.",
+    "The existing test split has informed earlier development. Test comparisons are exploratory, not a fresh independent evaluation.",
+    "ExponentiatedGradient and fairness-constrained HPO use stratified training subsamples to control runtime; this can reduce predictive performance.",
+    "Mitigated models are experimental candidates. They are not automatically promoted and policy thresholds are unchanged."
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "unweighted": {
+    "strategy": "unweighted",
+    "params": {
+      "learning_rate": 0.06394922730941083,
+      "max_rounds": 1000,
+      "max_bins": 64,
+      "interactions": 2,
+      "min_samples_leaf": 30,
+      "reg_lambda": 0.10129197956845731,
+      "max_interaction_bins": 32,
+      "outer_bags": 1,
+      "inner_bags": 0,
+      "validation_size": 0.15,
+      "early_stopping_rounds": 50,
+      "max_leaves": 2,
+      "random_state": 42,
+      "n_jobs": 4
+    },
+    "hpo": {
+      "study_name": "fairlend_v2_ebm_unweighted_2.0",
+      "best_trial": 0,
+      "best_value": 0.7533922002372182,
+      "completed_trials": 4,
+      "trials_csv": "reports/ebm_v2/optuna_ebm_unweighted_trials.csv"
+    },
+    "cv_metrics": {
+      "brier_score_mean": 0.09131224391447139,
+      "cv_folds": 3,
+      "f1_at_0_5_mean": 0.11147044706577088,
+      "pr_auc_mean": 0.32263255507772853,
+      "pr_auc_std": 0.006577416921026412,
+      "roc_auc_mean": 0.7533922002372182,
+      "roc_auc_std": 0.003984894626165496
+    },
+    "fit_seconds": 14.096683502197266,
+    "threshold": 0.16936671575846837,
+    "threshold_metric": "f1",
+    "threshold_best_score": 0.3729508196721312,
+    "calibration_method": "isotonic",
+    "calibration_samples": 30642,
+    "threshold_selection_samples": 30642,
+    "validation_metrics": {
+      "accuracy": 0.800274133542197,
+      "balanced_accuracy": 0.6748651936153665,
+      "precision": 0.29345372460496616,
+      "recall": 0.5115233277121979,
+      "f1": 0.3729508196721312,
+      "roc_auc": 0.7571251275049687,
+      "pr_auc": 0.31953781196214365,
+      "brier_score": 0.09074186327278438,
+      "log_loss": 0.3151225328982863,
+      "threshold": 0.16936671575846837,
+      "confusion_matrix": {
+        "tn": 22702,
+        "fp": 4382,
+        "fn": 1738,
+        "tp": 1820
+      }
+    },
+    "uncalibrated_validation_metrics": {
+      "accuracy": 0.793551334769271,
+      "balanced_accuracy": 0.6780200465580445,
+      "precision": 0.28779515486047225,
+      "recall": 0.5275435637998875,
+      "f1": 0.37242063492063493,
+      "roc_auc": 0.75755919646736,
+      "pr_auc": 0.3315458148962286,
+      "brier_score": 0.09064021129011147,
+      "log_loss": 0.3108491432950019,
+      "threshold": 0.16936671575846837,
+      "confusion_matrix": {
+        "tn": 22439,
+        "fp": 4645,
+        "fn": 1681,
+        "tp": 1877
+      }
+    },
+    "calibration_brier_raw": 0.09064021129011147,
+    "calibration_brier_calibrated": 0.09074186327278438
+  },
+  "weighted": {
+    "strategy": "weighted",
+    "params": {
+      "learning_rate": 0.06394922730941083,
+      "max_rounds": 1000,
+      "max_bins": 64,
+      "interactions": 2,
+      "min_samples_leaf": 30,
+      "reg_lambda": 0.10129197956845731,
+      "max_interaction_bins": 32,
+      "outer_bags": 1,
+      "inner_bags": 0,
+      "validation_size": 0.15,
+      "early_stopping_rounds": 50,
+      "max_leaves": 2,
+      "random_state": 42,
+      "n_jobs": 4
+    },
+    "hpo": {
+      "study_name": "fairlend_v2_ebm_weighted_2.0",
+      "best_trial": 0,
+      "best_value": 0.7534061863415068,
+      "completed_trials": 4,
+      "trials_csv": "reports/ebm_v2/optuna_ebm_weighted_trials.csv"
+    },
+    "cv_metrics": {
+      "brier_score_mean": 0.20027406967016959,
+      "cv_folds": 3,
+      "f1_at_0_5_mean": 0.3365306823166588,
+      "pr_auc_mean": 0.3224852750524656,
+      "pr_auc_std": 0.006221841669899398,
+      "roc_auc_mean": 0.7534061863415068,
+      "roc_auc_std": 0.004188687235543948
+    },
+    "fit_seconds": 14.20928144454956,
+    "threshold": 0.19778866051923552,
+    "threshold_metric": "f1",
+    "threshold_best_score": 0.37007437007437005,
+    "calibration_method": "isotonic",
+    "calibration_samples": 30642,
+    "threshold_selection_samples": 30642,
+    "validation_metrics": {
+      "accuracy": 0.8147966842895372,
+      "balanced_accuracy": 0.664404078697889,
+      "precision": 0.3058154467070262,
+      "recall": 0.46852164137155705,
+      "f1": 0.37007437007437005,
+      "roc_auc": 0.7567555581872198,
+      "pr_auc": 0.3164936766317113,
+      "brier_score": 0.09083605267369183,
+      "log_loss": 0.31436084417585486,
+      "threshold": 0.19778866051923552,
+      "confusion_matrix": {
+        "tn": 23300,
+        "fp": 3784,
+        "fn": 1891,
+        "tp": 1667
+      }
+    },
+    "uncalibrated_validation_metrics": {
+      "accuracy": 0.25752235493766723,
+      "balanced_accuracy": 0.5688837525773915,
+      "precision": 0.13269797527462013,
+      "recall": 0.9744238336143901,
+      "f1": 0.23358598618831058,
+      "roc_auc": 0.7574826021664824,
+      "pr_auc": 0.3307596826858583,
+      "brier_score": 0.2005789535959859,
+      "log_loss": 0.5859803198788786,
+      "threshold": 0.19778866051923552,
+      "confusion_matrix": {
+        "tn": 4424,
+        "fp": 22660,
+        "fn": 91,
+        "tp": 3467
+      }
+    },
+    "calibration_brier_raw": 0.2005789535959859,
+    "calibration_brier_calibrated": 0.09083605267369183
+  },
+  "selected_strategy": "unweighted",
+  "selection_rule": "highest validation ROC-AUC, then lower Brier score, then higher F1"
+}

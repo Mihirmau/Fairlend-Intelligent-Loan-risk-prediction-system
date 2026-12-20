@@ -1,0 +1,101 @@
+{
+  "automatic_promotion": false,
+  "calibration": {
+    "brier_by_method_on_threshold_split": {
+      "isotonic": 0.09488873719943225,
+      "none": 0.1546049271791614,
+      "platt": 0.09660275496110057
+    },
+    "calibration_samples": 30641,
+    "method": "isotonic",
+    "selection": "lowest Brier score on the threshold-validation split, calibrator fit on the calibration split only"
+  },
+  "calibration_rows": 30641,
+  "candidate_id": "xgboost_equalized_odds_age",
+  "categorical_features": [
+    "Education",
+    "EmploymentType",
+    "MaritalStatus",
+    "HasMortgage",
+    "HasDependents",
+    "LoanPurpose",
+    "HasCoSigner"
+  ],
+  "category": "equalized_odds",
+  "data_used": "data/processed/train.csv only",
+  "display_name": "XGBOOST EqualizedOdds Age",
+  "experimental": true,
+  "features": [
+    "Age",
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "NumCreditLines",
+    "InterestRate",
+    "LoanTerm",
+    "DTIRatio",
+    "Education",
+    "EmploymentType",
+    "MaritalStatus",
+    "HasMortgage",
+    "HasDependents",
+    "LoanPurpose",
+    "HasCoSigner"
+  ],
+  "fit_rows": 132780,
+  "hpo": null,
+  "hyperparameters": {
+    "colsample_bytree": 0.85,
+    "learning_rate": 0.08,
+    "max_depth": 3,
+    "min_child_weight": 2,
+    "n_estimators": 120,
+    "reg_lambda": 1.5,
+    "subsample": 0.85
+  },
+  "model_kind": "xgboost",
+  "model_name": "FairLend V2 XGBoost equalized_odds Age",
+  "numeric_features": [
+    "Age",
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "NumCreditLines",
+    "InterestRate",
+    "LoanTerm",
+    "DTIRatio"
+  ],
+  "original_model_modified": false,
+  "project": "FairLend V2",
+  "strategy_attribute": "Age",
+  "strategy_type": "equalized_odds",
+  "target": "Default",
+  "threshold": 0.1795219989136339,
+  "threshold_best_score": 0.34602448540293285,
+  "threshold_rows": 40856,
+  "threshold_selection": "F1 optimization on threshold-validation split inside V2 train.csv",
+  "threshold_validation_samples": 40856,
+  "train_seconds": 51.97,
+  "training_note": "Fairlearn ExponentiatedGradient with EqualizedOdds constraint on Age; 50000 stratified training rows; base predict threshold 0.17461",
+  "training_rows_used": 50000,
+  "validation_metrics": {
+    "accuracy": 0.7620422948893676,
+    "balanced_accuracy": 0.666497191556569,
+    "brier_score": 0.09488873719943225,
+    "confusion_matrix": {
+      "fn": 2173,
+      "fp": 7549,
+      "tn": 28562,
+      "tp": 2572
+    },
+    "f1": 0.34602448540293285,
+    "log_loss": 0.326078247924976,
+    "pr_auc": 0.2319072717447898,
+    "precision": 0.2541250864539077,
+    "recall": 0.5420442571127503,
+    "roc_auc": 0.7060796795642893,
+    "threshold": 0.1795219989136339
+  }
+}

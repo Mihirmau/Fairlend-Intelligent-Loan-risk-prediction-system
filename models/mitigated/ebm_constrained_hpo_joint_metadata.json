@@ -1,0 +1,169 @@
+{
+  "automatic_promotion": false,
+  "calibration": {
+    "brier_by_method_on_threshold_split": {
+      "isotonic": 0.09560253595619742,
+      "none": 0.09552958239164261,
+      "platt": 0.09575555464467873
+    },
+    "calibration_samples": 30641,
+    "method": "none",
+    "selection": "lowest Brier score on the threshold-validation split, calibrator fit on the calibration split only"
+  },
+  "calibration_rows": 30641,
+  "candidate_id": "ebm_constrained_hpo_joint",
+  "categorical_features": [
+    "Education",
+    "EmploymentType",
+    "MaritalStatus",
+    "HasMortgage",
+    "HasDependents",
+    "LoanPurpose",
+    "HasCoSigner"
+  ],
+  "category": "constrained_hpo",
+  "data_used": "data/processed/train.csv only",
+  "display_name": "EBM constrained HPO + joint reweigh",
+  "experimental": true,
+  "features": [
+    "Age",
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "NumCreditLines",
+    "InterestRate",
+    "LoanTerm",
+    "DTIRatio",
+    "Education",
+    "EmploymentType",
+    "MaritalStatus",
+    "HasMortgage",
+    "HasDependents",
+    "LoanPurpose",
+    "HasCoSigner"
+  ],
+  "fit_rows": 132780,
+  "hpo": {
+    "best_trial_user_attrs": {
+      "mean_demographic_parity_difference": 0.006926498995765584,
+      "mean_equalized_odds_difference": 0.024059787849566083,
+      "mean_roc_auc": 0.697698156739822
+    },
+    "best_trial_value": 0.697698156739822,
+    "constraint_attribute": "joint",
+    "cv_folds": 2,
+    "data": "fit split inside V2 train.csv only",
+    "method": "Optuna TPE constrained objective",
+    "objective": "roc_auc - 1.5*max(0, equalized_odds_difference - 0.1) - 0.5*max(0, demographic_parity_difference - 0.1)",
+    "subsample_rows": 50000,
+    "trials": [
+      {
+        "number": 0,
+        "params": {
+          "interactions": 2,
+          "learning_rate": 0.06036164165613368,
+          "max_bins": 64,
+          "max_rounds": 500,
+          "min_samples_leaf": 12,
+          "reg_lambda": 0.026364803038431653
+        },
+        "state": "TrialState.COMPLETE",
+        "user_attrs": {
+          "mean_demographic_parity_difference": 0.0048917918815877814,
+          "mean_equalized_odds_difference": 0.019560251284980013,
+          "mean_roc_auc": 0.6976157218437089
+        },
+        "value": 0.6976157218437089
+      },
+      {
+        "number": 1,
+        "params": {
+          "interactions": 2,
+          "learning_rate": 0.04263565283289148,
+          "max_bins": 128,
+          "max_rounds": 500,
+          "min_samples_leaf": 10,
+          "reg_lambda": 4.147225000481636
+        },
+        "state": "TrialState.COMPLETE",
+        "user_attrs": {
+          "mean_demographic_parity_difference": 0.006926498995765584,
+          "mean_equalized_odds_difference": 0.024059787849566083,
+          "mean_roc_auc": 0.697698156739822
+        },
+        "value": 0.697698156739822
+      },
+      {
+        "number": 2,
+        "params": {
+          "interactions": 2,
+          "learning_rate": 0.09982425290843555,
+          "max_bins": 128,
+          "max_rounds": 200,
+          "min_samples_leaf": 15,
+          "reg_lambda": 0.2607965659809584
+        },
+        "state": "TrialState.COMPLETE",
+        "user_attrs": {
+          "mean_demographic_parity_difference": 0.005971836661592178,
+          "mean_equalized_odds_difference": 0.024550078247261298,
+          "mean_roc_auc": 0.6972288951583544
+        },
+        "value": 0.6972288951583544
+      }
+    ]
+  },
+  "hyperparameters": {
+    "interactions": 2,
+    "learning_rate": 0.04263565283289148,
+    "max_bins": 128,
+    "max_rounds": 500,
+    "min_samples_leaf": 10,
+    "reg_lambda": 4.147225000481636
+  },
+  "model_kind": "ebm",
+  "model_name": "FairLend V2 EBM constrained_hpo joint",
+  "numeric_features": [
+    "Age",
+    "Income",
+    "LoanAmount",
+    "CreditScore",
+    "MonthsEmployed",
+    "NumCreditLines",
+    "InterestRate",
+    "LoanTerm",
+    "DTIRatio"
+  ],
+  "original_model_modified": false,
+  "project": "FairLend V2",
+  "strategy_attribute": "joint",
+  "strategy_type": "constrained_hpo",
+  "target": "Default",
+  "threshold": 0.15201704086997203,
+  "threshold_best_score": 0.3161155633375985,
+  "threshold_rows": 40856,
+  "threshold_selection": "F1 optimization on threshold-validation split inside V2 train.csv",
+  "threshold_validation_samples": 40856,
+  "train_seconds": 104.494,
+  "training_note": "fairness-constrained HPO with joint reweighing on fit split; CV on a stratified training subsample",
+  "training_rows_used": 132780,
+  "validation_metrics": {
+    "accuracy": 0.7514440963383591,
+    "balanced_accuracy": 0.6399080151502192,
+    "brier_score": 0.09552958239164261,
+    "confusion_matrix": {
+      "fn": 2398,
+      "fp": 7757,
+      "tn": 28354,
+      "tp": 2347
+    },
+    "f1": 0.3161155633375985,
+    "log_loss": 0.32895498163112263,
+    "pr_auc": 0.2635830242012344,
+    "precision": 0.2322842438638163,
+    "recall": 0.4946259220231823,
+    "roc_auc": 0.7077536686657423,
+    "threshold": 0.15201704086997203
+  }
+}

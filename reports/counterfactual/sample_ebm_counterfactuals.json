@@ -1,0 +1,359 @@
+{
+  "status": "counterfactuals_generated",
+  "model_name": "FairLend V2 EBM",
+  "model_version": "2026-12-18T18:56:31.791535+00:00",
+  "model_sha256": "81d7bf02652b7fff2d82b5dafa14b6f96c5a753332d3fb6dc937a7b2c892974f",
+  "decision_threshold": 0.16936671575846837,
+  "original_risk": {
+    "default_probability": 1.0,
+    "predicted_class": 1,
+    "risk_category": "high",
+    "decision_threshold": 0.16936671575846837
+  },
+  "scenario_count": 3,
+  "requested_scenarios": 3,
+  "scenarios": [
+    {
+      "rank": 1,
+      "modified_attributes": {
+        "Income": 72091,
+        "LoanAmount": 21896,
+        "MonthsEmployed": 116
+      },
+      "changed_features": [
+        "Income",
+        "LoanAmount",
+        "MonthsEmployed"
+      ],
+      "changes": [
+        {
+          "feature": "Income",
+          "from": 15000,
+          "to": 72091,
+          "change": 57091.0,
+          "percent_change": 380.6067
+        },
+        {
+          "feature": "LoanAmount",
+          "from": 240000,
+          "to": 21896,
+          "change": -218104.0,
+          "percent_change": -90.8767
+        },
+        {
+          "feature": "MonthsEmployed",
+          "from": 0,
+          "to": 116,
+          "change": 116.0,
+          "percent_change": null
+        }
+      ],
+      "revised_probability": 0.16048593350383633,
+      "revised_risk": {
+        "default_probability": 0.16048593350383633,
+        "predicted_class": 0,
+        "risk_category": "low",
+        "decision_threshold": 0.16936671575846837
+      },
+      "risk_reduction": 0.8395140664961637,
+      "risk_reduction_percentage_points": 83.9514,
+      "risk_reduction_score": 0.839514,
+      "feasibility": {
+        "valid": true,
+        "feasibility_score": 0.526218,
+        "checks": {
+          "only_actionable_changed": true,
+          "restricted_features_unchanged": true,
+          "sensitive_features_unchanged": true,
+          "within_policy_bounds": true,
+          "direction_valid": true,
+          "below_decision_threshold": true
+        }
+      },
+      "cost": {
+        "normalized_cost": 0.47587,
+        "cost_score": 0.52413,
+        "changed_feature_count": 3,
+        "changed_features": [
+          "Income",
+          "LoanAmount",
+          "MonthsEmployed"
+        ],
+        "details": [
+          {
+            "feature": "Income",
+            "from": 15000,
+            "to": 72091,
+            "change": 57091.0,
+            "percent_change": 380.6067,
+            "cost_weight": 0.3,
+            "headroom_utilization": 0.422899
+          },
+          {
+            "feature": "LoanAmount",
+            "from": 240000,
+            "to": 21896,
+            "change": -218104.0,
+            "percent_change": -90.8767,
+            "cost_weight": 0.25,
+            "headroom_utilization": 0.928102
+          },
+          {
+            "feature": "MonthsEmployed",
+            "from": 0,
+            "to": 116,
+            "change": 116.0,
+            "percent_change": null,
+            "cost_weight": 0.12,
+            "headroom_utilization": 0.97479
+          }
+        ]
+      },
+      "rank_score": 0.68224
+    },
+    {
+      "rank": 2,
+      "modified_attributes": {
+        "Income": 141394,
+        "LoanAmount": 49425,
+        "CreditScore": 394,
+        "MonthsEmployed": 113
+      },
+      "changed_features": [
+        "Income",
+        "LoanAmount",
+        "CreditScore",
+        "MonthsEmployed"
+      ],
+      "changes": [
+        {
+          "feature": "Income",
+          "from": 15000,
+          "to": 141394,
+          "change": 126394.0,
+          "percent_change": 842.6267
+        },
+        {
+          "feature": "LoanAmount",
+          "from": 240000,
+          "to": 49425,
+          "change": -190575.0,
+          "percent_change": -79.4062
+        },
+        {
+          "feature": "CreditScore",
+          "from": 320,
+          "to": 394,
+          "change": 74.0,
+          "percent_change": 23.125
+        },
+        {
+          "feature": "MonthsEmployed",
+          "from": 0,
+          "to": 113,
+          "change": 113.0,
+          "percent_change": null
+        }
+      ],
+      "revised_probability": 0.16048593350383633,
+      "revised_risk": {
+        "default_probability": 0.16048593350383633,
+        "predicted_class": 0,
+        "risk_category": "low",
+        "decision_threshold": 0.16936671575846837
+      },
+      "risk_reduction": 0.8395140664961637,
+      "risk_reduction_percentage_points": 83.9514,
+      "risk_reduction_score": 0.839514,
+      "feasibility": {
+        "valid": true,
+        "feasibility_score": 0.526218,
+        "checks": {
+          "only_actionable_changed": true,
+          "restricted_features_unchanged": true,
+          "sensitive_features_unchanged": true,
+          "within_policy_bounds": true,
+          "direction_valid": true,
+          "below_decision_threshold": true
+        }
+      },
+      "cost": {
+        "normalized_cost": 0.625544,
+        "cost_score": 0.374456,
+        "changed_feature_count": 4,
+        "changed_features": [
+          "Income",
+          "LoanAmount",
+          "CreditScore",
+          "MonthsEmployed"
+        ],
+        "details": [
+          {
+            "feature": "Income",
+            "from": 15000,
+            "to": 141394,
+            "change": 126394.0,
+            "percent_change": 842.6267,
+            "cost_weight": 0.3,
+            "headroom_utilization": 0.936259
+          },
+          {
+            "feature": "LoanAmount",
+            "from": 240000,
+            "to": 49425,
+            "change": -190575.0,
+            "percent_change": -79.4062,
+            "cost_weight": 0.25,
+            "headroom_utilization": 0.810957
+          },
+          {
+            "feature": "CreditScore",
+            "from": 320,
+            "to": 394,
+            "change": 74.0,
+            "percent_change": 23.125,
+            "cost_weight": 0.2,
+            "headroom_utilization": 0.139887
+          },
+          {
+            "feature": "MonthsEmployed",
+            "from": 0,
+            "to": 113,
+            "change": 113.0,
+            "percent_change": null,
+            "cost_weight": 0.12,
+            "headroom_utilization": 0.94958
+          }
+        ]
+      },
+      "rank_score": 0.637337
+    },
+    {
+      "rank": 3,
+      "modified_attributes": {
+        "Income": 136172,
+        "CreditScore": 835,
+        "MonthsEmployed": 118,
+        "DTIRatio": 0.23
+      },
+      "changed_features": [
+        "Income",
+        "CreditScore",
+        "MonthsEmployed",
+        "DTIRatio"
+      ],
+      "changes": [
+        {
+          "feature": "Income",
+          "from": 15000,
+          "to": 136172,
+          "change": 121172.0,
+          "percent_change": 807.8133
+        },
+        {
+          "feature": "CreditScore",
+          "from": 320,
+          "to": 835,
+          "change": 515.0,
+          "percent_change": 160.9375
+        },
+        {
+          "feature": "MonthsEmployed",
+          "from": 0,
+          "to": 118,
+          "change": 118.0,
+          "percent_change": null
+        },
+        {
+          "feature": "DTIRatio",
+          "from": 0.9,
+          "to": 0.23,
+          "change": -0.67,
+          "percent_change": -74.4444
+        }
+      ],
+      "revised_probability": 0.16048593350383633,
+      "revised_risk": {
+        "default_probability": 0.16048593350383633,
+        "predicted_class": 0,
+        "risk_category": "low",
+        "decision_threshold": 0.16936671575846837
+      },
+      "risk_reduction": 0.8395140664961637,
+      "risk_reduction_percentage_points": 83.9514,
+      "risk_reduction_score": 0.839514,
+      "feasibility": {
+        "valid": true,
+        "feasibility_score": 0.526218,
+        "checks": {
+          "only_actionable_changed": true,
+          "restricted_features_unchanged": true,
+          "sensitive_features_unchanged": true,
+          "within_policy_bounds": true,
+          "direction_valid": true,
+          "below_decision_threshold": true
+        }
+      },
+      "cost": {
+        "normalized_cost": 0.649972,
+        "cost_score": 0.350028,
+        "changed_feature_count": 4,
+        "changed_features": [
+          "Income",
+          "CreditScore",
+          "MonthsEmployed",
+          "DTIRatio"
+        ],
+        "details": [
+          {
+            "feature": "Income",
+            "from": 15000,
+            "to": 136172,
+            "change": 121172.0,
+            "percent_change": 807.8133,
+            "cost_weight": 0.3,
+            "headroom_utilization": 0.897577
+          },
+          {
+            "feature": "CreditScore",
+            "from": 320,
+            "to": 835,
+            "change": 515.0,
+            "percent_change": 160.9375,
+            "cost_weight": 0.2,
+            "headroom_utilization": 0.973535
+          },
+          {
+            "feature": "MonthsEmployed",
+            "from": 0,
+            "to": 118,
+            "change": 118.0,
+            "percent_change": null,
+            "cost_weight": 0.12,
+            "headroom_utilization": 0.991597
+          },
+          {
+            "feature": "DTIRatio",
+            "from": 0.9,
+            "to": 0.23,
+            "change": -0.67,
+            "percent_change": -74.4444,
+            "cost_weight": 0.08,
+            "headroom_utilization": 0.8375
+          }
+        ]
+      },
+      "rank_score": 0.630009
+    }
+  ],
+  "method": "dice_random",
+  "dice_version": "0.12",
+  "policy_version": "2.0",
+  "candidate_validation": {
+    "generated_by_dice": 5,
+    "valid_scenarios": 3,
+    "returned_scenarios": 3,
+    "rejected_scenarios": 2
+  },
+  "counterfactual_disclaimer": "Counterfactual scenarios are model-based hypothetical changes. They are not loan approvals, causal claims or guaranteed outcomes."
+}
